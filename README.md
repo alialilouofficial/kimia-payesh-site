@@ -24,3 +24,4 @@ kpat-project/
 
 ## ASP.NET
 محتوای `aspnet/` را کنار پوشه `assets` در ریشه سایت بگذارید (`Site.master` و `assets` هم‌سطح باشند). هر صفحه ۵ ContentPlaceHolder دارد: Title، Breadcrumb، H1، Lead، Content.
+حسن آقا نجورسن
