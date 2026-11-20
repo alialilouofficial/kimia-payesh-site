@@ -3,11 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- ✏️ عنوان و توضیح هر صفحه -->
-    <title>آزمایش‌های آب و فاضلاب | کیمیا پایش آب تبریز</title>Pp
+    <title>کیمیا پایش آب تبریز | خدمات آزمایشگاهی و فنی مهندسی</title>
     <meta
       name="description"
-      content="آزمایشگاه معتمد سازمان حفاظت محیط زیست؛ پایش دقیق کیفیت آب و پساب."
+      content="شرکت کیمیا پایش آب تبریز؛ خدمات آزمایشگاهی، فنی مهندسی آب و فاضلاب، مشاوره و تامین تجهیزات از سال ۱۳۸۵."
     />
     <link rel="icon" href="assets/img/favicon.ico" />
     <link
@@ -20,10 +19,11 @@
     <link rel="stylesheet" href="assets/css/main.css" />
   </head>
   <body>
+    <!-- ═══ نوار بالا ═══ -->
     <div class="top">
       <div class="wrap">
-        <span
-          ><svg
+        <span>
+          <svg
             width="14"
             height="14"
             viewBox="0 0 24 24"
@@ -34,11 +34,12 @@
           >
             <path
               d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"
-            /></svg
-          >۰۴۱ ۳۳۳۷۷۰۰۱ - ۰۴۱ ۳۳۳۷۷۰۰۲</span
-        >
-        <span
-          ><svg
+            />
+          </svg>
+          ۰۴۱ ۳۳۳۷۷۰۰۱ - ۰۴۱ ۳۳۳۷۷۰۰۲
+        </span>
+        <span>
+          <svg
             width="14"
             height="14"
             viewBox="0 0 24 24"
@@ -48,23 +49,25 @@
             aria-hidden="true"
           >
             <rect x="3" y="5" width="18" height="14" rx="2" />
-            <path d="m3 7 9 6 9-6" /></svg
-          >info@kpatco.ir</span
-        >
+            <path d="m3 7 9 6 9-6" />
+          </svg>
+          info@kpatco.ir
+        </span>
         <span class="sp"></span>
         <a href="#">English</a>
       </div>
     </div>
 
-    <!-- ═══ هدر و منو (ثابت در همه صفحات) ═══ -->
+    <!-- ═══ هدر و منو ═══ -->
     <div class="wrap hd">
       <div class="bar">
-        <a class="brand" href="#"
-          ><img src="assets/img/logo.png" alt="لوگوی کیمیا پایش آب" /><span
+        <a class="brand" href="index.html">
+          <img src="assets/img/logo.png" alt="لوگوی کیمیا پایش آب" />
+          <span
             ><b>کیمیا پایش آب تبریز</b
             ><small>Kimia Payesh Ab Tabriz</small></span
-          ></a
-        >
+          >
+        </a>
         <button
           class="toggle"
           id="navToggle"
@@ -75,34 +78,28 @@
           <span></span>
         </button>
         <nav id="mainNav" aria-label="منوی اصلی">
-          <a href="#">صفحه اول</a>
-          <a class="on" aria-current="page" href="#">خدمات آزمایشگاهی</a>
-          <a href="#">مشاوره و فنی مهندسی</a>
-          <a href="pages/standards/standards.html">دستورالعمل و استانداردها</a>
-          <a href="#">فروش تجهیزات و مواد</a>
+          <a class="on" aria-current="page" href="index.html">صفحه اول</a>
+          <a href="pages/laboratory/laboratory.html">خدمات آزمایشگاهی</a>
+          <a href="#">خدمات مشاوره و فنی مهندسی</a>
+          <a href="pages/standards/standards.html"
+            >دانلود دستورالعمل و استانداردها</a
+          >
+          <a href="#">فروش تجهیزات و مواد شیمیایی</a>
           <a href="#">درباره ما</a>
-          <a href="#">تماس با ما</a>
         </nav>
         <a class="btn" href="#">درخواست خدمات</a>
       </div>
     </div>
 
-    <!-- ═══ بنر عنوان هر صفحه: مسیر صفحه، تیتر، توضیح، عکس (آدرس background-image در div.ph) ═══ -->
+    <!-- ═══ اسلایدر / هیرو ═══ -->
     <div class="wrap">
-      <div class="ban">
+      <div class="ban hero-slider">
         <div class="tx">
-          <div class="crumb">
-            <a href="#">صفحه اول</a><span>/</span
-            ><a href="#">خدمات آزمایشگاهی</a><span>/</span
-            ><span>بخش آب و فاضلاب</span>
-          </div>
-          <h1>آزمایش‌های آب و فاضلاب</h1>
-          <p>
-            آزمایشگاه معتمد سازمان حفاظت محیط زیست؛ پایش دقیق کیفیت آب و پساب
-            برای صنایع و مراکز تحقیقاتی.
-          </p>
-          <div class="badges">
-            <span>معتمد سازمان محیط زیست</span><span>از سال ۱۳۸۵</span>
+          <div class="slider-label">آزمایشگاه معتمد سازمان حفاظت محیط زیست</div>
+          <h1>آزمایشگاه معتمد سازمان حفاظت محیط زیست</h1>
+          <div class="slider-nav">
+            <button class="sl-prev" aria-label="قبلی">&#8250;</button>
+            <button class="sl-next" aria-label="بعدی">&#8249;</button>
           </div>
         </div>
         <div
@@ -112,130 +109,86 @@
       </div>
     </div>
 
-    <!-- ═══ بدنه: محتوای صفحه + ستون کناری ═══ -->
+    <!-- ═══ بدنه اصلی ═══ -->
     <div class="wrap">
-      <div class="grid">
-        <!-- ✏️✏️ فقط داخل این article در هر صفحه عوض می‌شود -->
-        <article class="main">
-          <h2>درباره این بخش</h2>
-          <p>
-            این ناحیه «محتوای صفحه» است؛ هر صفحه‌ی داخلی سایت فقط همین بخش را
-            عوض می‌کند و هدر، منو، ستون کناری و فوتر ثابت می‌مانند.
-          </p>
-          <ul>
-            <li>اندازه‌گیری پارامترهای فیزیکی و شیمیایی آب و فاضلاب</li>
-            <li>آنالیز فلزات سنگین به روش پلاروگرافی</li>
-            <li>گزارش‌دهی رسمی برای مراجع نظارتی</li>
-          </ul>
-          <div class="cards">
-            <a class="card" href="pages/standards/water.html"
-              ><div class="ic">
-                <svg
-                  width="22"
-                  height="22"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  aria-hidden="true"
-                >
-                  <path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z" />
-                </svg>
-              </div>
-              <b>آب و فاضلاب</b
-              ><span>پایش کیفیت آب آشامیدنی، صنعتی و پساب</span></a
-            >
-            <a class="card" href="pages/standards/air.html"
-              ><div class="ic">
-                <svg
-                  width="22"
-                  height="22"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"
-                  />
-                </svg>
-              </div>
-              <b>هوا</b><span>سنجش آلاینده‌های هوا و خروجی دودکش</span></a
-            >
-            <a class="card" href="#"
-              ><div class="ic">
-                <svg
-                  width="22"
-                  height="22"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"
-                  />
-                </svg>
-              </div>
-              <b>فلزات سنگین</b
-              ><span>آنالیز با دستگاه پلاروگراف Metrohm</span></a
-            >
-          </div>
-          <h2>نمونه جدول</h2>
-          <table class="tbl">
-            <thead>
-              <tr>
-                <th>پارامتر</th>
-                <th>روش</th>
-                <th>واحد</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>pH</td>
-                <td>پتانسیومتری</td>
-                <td>—</td>
-              </tr>
-              <tr>
-                <td>کدورت</td>
-                <td>نفلومتری</td>
-                <td>NTU</td>
-              </tr>
-              <tr>
-                <td>فلزات سنگین</td>
-                <td>پلاروگرافی</td>
-                <td>mg/L</td>
-              </tr>
-            </tbody>
-          </table>
-        </article>
-
-        <!-- ستون کناری: فهرست زیربخش‌ها (لینک فعال: class="l on") و کادر تماس -->
-        <aside class="side">
-          <div class="box">
-            <h3>خدمات آزمایشگاهی</h3>
-            <a class="l on" aria-current="page" href="pages/standards/water.html"
-              >بخش آب و فاضلاب <span>‹</span></a
-            >
-            <a class="l" href="pages/standards/air.html">بخش هوا <span>‹</span></a>
-            <a class="l" href="#">آنالیز فلزات سنگین <span>‹</span></a>
-            <a class="l" href="#">پسماند عفونی <span>‹</span></a>
-            <a class="l" href="pages/standards/water.html">کنترل کیفیت آب و فاضلاب <span>‹</span></a>
-          </div>
-          <div class="box cta">
-            <h3>نیاز به مشاوره دارید؟</h3>
-            <p style="margin: 0 0 14px; font-size: 14px">
-              با کارشناسان ما تماس بگیرید.
+      <div class="home-sections">
+        <!-- معرفی شرکت -->
+        <section class="intro-section">
+          <div class="intro-text">
+            <p>
+              شركت كيميا پايش آب تبريز در سال ۱۳۸۵ با اهداف کلی خدمات آزمایشگاهی
+              و فنی مهندسی آب و فاضلاب، مشاوره و طراحی و کنترل آلاینده‌های محیط
+              زیست و نیز تامین تجهیزات آزمایشگاهی تخصصی و مواد شیمیایی مورد نیاز
+              مراکز علمی، تحقیقاتی و صنعتی &hellip; با بهره‌گیری از امکانات و
+              تجهیزات پیشرفته و کادری مجرب و تحصیل‌کرده تاسیس گردید.
             </p>
-            <a class="btn" href="#">۰۴۱ ۳۳۳۷۷۰۰۱</a>
+            <a class="btn" href="#">بیشتر بدانید</a>
           </div>
-        </aside>
+        </section>
+
+        <!-- کارت‌های خدمات -->
+        <section class="services-grid">
+          <a class="svc-card" href="#">
+            <div
+              class="svc-img"
+              style="background-image: url(assets/img/hero-lab.jpg)"
+            ></div>
+            <div class="svc-body">
+              <h3>طراحی، اصلاح و راهبری تصفیه‌خانه‌های فاضلاب</h3>
+              <p>
+                با عنایت به قوانین زیست‌محیطی کشوری و جهانی، کلیه واحدهای صنعتی
+                واجد فاضلاب‌های بهداشتی و پساب‌های صنعتی بایستی متناسب با کیفیت
+                و میزان فاضلاب تولیدی خود، تاسیساتی را جهت تصفیه آن ایجاد نماید.
+              </p>
+            </div>
+          </a>
+
+          <a class="svc-card" href="pages/laboratory/company-records.html">
+            <div
+              class="svc-img"
+              style="background-image: url(assets/img/hero-lab.jpg)"
+            ></div>
+            <div class="svc-body">
+              <h3>رزومه و سوابق کاری</h3>
+              <p>اعم فعالیت‌های این آزمایشگاه به شرح زیر است:</p>
+            </div>
+          </a>
+
+          <a class="svc-card" href="pages/laboratory/trusted/heavy-metals.html">
+            <div
+              class="svc-img"
+              style="background-image: url(assets/img/hero-lab.jpg)"
+            ></div>
+            <div class="svc-body">
+              <h3>آنالیز فلزات سنگین</h3>
+              <p>
+                اندازه‌گیری میزان فلزات سنگین در نمونه‌های آبی به روش
+                الکتروشیمیایی پلاروگرافی و توسط دستگاه پلاروگراف محصول کمپانی
+                Metrohm سوئیس، مدل ۸۴۴ صورت می‌گیرد.
+              </p>
+            </div>
+          </a>
+
+          <a class="svc-card" href="#">
+            <div
+              class="svc-img"
+              style="background-image: url(assets/img/hero-lab.jpg)"
+            ></div>
+            <div class="svc-body">
+              <h3>دستگاه مفتول‌کننده‌ی سدیم فلزی</h3>
+              <p>
+                این دستگاه قادر می‌باشد تکه‌های سدیم فلزی را به مفتول سیمی با
+                قطر ۲ میلی‌متر تبدیل نماید. کاربرد اصلی مفتول سیمی سدیم در
+                آزمایشگاه تحقیقاتی شیمی می‌باشد و برای صرفه‌جویی در مصرف سدیم و
+                نیز جلوگیری از کاهش خطرات ناشی از واکنش سدیم پیشنهاد می‌شود.
+              </p>
+            </div>
+          </a>
+        </section>
       </div>
     </div>
 
-    <!-- ═══ فوتر (ثابت) ═══ -->
+    <!-- ═══ فوتر ═══ -->
     <footer class="ft">
       <div class="wrap">
         <div class="fcols">
@@ -250,7 +203,8 @@
                   background: #fff;
                   border-radius: 50%;
                 "
-              /><b style="color: #fff; font-size: 17px">کیمیا پایش آب تبریز</b>
+              />
+              <b style="color: #fff; font-size: 17px">کیمیا پایش آب تبریز</b>
             </div>
             <p style="margin: 0">
               خدمات آزمایشگاهی و فنی مهندسی آب و فاضلاب، مشاوره و کنترل
@@ -259,30 +213,40 @@
           </div>
           <div>
             <h4>خدمات</h4>
-            <a href="pages/standards/water.html">بخش آب و فاضلاب</a><a href="pages/standards/air.html">بخش هوا</a
-            ><a href="#">فلزات سنگین</a><a href="#">تصفیه‌خانه فاضلاب</a>
+            <a href="pages/laboratory/trusted/water-wastewater.html"
+              >بخش آب و فاضلاب</a
+            >
+            <a href="pages/laboratory/trusted/air.html">بخش هوا</a>
+            <a href="pages/laboratory/trusted/heavy-metals.html">فلزات سنگین</a>
+            <a href="#">تصفیه‌خانه فاضلاب</a>
           </div>
           <div>
             <h4>دسترسی سریع</h4>
-            <a href="pages/standards/standards.html">دستورالعمل‌ها</a><a href="pages/standards/service-tariffs.html">تعرفه خدمات</a
-            ><a href="#">گالری تصاویر</a><a href="#">نظرسنجی</a>
+            <a href="pages/standards/standards.html">دستورالعمل‌ها</a>
+            <a href="pages/standards/service-tariffs.html">تعرفه خدمات</a>
+            <a href="#">گالری تصاویر</a>
+            <a href="#">نظرسنجی</a>
           </div>
           <div>
             <h4>تماس با ما</h4>
-            <span style="display: block"
-              >تبریز، خیابان آزادی، اول خیابان گلباد، ساختمان پزشکان امین، طبقه
-              ۳، واحد شمالی</span
-            ><a href="#">۰۴۱ ۳۳۳۷۷۰۰۱</a><a href="#">info@kpatco.ir</a>
+            <span style="display: block">
+              تبریز، خیابان آزادی، اول خیابان گلباد، ساختمان پزشکان امین، طبقه
+              ۳، واحد شمالی
+            </span>
+            <a href="tel:04133377001">۰۴۱ ۳۳۳۷۷۰۰۱</a>
+            <a href="mailto:info@kpatco.ir">info@kpatco.ir</a>
           </div>
         </div>
         <div class="fb">
           <span
             >© ۱۳۸۵ – ۱۴۰۵ کلیه حقوق متعلق به شرکت کیمیا پایش آب تبریز
             است.</span
-          ><span>طراحی: GSS.Co</span>
+          >
+          <span>طراحی: GSS.Co</span>
         </div>
       </div>
     </footer>
+
     <script src="assets/js/main.js"></script>
   </body>
 </html>
