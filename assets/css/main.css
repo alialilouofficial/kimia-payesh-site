@@ -1,10 +1,11 @@
-/* کیمیا پایش آب تبریز — استایل اصلی (طرح A). رنگ‌ها: بخش :root */
+/* کیمیا پایش آب تبریز — استایل اصلی (طرح A) */
 @font-face {
   font-family: "Vazirmatn";
   src: url("../fonts/Vazirmatn-Variable.woff2") format("woff2");
   font-weight: 100 900;
   font-display: swap;
 }
+
 :root {
   --brand: #005a9e;
   --deep: #0b2a4a;
@@ -14,9 +15,17 @@
   --mute: #4b5f75;
   --line: #dbe6f0;
 }
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 html {
   scroll-behavior: smooth;
 }
+
 body {
   margin: 0;
   font-family: "Vazirmatn", Tahoma, sans-serif;
@@ -25,65 +34,35 @@ body {
   line-height: 1.9;
   font-size: 16px;
 }
+
 img {
   max-width: 100%;
   height: auto;
 }
-:focus-visible {
-  outline: 3px solid var(--sky);
-  outline-offset: 2px;
-}
-.toggle {
-  display: none;
-  margin-inline-start: auto;
-  width: 46px;
-  height: 46px;
-  border: 1px solid var(--line);
-  background: #fff;
-  border-radius: 14px;
-  cursor: pointer;
-  padding: 0;
-}
-.toggle span,
-.toggle span::before,
-.toggle span::after {
-  display: block;
-  width: 20px;
-  height: 2px;
-  background: var(--deep);
-  margin: 0 auto;
-  position: relative;
-  content: "";
-}
-.toggle span::before {
-  position: absolute;
-  top: -6px;
-  right: 0;
-}
-.toggle span::after {
-  position: absolute;
-  top: 6px;
-  right: 0;
-}
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+
 a {
   color: inherit;
   text-decoration: none;
 }
+
+:focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: 2px;
+}
+
 .wrap {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 24px;
 }
+
+/* Header & Top Bar */
 .top {
   background: var(--deep);
   color: #d7e6f5;
   font-size: 13px;
 }
+
 .top .wrap {
   display: flex;
   flex-wrap: wrap;
@@ -91,17 +70,21 @@ a {
   align-items: center;
   min-height: 42px;
 }
+
 .top .sp {
   flex: 1;
 }
+
 .top svg {
   vertical-align: middle;
   margin-left: 6px;
 }
+
 .hd {
   position: relative;
   margin-top: 18px;
 }
+
 .bar {
   background: #fff;
   border: 1px solid var(--line);
@@ -110,20 +93,22 @@ a {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 24px;
-  padding: 12px 22px;
+  gap: 12px 10px;
+  padding: 12px 18px;
 }
+
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px ;
-  background-color: #ffffff;
-
+  gap: 12px;
+  background-color: transparent;
 }
+
 .brand img {
   width: 54px;
   height: 54px;
 }
+
 .brand b {
   display: block;
   font-size: 18px;
@@ -131,6 +116,7 @@ a {
   color: var(--deep);
   line-height: 1.4;
 }
+
 .brand small {
   display: block;
   font-size: 12px;
@@ -139,30 +125,36 @@ a {
   text-align: right;
   letter-spacing: 0.3px;
 }
+
+/* Navigation */
 nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 2px;
+  gap: 0;
   flex: 1;
   justify-content: center;
 }
+
 nav a {
-  padding: 8px 14px;
+  padding: 8px 7px;
   border-radius: 12px;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 500;
   color: var(--ink);
   white-space: nowrap;
 }
-nav a:hover {
-  background: #e8f2fb;
-  color: var(--brand);
-}
+
+nav a:hover,
 nav a.on {
   background: #e8f2fb;
   color: var(--brand);
+}
+
+nav a.on {
   font-weight: 700;
 }
+
+/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -174,14 +166,60 @@ nav a.on {
   font-weight: 700;
   font-size: 14px;
 }
+
+.bar > .btn {
+  padding: 10px 14px;
+  font-size: 13px;
+}
+
 .btn:hover {
   background: #00497f;
 }
+
 .btn.ghost {
   background: #fff;
   color: var(--brand) !important;
   border: 1.5px solid var(--brand);
 }
+
+/* Mobile Toggle */
+.toggle {
+  display: none;
+  margin-inline-start: auto;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 14px;
+  cursor: pointer; /* تصحیح غلط املایی cvrs0r */
+  padding: 0;
+}
+
+.toggle span,
+.toggle span::before,
+.toggle span::after {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--deep);
+  margin: 0 auto;
+  position: relative;
+  content: "";
+}
+
+.toggle span::before {
+  position: absolute;
+  top: -6px;
+  right: 0;
+}
+
+.toggle span::after {
+  position: absolute;
+  top: 6px;
+  right: 0;
+}
+
+/* Banner */
 .ban {
   margin-top: 22px;
   border-radius: 28px;
@@ -193,12 +231,14 @@ nav a.on {
   flex-wrap: wrap;
   min-height: 260px;
 }
+
 .ban .tx {
   flex: 1 1 480px;
   padding: 44px 48px;
   position: relative;
   z-index: 1;
 }
+
 .crumb {
   font-size: 13px;
   color: #cfe6f8;
@@ -206,21 +246,25 @@ nav a.on {
   gap: 8px;
   flex-wrap: wrap;
 }
+
 .crumb a:hover {
   text-decoration: underline;
 }
+
 .ban h1 {
   margin: 10px 0 8px;
   font-size: 38px;
   font-weight: 800;
   line-height: 1.5;
 }
+
 .ban p {
   margin: 0;
   max-width: 560px;
   color: #e3f1fc;
   font-size: 16px;
 }
+
 .ban .ph {
   flex: 0 1 380px;
   min-height: 220px;
@@ -230,12 +274,14 @@ nav a.on {
   mask-image: linear-gradient(to right, transparent, #000 40%);
   opacity: 0.95;
 }
+
 .badges {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
   margin-top: 22px;
 }
+
 .badges span {
   background: rgba(255, 255, 255, 0.16);
   border: 1px solid rgba(255, 255, 255, 0.3);
@@ -243,6 +289,8 @@ nav a.on {
   padding: 3px 14px;
   font-size: 13px;
 }
+
+/* Main Content & Grid */
 .grid {
   display: flex;
   flex-wrap: wrap;
@@ -250,6 +298,7 @@ nav a.on {
   margin: 32px 0 48px;
   align-items: flex-start;
 }
+
 .main {
   flex: 999 1 620px;
   min-width: 0;
@@ -258,6 +307,7 @@ nav a.on {
   border-radius: 24px;
   padding: 40px 44px;
 }
+
 .main h2 {
   font-size: 24px;
   font-weight: 800;
@@ -265,13 +315,16 @@ nav a.on {
   margin: 0 0 10px;
   line-height: 1.6;
 }
+
 .main h2:not(:first-child) {
   margin-top: 34px;
 }
+
 .main p {
   margin: 0 0 14px;
   color: #27405a;
 }
+
 .main ul {
   margin: 0 0 14px;
   padding: 0;
@@ -279,11 +332,13 @@ nav a.on {
   display: grid;
   gap: 8px;
 }
+
 .main li {
   padding-right: 26px;
   position: relative;
   color: #27405a;
 }
+
 .main li:before {
   content: "";
   position: absolute;
@@ -294,22 +349,26 @@ nav a.on {
   border-radius: 50%;
   background: var(--sky);
 }
+
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 16px;
   margin: 18px 0 8px;
 }
+
 .card {
   border: 1px solid var(--line);
   border-radius: 18px;
   padding: 20px;
   background: var(--bg);
 }
+
 .card:hover {
   border-color: var(--sky);
   box-shadow: 0 8px 24px rgba(0, 90, 158, 0.12);
 }
+
 .ic {
   width: 44px;
   height: 44px;
@@ -320,16 +379,19 @@ nav a.on {
   place-items: center;
   margin-bottom: 10px;
 }
+
 .card b {
   display: block;
   font-size: 16px;
   color: var(--deep);
 }
+
 .card span {
   font-size: 14px;
   color: var(--mute);
   line-height: 1.8;
 }
+
 .tbl {
   width: 100%;
   border-collapse: separate;
@@ -340,33 +402,40 @@ nav a.on {
   overflow: hidden;
   font-size: 14px;
 }
+
 .tbl th {
   background: #e8f2fb;
   color: var(--deep);
   text-align: right;
   padding: 10px 16px;
 }
+
 .tbl td {
   padding: 10px 16px;
   border-top: 1px solid var(--line);
 }
+
+/* Sidebar */
 .side {
   flex: 1 1 280px;
   max-width: 340px;
   display: grid;
   gap: 20px;
 }
+
 .box {
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 22px;
   padding: 22px;
 }
+
 .box h3 {
   margin: 0 0 10px;
   font-size: 16px;
   color: var(--deep);
 }
+
 .box a.l {
   display: flex;
   justify-content: space-between;
@@ -376,25 +445,138 @@ nav a.on {
   font-size: 14px;
   color: var(--ink);
 }
+
 .box a.l:hover,
 .box a.l.on {
   background: #e8f2fb;
   color: var(--brand);
 }
+
 .box.cta {
   background: var(--deep);
   color: #e3eefa;
   border: 0;
 }
+
 .box.cta h3 {
   color: #fff;
 }
+
 .box.cta .btn {
   background: var(--sky);
   color: #06253f !important;
   width: 100%;
   justify-content: center;
 }
+
+/* Company / Slot Components */
+.slot {
+  border: 2px dashed var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--mute);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 170px;
+  text-align: center;
+  padding: 12px;
+  font-size: 14px;
+}
+
+.co {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 22px;
+}
+
+.co-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.co-head h3 {
+  margin: 0;
+  flex: 1;
+  color: var(--deep);
+}
+
+.co-head h3 small {
+  color: var(--mute);
+  font-weight: 400;
+}
+
+.co-logo {
+  height: 56px;
+  width: auto;
+  max-width: 140px;
+  object-fit: contain;
+}
+
+.co-body {
+  display: grid;
+  grid-template-columns: 1fr 240px;
+  gap: 20px;
+  align-items: start;
+}
+
+.co-body h4 {
+  margin: 0 0 6px;
+  color: var(--brand);
+}
+
+.co-body p {
+  margin: 0 0 10px;
+}
+
+.ext {
+  color: var(--brand);
+  font-size: 14px;
+}
+
+.more {
+  position: relative;
+  display: inline-block;
+  margin-top: 10px;
+}
+
+.more-btn {
+  border: 1px solid var(--brand);
+  background: none;
+  color: var(--brand);
+  border-radius: 8px;
+  padding: 6px 14px;
+  font: inherit;
+  cursor: pointer; /* تصحیح غلط املایی cvrs0r */
+}
+
+.panel {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: 320px;
+  max-width: 80vw;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(11, 42, 74, 0.15);
+  padding: 14px;
+  z-index: 5;
+  font-size: 14px;
+}
+
+.more:hover .panel,
+.more:focus-within .panel {
+  display: block;
+}
+
+/* Footer */
 .ft {
   background: var(--deep);
   color: #b9cde1;
@@ -403,30 +585,37 @@ nav a.on {
   padding: 52px 0 0;
   font-size: 14px;
 }
+
 .fcols {
   display: flex;
   flex-wrap: wrap;
   gap: 36px;
 }
+
 .fcols > div {
   flex: 1 1 200px;
 }
+
 .fcols h4 {
   color: #fff;
   margin: 0 0 12px;
   font-size: 15px;
 }
+
 .fcols a {
   display: block;
   padding: 3px 0;
   color: #b9cde1;
 }
+
 .fcols a:hover {
   color: #fff;
 }
+
 .fcols .about {
   flex: 2 1 320px;
 }
+
 .fb {
   margin-top: 36px;
   border-top: 1px solid #20456b;
@@ -439,21 +628,7 @@ nav a.on {
   color: #93adc7;
 }
 
-nav {
-  gap: 0;
-}
-nav a {
-  padding: 8px 7px !important;
-  font-size: 13.5px !important;
-}
-.bar > .btn {
-  padding: 10px 14px !important;
-  font-size: 13px !important;
-}
-.bar {
-  gap: 12px 10px !important;
-  padding: 12px 18px !important;
-}
+/* Responsive Media Queries */
 @media (max-width: 1020px) {
   .toggle {
     display: block;
@@ -475,6 +650,7 @@ nav a {
     padding: 11px 14px;
   }
 }
+
 @media (max-width: 760px) {
   .ban .tx {
     padding: 30px 24px;
@@ -501,6 +677,13 @@ nav a {
     padding-bottom: 6px;
   }
 }
+
+@media (max-width: 700px) {
+  .co-body {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media print {
   .top,
   nav,
@@ -512,103 +695,5 @@ nav a {
   .ban {
     background: none;
     color: #000;
-  }
-}
-
-.slot {
-  border: 2px dashed var(--line);
-  border-radius: 12px;
-  background: #fff;
-  color: var(--mute);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 170px;
-  text-align: center;
-  padding: 12px;
-  font-size: 14px;
-}
-.co {
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 22px;
-  margin-bottom: 22px;
-}
-.co-head {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  flex-wrap: wrap;
-  margin-bottom: 14px;
-}
-.co-head h3 {
-  margin: 0;
-  flex: 1;
-  color: var(--deep);
-}
-.co-head h3 small {
-  color: var(--mute);
-  font-weight: 400;
-}
-.co-logo {
-  height: 56px;
-  width: auto;
-  max-width: 140px;
-  object-fit: contain;
-}
-.co-body {
-  display: grid;
-  grid-template-columns: 1fr 240px;
-  gap: 20px;
-  align-items: start;
-}
-.co-body h4 {
-  margin: 0 0 6px;
-  color: var(--brand);
-}
-.co-body p {
-  margin: 0 0 10px;
-}
-.ext {
-  color: var(--brand);
-  font-size: 14px;
-}
-.more {
-  position: relative;
-  display: inline-block;
-  margin-top: 10px;
-}
-.more-btn {
-  border: 1px solid var(--brand);
-  background: none;
-  color: var(--brand);
-  border-radius: 8px;
-  padding: 6px 14px;
-  font: inherit;
-  cursor: pointer;
-}
-.panel {
-  display: none;
-  position: absolute;
-  right: 0;
-  top: calc(100% + 8px);
-  width: 320px;
-  max-width: 80vw;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  box-shadow: 0 10px 30px rgba(11, 42, 74, 0.15);
-  padding: 14px;
-  z-index: 5;
-  font-size: 14px;
-}
-.more:hover .panel,
-.more:focus-within .panel {
-  display: block;
-}
-@media (max-width: 700px) {
-  .co-body {
-    grid-template-columns: 1fr;
   }
 }
