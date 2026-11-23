@@ -116,7 +116,9 @@ a {
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 12px ;
+  background-color: #ffffff;
+
 }
 .brand img {
   width: 54px;
