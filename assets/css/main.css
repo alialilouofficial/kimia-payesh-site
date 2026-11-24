@@ -471,7 +471,7 @@ nav a.on {
 
 /* Company / Slot Components */
 .slot {
-  border: 2px dashed var(--line);
+  border: 2px dashed var(line);
   border-radius: 12px;
   background: #fff;
   color: var(--mute);
