@@ -10,6 +10,12 @@
     />
     <link rel="icon" href="../../assets/img/favicon.ico" />
     <link rel="stylesheet" href="../../assets/css/main.css" />
+      <style>
+      .gal{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:12px}
+      .gal figure{margin:0;aspect-ratio:4/3;background:#eef3f8;border:2px dashed #b8c8d8;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#6b7c8d;font-size:14px}
+      .gal img{width:100%;height:100%;object-fit:cover;display:block}
+      @media(max-width:560px){.gal{grid-template-columns:1fr}}
+    </style>
   </head>
   <body>
     <div class="top">
@@ -56,7 +62,7 @@
         <a class="brand" href="../../index.html"
           ><img
             style="height: 70px; width: 70px"
-            src="/assets/img/logo.png"
+            src="../../assets/img/logo.png"
             alt="لوگوی کیمیا پایش آب"
           /><span
             ><b style="font-size: 20px">کیمیا پایش تبریز</b
@@ -75,13 +81,12 @@
         <nav id="mainNav" aria-label="منوی اصلی">
           <a href="../../index.html">صفحه اول</a>
           <a href="../laboratory/laboratory.html">خدمات آزمایشگاهی</a>
-          <a href="../engineering/engineering.html">مشاوره و فنی مهندسی</a>
+          <a href="../engineering/engineering%20Main.html">خدمات مشاوره و فنی مهندسی</a>
           <a href="../standards/standards.html">دستورالعمل و استانداردها</a>
-          <a href="../products/products.html">فروش تجهیزات و مواد</a>
+          <a href="../products/products.html">فروش تجهیزات و مواد شیمیایی</a>
           <a class="on" aria-current="page" href="about.html">درباره ما</a>
-          <a href="contact.html">تماس با ما</a>
         </nav>
-        <a class="btn" href="service-request.html">درخواست خدمات</a>
+        <a class="btn" href="#">درخواست خدمات</a>
       </div>
     </div>
 
@@ -125,9 +130,13 @@
             اساتید و محققین محترم، صنعتگران و کارخانجات دولتی قرار دهد.
           </p>
 
-          <p style="margin-top: 24px">
-            <a class="btn" href="gallery.html">گالری تصاویر</a>
-          </p>
+          <h2>تصاویر مرتبط به آزمایشگاه</h2>
+          <div class="gal">
+            <figure><img src="../../assets/img/about-1.jpg" alt="تصویر آزمایشگاه ۱" /></figure>
+            <figure><img src="../../assets/img/about-2.jpg" alt="تصویر آزمایشگاه ۲" /></figure>
+            <figure><img src="../../assets/img/about-3.jpg" alt="تصویر آزمایشگاه ۳" /></figure>
+            <figure><img src="../../assets/img/about-4.jpg" alt="تصویر آزمایشگاه ۴" /></figure>
+          </div>
         </article>
 
         <!-- ستون کناری -->
@@ -137,11 +146,7 @@
             <a class="l on" href="about.html" aria-current="page"
               >معرفی شرکت <span>‹</span></a
             >
-            <a class="l" href="gallery.html">گالری تصاویر <span>‹</span></a>
-            <a class="l" href="contact.html">تماس با ما <span>‹</span></a>
-            <a class="l" href="service-request.html"
-              >درخواست خدمات <span>‹</span></a
-            >
+            
           </div>
           <div class="box cta">
             <h3>نیاز به مشاوره دارید؟</h3>
@@ -179,14 +184,16 @@
           </div>
           <div>
             <h4>خدمات</h4>
-            <a href="../standards/water.html">بخش آب و فاضلاب</a>
-            <a href="../standards/air.html">بخش هوا</a>
+            <a href="../laboratory/trusted/water-wastewater.html">بخش آب و فاضلاب</a>
+            <a href="../laboratory/trusted/air.html">بخش هوا</a>
+            <a href="../laboratory/trusted/heavy-metals.html">فلزات سنگین</a>
+            <a href="../laboratory/trusted/infectious-waste.html">پسماند عفونی</a>
+            <a href="../engineering/wastewater-treatment.html">تصفیه‌خانه فاضلاب</a>
           </div>
           <div>
             <h4>دسترسی سریع</h4>
             <a href="../standards/standards.html">دستورالعمل‌ها</a>
             <a href="../standards/service-tariffs.html">تعرفه خدمات</a>
-            <a href="gallery.html">گالری تصاویر</a>
           </div>
           <div>
             <h4>تماس با ما</h4>
