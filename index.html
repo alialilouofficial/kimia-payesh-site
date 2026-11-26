@@ -17,6 +17,14 @@
       crossorigin
     />
     <link rel="stylesheet" href="assets/css/main.css" />
+    <meta name="view-transition" content="same-origin" />
+    <style>
+      ::view-transition-old(root),
+      ::view-transition-new(root) { animation-duration: .35s; }
+      @media (prefers-reduced-motion: reduce) {
+        ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+      }
+    </style>
   </head>
   <body>
     <!-- ═══ نوار بالا ═══ -->
@@ -88,8 +96,7 @@
           >
           <a href="pages/standards/standards.html">دستورالعمل و استانداردها</a>
           <a href="pages/products/products.html">فروش تجهیزات و مواد شیمیایی</a>
-          <a href="pages/about/about.html">درباره ما</a>
-
+          <a href="/pages/about/about.html">درباره ما</a>
         </nav>
         <a class="btn" href="#">درخواست خدمات</a>
       </div>
