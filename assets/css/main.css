@@ -127,12 +127,18 @@ a {
 }
 
 /* Navigation */
+/* Navigation */
 nav {
   display: flex;
   flex-wrap: wrap;
   gap: 0;
   flex: 1;
   justify-content: center;
+}
+
+nav > a,
+nav .nav-item {
+  position: relative;
 }
 
 nav a {
@@ -142,10 +148,12 @@ nav a {
   font-weight: 500;
   color: var(--ink);
   white-space: nowrap;
+  display: block;
 }
 
-nav a:hover,
-nav a.on {
+nav > a:hover,
+nav > a.on,
+nav .nav-item:hover > .nav-link {
   background: #e8f2fb;
   color: var(--brand);
 }
@@ -153,6 +161,83 @@ nav a.on {
 nav a.on {
   font-weight: 600;
 }
+
+/* Dropdown Menu */
+.nav-item {
+  position: relative;
+}
+
+.nav-item .nav-link {
+  cursor: pointer;
+}
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 60, 110, 0.15);
+  min-width: 220px;
+  padding: 8px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+  z-index: 1000;
+  margin-top: 4px;
+}
+
+.nav-item:hover .dropdown,
+.nav-item.active .dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown a {
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--ink);
+  display: block;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.dropdown a:hover {
+  background: #e8f2fb;
+  color: var(--brand);
+}
+
+/* زیرمنوی سطح دوم (سطح سوم منو) */
+.dropdown .nav-item.sub {
+  position: relative;
+}
+
+.dropdown .submenu {
+  top: 0;
+  right: 100%;
+  margin-top: 0;
+  margin-right: 6px;
+}
+
+.dropdown .nav-item.sub:hover > .submenu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* فلش کوچک برای آیتمهای دارای زیرمنو */
+.dropdown .nav-item.sub > .nav-link::after {
+  content: "‹";
+  float: left;
+  color: var(--mute);
+  font-size: 15px;
+  line-height: 1;
+}
+
+
 
 /* Buttons */
 .btn {
@@ -649,7 +734,66 @@ nav a.on {
   nav a {
     padding: 11px 14px;
   }
+  
+  /* Dropdown در موبایل */
+  .nav-item {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .dropdown {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    box-shadow: none;
+    border: none;
+    border-right: 2px solid var(--line);
+    border-radius: 0;
+    margin-right: 16px;
+    padding: 4px 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+  
+  .nav-item.active .dropdown {
+    max-height: 500px;
+  }
+  
+  .dropdown a {
+    padding: 8px 12px;
+    font-size: 12.5px;
+  }
+
+
+  /* زیرمنوهای تودرتو در موبایل */
+  .dropdown .nav-item.sub {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .dropdown .submenu {
+    position: static;
+    margin-right: 16px;
+    margin-top: 0;
+    border-right: 2px solid var(--line);
+    box-shadow: none;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: max-height 0.3s ease;
+  }
+
+  .dropdown .nav-item.sub.active > .submenu {
+    max-height: 400px;
+  }
+
 }
+
+
 
 @media (max-width: 760px) {
   .ban .tx {
