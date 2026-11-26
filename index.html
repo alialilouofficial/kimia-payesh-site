@@ -17,15 +17,23 @@
       crossorigin
     />
     <link rel="stylesheet" href="assets/css/main.css" />
-       <meta name="view-transition" content="same-origin" />
+
     <style>
+      @view-transition {
+        navigation: auto;
+      }
+
       ::view-transition-old(root),
-      ::view-transition-new(root) { animation-duration: .35s; }
+      ::view-transition-new(root) {
+        animation-duration: 0.5s;
+      }
+
       @media (prefers-reduced-motion: reduce) {
-        ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+        @view-transition {
+          navigation: none;
+        }
       }
     </style>
-
   </head>
   <body>
     <!-- ═══ نوار بالا ═══ -->

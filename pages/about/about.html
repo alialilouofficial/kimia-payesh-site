@@ -10,20 +10,22 @@
     />
     <link rel="icon" href="../../assets/img/favicon.ico" />
     <link rel="stylesheet" href="../../assets/css/main.css" />
-        <meta name="view-transition" content="same-origin" />
-      <style>
-      .gal{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:12px}
-      .gal figure{margin:0;aspect-ratio:4/3;background:#eef3f8;border:2px dashed #b8c8d8;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#6b7c8d;font-size:14px}
-      .gal img{width:100%;height:100%;object-fit:cover;display:block}
-      @media(max-width:560px){.gal{grid-template-columns:1fr}}
-         ::view-transition-old(root),
-      ::view-transition-new(root) { animation-duration: .35s; }
-      @media (prefers-reduced-motion: reduce) {
-        ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+
+    <style>
+      @view-transition {
+        navigation: auto;
       }
 
+      ::view-transition-old(root),
+      ::view-transition-new(root) {
+        animation-duration: 0.5s;
+      }
 
-      
+      @media (prefers-reduced-motion: reduce) {
+        @view-transition {
+          navigation: none;
+        }
+      }
     </style>
   </head>
   <body>
@@ -90,7 +92,9 @@
         <nav id="mainNav" aria-label="منوی اصلی">
           <a href="../../index.html">صفحه اول</a>
           <a href="../laboratory/laboratory.html">خدمات آزمایشگاهی</a>
-          <a href="../engineering/engineering%20Main.html">خدمات مشاوره و فنی مهندسی</a>
+          <a href="../engineering/engineering%20Main.html"
+            >خدمات مشاوره و فنی مهندسی</a
+          >
           <a href="../standards/standards.html">دستورالعمل و استانداردها</a>
           <a href="../products/products.html">فروش تجهیزات و مواد شیمیایی</a>
           <a class="on" aria-current="page" href="about.html">درباره ما</a>
@@ -141,10 +145,18 @@
 
           <h2>تصاویر مرتبط به آزمایشگاه</h2>
           <div class="gal">
-            <figure><img src="../../assets/img/about-1.jpg" alt="تصویر آزمایشگاه ۱" /></figure>
-            <figure><img src="../../assets/img/about-2.jpg" alt="تصویر آزمایشگاه ۲" /></figure>
-            <figure><img src="../../assets/img/about-3.jpg" alt="تصویر آزمایشگاه ۳" /></figure>
-            <figure><img src="../../assets/img/about-4.jpg" alt="تصویر آزمایشگاه ۴" /></figure>
+            <figure>
+              <img src="../../assets/img/about-1.jpg" alt="تصویر آزمایشگاه ۱" />
+            </figure>
+            <figure>
+              <img src="../../assets/img/about-2.jpg" alt="تصویر آزمایشگاه ۲" />
+            </figure>
+            <figure>
+              <img src="../../assets/img/about-3.jpg" alt="تصویر آزمایشگاه ۳" />
+            </figure>
+            <figure>
+              <img src="../../assets/img/about-4.jpg" alt="تصویر آزمایشگاه ۴" />
+            </figure>
           </div>
         </article>
 
@@ -155,7 +167,6 @@
             <a class="l on" href="about.html" aria-current="page"
               >معرفی شرکت <span>‹</span></a
             >
-            
           </div>
           <div class="box cta">
             <h3>نیاز به مشاوره دارید؟</h3>
@@ -193,11 +204,17 @@
           </div>
           <div>
             <h4>خدمات</h4>
-            <a href="../laboratory/trusted/water-wastewater.html">بخش آب و فاضلاب</a>
+            <a href="../laboratory/trusted/water-wastewater.html"
+              >بخش آب و فاضلاب</a
+            >
             <a href="../laboratory/trusted/air.html">بخش هوا</a>
             <a href="../laboratory/trusted/heavy-metals.html">فلزات سنگین</a>
-            <a href="../laboratory/trusted/infectious-waste.html">پسماند عفونی</a>
-            <a href="../engineering/wastewater-treatment.html">تصفیه‌خانه فاضلاب</a>
+            <a href="../laboratory/trusted/infectious-waste.html"
+              >پسماند عفونی</a
+            >
+            <a href="../engineering/wastewater-treatment.html"
+              >تصفیه‌خانه فاضلاب</a
+            >
           </div>
           <div>
             <h4>دسترسی سریع</h4>
