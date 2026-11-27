@@ -67,3 +67,50 @@
     }
   });
 })();
+
+// اسلایدر هیرو
+(function () {
+  var slides = document.querySelectorAll(".hero-slider .slide");
+  if (slides.length < 2) return;
+  var cur = 0,
+    timer;
+
+  function go(n, dir) {
+    var old = slides[cur];
+    cur = (n + slides.length) % slides.length;
+    var next = slides[cur];
+    if (old === next) return;
+
+    // اسلاید جدید از یک سمت شروع می‌شود
+    next.style.transition = "none";
+    next.style.transform = "translateX(" + (dir > 0 ? "-60px" : "60px") + ")";
+    void next.offsetWidth; // اعمال فوری
+    next.style.transition = "";
+    next.style.transform = "";
+
+    // اسلاید قبلی به سمت دیگر می‌رود
+    old.classList.remove("active");
+    old.style.transform = "translateX(" + (dir > 0 ? "60px" : "-60px") + ")";
+    next.classList.add("active");
+    setTimeout(function () {
+      old.style.transform = "";
+    }, 650);
+  }
+
+  function auto() {
+    clearInterval(timer);
+    timer = setInterval(function () {
+      go(cur + 1, 1);
+    }, 6000);
+  }
+
+  document.querySelector(".sl-next").addEventListener("click", function () {
+    go(cur + 1, 1);
+    auto();
+  });
+  document.querySelector(".sl-prev").addEventListener("click", function () {
+    go(cur - 1, -1);
+    auto();
+  });
+  auto();
+})();
