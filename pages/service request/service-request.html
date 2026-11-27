@@ -10,22 +10,18 @@
     />
     <link rel="icon" href="../../assets/img/favicon.ico" />
     <link rel="stylesheet" href="../../assets/css/main.css" />
-      <style>
-      .ct{width:100%;border-collapse:collapse;margin-top:12px;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06)}
-      .ct th,.ct td{padding:14px 16px;border-bottom:1px solid #e3ebf3;text-align:right;vertical-align:top}
-      .ct th{width:34%;background:#f3f8fc;color:#005a9e;font-weight:700}
-      .ct tr:last-child th,.ct tr:last-child td{border-bottom:0}
-      .ct a{color:#005a9e;text-decoration:none;direction:ltr;display:inline-block}
-      .ct a:hover{text-decoration:underline}
-      .tbl-wrap{overflow-x:auto}
-      @media(max-width:560px){.ct th,.ct td{display:block;width:auto}.ct th{padding-bottom:4px;border-bottom:0}}
-    </style>
+
     <meta name="view-transition" content="same-origin" />
     <style>
       ::view-transition-old(root),
-      ::view-transition-new(root) { animation-duration: .35s; }
+      ::view-transition-new(root) {
+        animation-duration: 0.35s;
+      }
       @media (prefers-reduced-motion: reduce) {
-        ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+        ::view-transition-old(root),
+        ::view-transition-new(root) {
+          animation: none;
+        }
       }
     </style>
   </head>
@@ -91,14 +87,137 @@
           <span></span>
         </button>
         <nav id="mainNav" aria-label="منوی اصلی">
-          <a href="../../index.html">صفحه اول</a>
-          <a href="../laboratory/laboratory.html">خدمات آزمایشگاهی</a>
-          <a href="../engineering/engineering%20Main.html">خدمات مشاوره فنی و مهندسی</a>
-          <a href="../standards/standards.html">دستورالعمل و استانداردها</a>
-          <a href="../products/products.html" >فروش تجهیزات و مواد شیمیایی</a>
-          <a href="../about/about.html">درباره ما</a>
+          <a href="/index.html">صفحه اول</a>
+
+          <div class="nav-item has-dropdown">
+            <a href="/pages/laboratory/laboratory.html" class="nav-link"
+              >خدمات آزمایشگاهی</a
+            >
+            <button
+              class="submenu-toggle"
+              aria-label="باز کردن زیرمنو"
+            ></button>
+            <div class="dropdown">
+              <div class="nav-item sub has-dropdown">
+                <a
+                  href="/pages/laboratory/trusted/TrustMain.html"
+                  class="nav-link"
+                  >آزمایشگاه معتمد</a
+                >
+                <button
+                  class="submenu-toggle"
+                  aria-label="باز کردن زیرمنو"
+                ></button>
+                <div class="dropdown submenu">
+                  <a href="/pages/laboratory/trusted/air.html">هوا</a>
+                  <a href="/pages/laboratory/trusted/heavy-metals.html"
+                    >فلزات سنگین</a
+                  >
+                  <a href="/pages/laboratory/trusted/infectious-waste.html"
+                    >زباله عفونی</a
+                  >
+                  <a href="/pages/laboratory/trusted/water-wastewater.html"
+                    >آب و فاضلاب</a
+                  >
+                </div>
+              </div>
+              <a href="/pages/laboratory/water-control.html">کنترل آب</a>
+              <a href="/pages/laboratory/company-records.html">رزومه و سوابق</a>
+            </div>
+          </div>
+
+          <div class="nav-item has-dropdown">
+            <a href="/pages/engineering/engineering Main.html" class="nav-link"
+              >خدمات مشاوره و فنی مهندسی</a
+            >
+            <button
+              class="submenu-toggle"
+              aria-label="باز کردن زیرمنو"
+            ></button>
+            <div class="dropdown">
+              <a href="/pages/engineering/wastewater-treatment.html"
+                >تصفیه فاضلاب</a
+              >
+              <a href="/pages/engineering/environmental-management.html"
+                >مدیریت محیط زیست</a
+              >
+            </div>
+          </div>
+
+          <div class="nav-item has-dropdown">
+            <a href="/pages/standards/standards.html" class="nav-link"
+              >دستورالعمل و استانداردها</a
+            >
+            <button
+              class="submenu-toggle"
+              aria-label="باز کردن زیرمنو"
+            ></button>
+            <div class="dropdown">
+              <div class="nav-item sub has-dropdown">
+                <a href="/pages/standards/water.html" class="nav-link"
+                  >آب و فاضلاب</a
+                >
+                <button
+                  class="submenu-toggle"
+                  aria-label="باز کردن زیرمنو"
+                ></button>
+                <div class="dropdown submenu">
+                  <a href="/pages/standards/water-wastewater/water-tests.html"
+                    >دستورالعمل آزمایشها</a
+                  >
+                  <a
+                    href="/pages/standards/water-wastewater/laws-standards.html"
+                    >قوانین و استانداردها</a
+                  >
+                </div>
+              </div>
+
+              <a href="/pages/standards/air.html">هوا</a>
+
+              <div class="nav-item sub has-dropdown">
+                <a href="/pages/standards/soil.html" class="nav-link">خاک</a>
+                <button
+                  class="submenu-toggle"
+                  aria-label="باز کردن زیرمنو"
+                ></button>
+                <div class="dropdown submenu">
+                  <a href="/pages/standards/soil/soil-tests.html"
+                    >دستور کار آزمایشات</a
+                  >
+                  <a href="/pages/standards/soil/sample-preparation.html"
+                    >دستورالعمل آمادهسازی نمونهها</a
+                  >
+                </div>
+              </div>
+
+              <a href="/pages/standards/national-international-regulations.html"
+                >آییننامههای ملی و بینالمللی</a
+              >
+              <a href="/pages/standards/service-tariffs.html">تعرفه خدمات</a>
+            </div>
+          </div>
+
+          <div class="nav-item has-dropdown">
+            <a href="/pages/products/products.html" class="nav-link"
+              >فروش تجهیزات و مواد شیمیایی</a
+            >
+            <button
+              class="submenu-toggle"
+              aria-label="باز کردن زیرمنو"
+            ></button>
+            <div class="dropdown">
+              <a href="/pages/products/chemicals.html">مواد شیمیایی</a>
+              <a href="/pages/products/laboratory-equipment.html"
+                >تجهیزات آزمایشگاهی</a
+              >
+            </div>
+          </div>
+
+          <a href="/pages/about/about.html">درباره ما</a>
         </nav>
-        <a class="btn" href="service-request.html" aria-current="page">درخواست خدمات</a>
+        <a class="btn" href="service-request.html" aria-current="page"
+          >درخواست خدمات</a
+        >
       </div>
     </div>
 
@@ -113,29 +232,67 @@
           <h1>درخواست خدمات</h1>
           <p>راه‌های ارتباط با کیمیا پایش آب تبریز</p>
         </div>
-        <div class="ph" style="background-image: url(../../assets/img/hero-lab.jpg)"></div>
+        <div
+          class="ph"
+          style="background-image: url(../../assets/img/hero-lab.jpg)"
+        ></div>
       </div>
     </div>
 
     <!-- ═══ بدنه ═══ -->
     <div class="wrap">
-      <article class="main" style="margin-top:20px">
+      <article class="main" style="margin-top: 20px">
         <h2>اطلاعات تماس</h2>
         <div class="tbl-wrap">
           <table class="ct">
-            <tr><th>تلفن تماس</th><td><a href="tel:+984133377001">۰۴۱ ۳۳۳۷۷۰۰۱</a></td></tr>
-            <tr><th>نمابر (فاکس)</th><td><a href="tel:+984133377002">۰۴۱ ۳۳۳۷۷۰۰۲</a></td></tr>
-            <tr><th>واتساپ</th><td><a href="https://wa.me/989148443045" target="_blank" rel="noopener">+۹۸ ۹۱۴ ۸۴۴ ۳۰۴۵</a></td></tr>
-            <tr><th>ایمیل</th><td><a href="mailto:info@kpatco.ir">info@kpatco.ir</a></td></tr>
-            <tr><th>وب‌سایت</th><td><a href="https://www.kpatco.ir" target="_blank" rel="noopener">www.kpatco.ir</a></td></tr>
+            <tr>
+              <th>تلفن تماس</th>
+              <td><a href="tel:+984133377001">۰۴۱ ۳۳۳۷۷۰۰۱</a></td>
+            </tr>
+            <tr>
+              <th>نمابر (فاکس)</th>
+              <td><a href="tel:+984133377002">۰۴۱ ۳۳۳۷۷۰۰۲</a></td>
+            </tr>
+            <tr>
+              <th>واتساپ</th>
+              <td>
+                <a
+                  href="https://wa.me/989148443045"
+                  target="_blank"
+                  rel="noopener"
+                  >+۹۸ ۹۱۴ ۸۴۴ ۳۰۴۵</a
+                >
+              </td>
+            </tr>
+            <tr>
+              <th>ایمیل</th>
+              <td><a href="mailto:info@kpatco.ir">info@kpatco.ir</a></td>
+            </tr>
+            <tr>
+              <th>وب‌سایت</th>
+              <td>
+                <a href="https://www.kpatco.ir" target="_blank" rel="noopener"
+                  >www.kpatco.ir</a
+                >
+              </td>
+            </tr>
           </table>
         </div>
 
         <h2>آدرس پستی</h2>
         <div class="tbl-wrap">
           <table class="ct">
-            <tr><th>نشانی</th><td>تبریز، خیابان آزادی، اول خیابان گلباد، ساختمان پزشکان امین، طبقه ۳، واحد شمالی</td></tr>
-            <tr><th>کد پستی</th><td>۵۱۶۵۶۵۴۴۷۰</td></tr>
+            <tr>
+              <th>نشانی</th>
+              <td>
+                تبریز، خیابان آزادی، اول خیابان گلباد، ساختمان پزشکان امین، طبقه
+                ۳، واحد شمالی
+              </td>
+            </tr>
+            <tr>
+              <th>کد پستی</th>
+              <td>۵۱۶۵۶۵۴۴۷۰</td>
+            </tr>
           </table>
         </div>
       </article>
@@ -166,11 +323,17 @@
           </div>
           <div>
             <h4>خدمات</h4>
-            <a href="../laboratory/trusted/water-wastewater.html">بخش آب و فاضلاب</a>
+            <a href="../laboratory/trusted/water-wastewater.html"
+              >بخش آب و فاضلاب</a
+            >
             <a href="../laboratory/trusted/air.html">بخش هوا</a>
             <a href="../laboratory/trusted/heavy-metals.html">فلزات سنگین</a>
-            <a href="../laboratory/trusted/infectious-waste.html">پسماند عفونی</a>
-            <a href="../engineering/wastewater-treatment.html">تصفیه‌خانه فاضلاب</a>
+            <a href="../laboratory/trusted/infectious-waste.html"
+              >پسماند عفونی</a
+            >
+            <a href="../engineering/wastewater-treatment.html"
+              >تصفیه‌خانه فاضلاب</a
+            >
           </div>
           <div>
             <h4>دسترسی سریع</h4>

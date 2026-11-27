@@ -11,6 +11,23 @@
     />
     <link rel="icon" href="../../assets/img/logo.png" />
     <link rel="stylesheet" href="../../assets/css/main.css" />
+
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+
+      ::view-transition-old(root),
+      ::view-transition-new(root) {
+        animation-duration: 0.7s;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        @view-transition {
+          navigation: none;
+        }
+      }
+    </style>
   </head>
   <body>
     <div class="top">
@@ -207,7 +224,9 @@
           <a href="/pages/about/about.html">درباره ما</a>
         </nav>
 
-        <a class="btn" href="/pages/service request/service-request.html">درخواست خدمات</a>
+        <a class="btn" href="/pages/service request/service-request.html"
+          >درخواست خدمات</a
+        >
       </div>
     </div>
 
