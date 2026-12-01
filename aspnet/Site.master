@@ -78,7 +78,7 @@
       <div><h4>دسترسی سریع</h4><a href="#">دستورالعمل‌ها</a><a href="#">تعرفه خدمات</a><a href="#">گالری تصاویر</a><a href="#">نظرسنجی</a></div>
       <div><h4>تماس با ما</h4><span style="display:block">تبریز، خیابان آزادی، اول خیابان گلباد، ساختمان پزشکان امین، طبقه ۳، واحد شمالی</span><a href="#">۰۴۱ ۳۳۳۷۷۰۰۱</a><a href="#">info@kpatco.ir</a></div>
     </div>
-    <div class="fb"><span>© ۱۳۸۵ – ۱۴۰۵ کلیه حقوق متعلق به شرکت کیمیا پایش آب تبریز است.</span><span>طراحی: GSS.Co</span></div>
+    <div class="fb"><span>© ۱۳۸۵ – ۱۴۰۵ کلیه حقوق متعلق به شرکت کیمیا پایش آب تبریز است.</span><span>طراحی: ali.soheil</span></div>
   </div></footer>
 </form>
 <script src="<%= ResolveUrl("~/assets/js/main.js") %>"></script>
