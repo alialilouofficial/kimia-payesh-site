@@ -8,6 +8,24 @@
     <meta name="description" content="قوانین و استانداردهای هوا" />
     <link rel="icon" href="../../assets/img/logo.png" />
     <link rel="stylesheet" href="../../assets/css/main.css" />
+
+    <style>
+      /* Page transitions */
+      @view-transition {
+        navigation: auto;
+      }
+
+      ::view-transition-old(root),
+      ::view-transition-new(root) {
+        animation-duration: 0.5s;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        @view-transition {
+          navigation: none;
+        }
+      }
+    </style>
   </head>
   <body>
     <div class="top">
@@ -110,7 +128,9 @@
           </div>
 
           <div class="nav-item has-dropdown">
-            <a href="../../pages/engineering/engineering%20Main.html" class="nav-link"
+            <a
+              href="../../pages/engineering/engineering%20Main.html"
+              class="nav-link"
               >خدمات مشاوره و فنی مهندسی</a
             >
             <button
@@ -148,7 +168,8 @@
                   aria-label="باز کردن زیرمنو"
                 ></button>
                 <div class="dropdown submenu">
-                  <a href="../../pages/standards/water-wastewater/water-tests.html"
+                  <a
+                    href="../../pages/standards/water-wastewater/water-tests.html"
                     >دستورالعمل آزمایشها</a
                   >
                   <a
@@ -161,7 +182,9 @@
               <a href="../../pages/standards/air.html">هوا</a>
 
               <div class="nav-item sub has-dropdown">
-                <a href="../../pages/standards/soil.html" class="nav-link">خاک</a>
+                <a href="../../pages/standards/soil.html" class="nav-link"
+                  >خاک</a
+                >
                 <button
                   class="submenu-toggle"
                   aria-label="باز کردن زیرمنو"
@@ -176,10 +199,13 @@
                 </div>
               </div>
 
-              <a href="../../pages/standards/national-international-regulations.html"
+              <a
+                href="../../pages/standards/national-international-regulations.html"
                 >آییننامههای ملی و بینالمللی</a
               >
-              <a href="../../pages/standards/service-tariffs.html">تعرفه خدمات</a>
+              <a href="../../pages/standards/service-tariffs.html"
+                >تعرفه خدمات</a
+              >
             </div>
           </div>
 
@@ -200,7 +226,9 @@
           </div>
 
           <div class="nav-item has-dropdown">
-            <a href="../../pages/about/about.html" class="nav-link">درباره ما</a>
+            <a href="../../pages/about/about.html" class="nav-link"
+              >درباره ما</a
+            >
             <button
               class="submenu-toggle"
               aria-label="باز کردن زیرمنو"

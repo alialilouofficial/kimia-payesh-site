@@ -8,6 +8,24 @@
     <meta name="description" content="دستور کار آزمایشات - خاک" />
     <link rel="icon" href="../../../assets/img/logo.png" />
     <link rel="stylesheet" href="../../../assets/css/main.css" />
+
+    <style>
+      /* Page transitions */
+      @view-transition {
+        navigation: auto;
+      }
+
+      ::view-transition-old(root),
+      ::view-transition-new(root) {
+        animation-duration: 0.5s;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        @view-transition {
+          navigation: none;
+        }
+      }
+    </style>
   </head>
   <body>
     <div class="top">
