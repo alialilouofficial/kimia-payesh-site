@@ -1690,3 +1690,303 @@ footer.ft .fb {
     transition: none;
   }
 }
+
+/* ═══════════════════════════════════════════════
+   بهبود صفحه اصلی — این بخش را به انتهای main.css اضافه کنید
+   ═══════════════════════════════════════════════ */
+
+.home-sections {
+  display: grid;
+  gap: 40px;
+  margin: 32px 0 56px;
+}
+
+/* ───── معرفی شرکت ───── */
+.intro-section {
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 36px 44px;
+  box-shadow: 0 10px 30px rgba(0, 60, 110, 0.06);
+  overflow: hidden;
+}
+
+.intro-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 6px;
+  height: 100%;
+  background: linear-gradient(to bottom, var(--brand), var(--sky));
+}
+
+.intro-section::after {
+  content: "";
+  position: absolute;
+  left: -60px;
+  bottom: -60px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(43, 179, 232, 0.16),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.intro-text {
+  position: relative;
+  z-index: 1;
+}
+
+.intro-text p {
+  margin: 0 0 20px;
+  font-size: 16.5px;
+  line-height: 2.1;
+  color: #27405a;
+  text-align: justify;
+}
+
+/* ───── نوار آمار ───── */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.stat {
+  background: linear-gradient(135deg, var(--deep), #12497c);
+  color: #fff;
+  border-radius: 20px;
+  padding: 22px 18px;
+  text-align: center;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.stat:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(11, 42, 74, 0.28);
+}
+
+.stat b {
+  display: block;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--sky);
+}
+
+.stat span {
+  font-size: 13.5px;
+  color: #d7e6f5;
+}
+
+/* ───── عنوان بخش‌ها ───── */
+.sec-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 18px;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--deep);
+}
+
+.sec-title::before {
+  content: "";
+  width: 6px;
+  height: 28px;
+  border-radius: 6px;
+  background: linear-gradient(to bottom, var(--brand), var(--sky));
+}
+
+/* ───── کارت‌های خدمات ───── */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.svc-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  overflow: hidden;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.svc-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--sky);
+  box-shadow: 0 18px 40px rgba(0, 90, 158, 0.18);
+}
+
+.svc-img {
+  position: relative;
+  height: 190px;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+.svc-img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(11, 42, 74, 0.55), transparent 60%);
+}
+
+.svc-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 22px 24px 24px;
+}
+
+.svc-body h3 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.7;
+  color: var(--deep);
+}
+
+.svc-body p {
+  margin: 0 0 16px;
+  font-size: 14.5px;
+  line-height: 2;
+  color: var(--mute);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.svc-more {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--brand);
+}
+
+.svc-more::after {
+  content: "‹";
+  font-size: 20px;
+  line-height: 1;
+  transition: transform 0.25s ease;
+}
+
+.svc-card:hover .svc-more::after {
+  transform: translateX(-5px);
+}
+
+/* ───── نوار دعوت به اقدام ───── */
+.cta-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 34px 44px;
+  border-radius: 26px;
+  color: #fff;
+  background: linear-gradient(120deg, #004b86 0%, #0a78c2 55%, #2bb3e8 100%);
+}
+
+.cta-band h2 {
+  margin: 0 0 4px;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.cta-band p {
+  margin: 0;
+  color: #e3f1fc;
+  font-size: 15px;
+}
+
+.cta-band .btn {
+  background: #fff;
+  color: var(--brand) !important;
+  padding: 12px 28px;
+  font-size: 15px;
+}
+
+.cta-band .btn:hover {
+  background: #e8f2fb;
+}
+
+/* ───── اسلایدر: بهبود جزئی ───── */
+.hero-slider {
+  box-shadow: 0 16px 40px rgba(0, 60, 110, 0.18);
+}
+
+/* ───── ریسپانسیو ───── */
+@media (max-width: 900px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .intro-section {
+    padding: 26px 22px;
+  }
+  .cta-band {
+    padding: 26px 22px;
+    text-align: center;
+    justify-content: center;
+  }
+  .sec-title {
+    font-size: 21px;
+  }
+}
+
+/* ───── ظاهر شدن نرم هنگام اسکرول (فقط مرورگرهای پشتیبان) ───── */
+@supports (animation-timeline: view()) {
+  .svc-card,
+  .stat,
+  .cta-band,
+  .intro-section {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svc-card,
+  .stat,
+  .cta-band,
+  .intro-section {
+    animation: none;
+  }
+  .svc-card:hover,
+  .stat:hover {
+    transform: none;
+  }
+}

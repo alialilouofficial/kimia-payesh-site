@@ -1,140 +1,88 @@
-<div class="wrap hd">
-  <div class="bar">
-    <a class="brand" href="../../index.html"
-      ><img
-        style="height: 70px; width: 70px"
-        src="/assets/img/logo.png"
-        alt="لوگوی کیمیا پایش آب"
-      /><span
-        ><b style="font-size: 20px">کیمیا پایش تبریز</b
-        ><small style="font-size: 14px">Kimia Payesh Tabriz</small></span
-      ></a
-    >
-    <button
-      class="toggle"
-      id="navToggle"
-      aria-controls="mainNav"
-      aria-expanded="false"
-      aria-label="باز و بسته کردن منو"
-    >
-      <span></span>
-    </button>
-
-    <nav id="mainNav" aria-label="منوی اصلی">
-      <a href="/index.html">صفحه اول</a>
-
-      <div class="nav-item has-dropdown">
-        <a href="/pages/laboratory/laboratory.html" class="nav-link"
-          >خدمات آزمایشگاهی</a
-        >
-        <button class="submenu-toggle" aria-label="باز کردن زیرمنو"></button>
-        <div class="dropdown">
-          <div class="nav-item sub has-dropdown">
-            <a href="/pages/laboratory/trusted/TrustMain.html" class="nav-link"
-              >آزمایشگاه معتمد</a
-            >
-            <button
-              class="submenu-toggle"
-              aria-label="باز کردن زیرمنو"
-            ></button>
-            <div class="dropdown submenu">
-              <a href="/pages/laboratory/trusted/air.html">هوا</a>
-              <a href="/pages/laboratory/trusted/heavy-metals.html"
-                >فلزات سنگین</a
-              >
-              <a href="/pages/laboratory/trusted/infectious-waste.html"
-                >زباله عفونی</a
-              >
-              <a href="/pages/laboratory/trusted/water-wastewater.html"
-                >آب و فاضلاب</a
-              >
-            </div>
+    <!-- ═══ بدنه اصلی (جایگزین کل بخش قبلی) ═══ -->
+    <div class="wrap">
+      <div class="home-sections">
+        <!-- معرفی شرکت -->
+        <section class="intro-section">
+          <div class="intro-text">
+            <p>
+              شركت كيميا پايش آب تبريز در سال ۱۳۸۵ با اهداف کلی خدمات آزمایشگاهی
+              و فنی مهندسی آب و فاضلاب، مشاوره و طراحی و کنترل آلاینده‌های محیط
+              زیست و نیز تامین تجهیزات آزمایشگاهی تخصصی و مواد شیمیایی مورد نیاز
+              مراکز علمی، تحقیقاتی و صنعتی &hellip; با بهره‌گیری از امکانات و
+              تجهیزات پیشرفته و کادری مجرب و تحصیل‌کرده تاسیس گردید.
+            </p>
+            <a class="btn" href="/pages/about/about.html">بیشتر بدانید</a>
           </div>
-          <a href="/pages/laboratory/water-control.html">کنترل آب</a>
-          <a href="/pages/laboratory/company-records.html">رزومه و سوابق</a>
-        </div>
-      </div>
+        </section>
 
-      <div class="nav-item has-dropdown">
-        <a href="/pages/engineering/engineering Main.html" class="nav-link"
-          >خدمات مشاوره و فنی مهندسی</a
-        >
-        <button class="submenu-toggle" aria-label="باز کردن زیرمنو"></button>
-        <div class="dropdown">
-          <a href="/pages/engineering/wastewater-treatment.html"
-            >تصفیه فاضلاب</a
-          >
-          <a href="/pages/engineering/environmental-management.html"
-            >مدیریت محیط زیست</a
-          >
-        </div>
-      </div>
+        <!-- نوار آمار -->
+        <section class="stats" aria-label="در یک نگاه">
+          <div class="stat"><b>۱۳۸۵</b><span>سال تأسیس</span></div>
+          <div class="stat"><b>+۲۰</b><span>سال تجربه</span></div>
+          <div class="stat"><b>۳</b><span>حوزه تخصصی فعالیت</span></div>
+          <div class="stat"><b>معتمد</b><span>سازمان حفاظت محیط زیست</span></div>
+        </section>
 
-      <div class="nav-item has-dropdown">
-        <a href="/pages/standards/standards.html" class="nav-link"
-          >دستورالعمل و استانداردها</a
-        >
-        <button class="submenu-toggle" aria-label="باز کردن زیرمنو"></button>
-        <div class="dropdown">
-          <div class="nav-item sub has-dropdown">
-            <a href="/pages/standards/water.html" class="nav-link"
-              >آب و فاضلاب</a
-            >
-            <button
-              class="submenu-toggle"
-              aria-label="باز کردن زیرمنو"
-            ></button>
-            <div class="dropdown submenu">
-              <a href="/pages/standards/water-wastewater/water-tests.html"
-                >دستورالعمل آزمایشها</a
-              >
-              <a href="/pages/standards/water-wastewater/laws-standards.html"
-                >قوانین و استانداردها</a
-              >
-            </div>
+        <!-- کارت‌های خدمات -->
+        <section>
+          <h2 class="sec-title">خدمات ما</h2>
+          <div class="services-grid">
+            <a class="svc-card" href="/pages/engineering/wastewater-treatment.html">
+              <div
+                class="svc-img"
+                style="background-image: url(assets/img/hero-lab.jpg)"
+              ></div>
+              <div class="svc-body">
+                <h3>طراحی، اصلاح و راهبری تصفیه‌خانه‌های فاضلاب</h3>
+                <p>
+                  با عنایت به قوانین زیست‌محیطی کشوری و جهانی، کلیه واحدهای
+                  صنعتی واجد فاضلاب‌های بهداشتی و پساب‌های صنعتی بایستی متناسب با
+                  کیفیت و میزان فاضلاب تولیدی خود، تاسیساتی را جهت تصفیه آن ایجاد
+                  نماید.
+                </p>
+                <span class="svc-more">اطلاعات بیشتر</span>
+              </div>
+            </a>
+
+            <a class="svc-card" href="/pages/about/company-records.html">
+              <div
+                class="svc-img"
+                style="background-image: url(assets/img/hero-lab.jpg)"
+              ></div>
+              <div class="svc-body">
+                <h3>رزومه و سوابق کاری</h3>
+                <p>اهم فعالیت‌های این آزمایشگاه به شرح زیر است:</p>
+                <span class="svc-more">مشاهده سوابق</span>
+              </div>
+            </a>
+
+            <a class="svc-card" href="/pages/laboratory/trusted/heavy-metals.html">
+              <div
+                class="svc-img"
+                style="background-image: url(assets/img/hero-lab.jpg)"
+              ></div>
+              <div class="svc-body">
+                <h3>آنالیز فلزات سنگین</h3>
+                <p>
+                  اندازه‌گیری میزان فلزات سنگین در نمونه‌های آبی به روش
+                  الکتروشیمیایی پلاروگرافی و توسط دستگاه پلاروگراف محصول کمپانی
+                  Metrohm سوئیس، مدل ۸۴۴ صورت می‌گیرد.
+                </p>
+                <span class="svc-more">اطلاعات بیشتر</span>
+              </div>
+            </a>
           </div>
+        </section>
 
-          <a href="/pages/standards/air.html">هوا</a>
-
-          <div class="nav-item sub has-dropdown">
-            <a href="/pages/standards/soil.html" class="nav-link">خاک</a>
-            <button
-              class="submenu-toggle"
-              aria-label="باز کردن زیرمنو"
-            ></button>
-            <div class="dropdown submenu">
-              <a href="/pages/standards/soil/soil-tests.html"
-                >دستور کار آزمایشات</a
-              >
-              <a href="/pages/standards/soil/sample-preparation.html"
-                >دستورالعمل آمادهسازی نمونهها</a
-              >
-            </div>
+        <!-- دعوت به اقدام -->
+        <section class="cta-band">
+          <div>
+            <h2>نیاز به مشاوره یا آنالیز دارید؟</h2>
+            <p>درخواست خود را ثبت کنید تا کارشناسان ما با شما تماس بگیرند.</p>
           </div>
-
-          <a href="/pages/standards/national-international-regulations.html"
-            >آییننامههای ملی و بینالمللی</a
+          <a class="btn" href="/pages/service request/service-request.html"
+            >درخواست خدمات</a
           >
-          <a href="/pages/standards/service-tariffs.html">تعرفه خدمات</a>
-        </div>
+        </section>
       </div>
-
-      <div class="nav-item has-dropdown">
-        <a href="/pages/products/products.html" class="nav-link"
-          >فروش تجهیزات و مواد شیمیایی</a
-        >
-        <button class="submenu-toggle" aria-label="باز کردن زیرمنو"></button>
-        <div class="dropdown">
-          <a href="/pages/products/chemicals.html">مواد شیمیایی</a>
-          <a href="/pages/products/laboratory-equipment.html"
-            >تجهیزات آزمایشگاهی</a
-          >
-        </div>
-      </div>
-
-      <a href="/pages/about/about.html">درباره ما</a>
-    </nav>
-
-    <a class="btn" href="#">درخواست خدمات</a>
-  </div>
-</div>
+    </div>
