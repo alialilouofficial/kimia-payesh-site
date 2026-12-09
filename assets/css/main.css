@@ -1990,3 +1990,38 @@ footer.ft .fb {
     transform: none;
   }
 }
+
+/* ═══ ویدیوی پس‌زمینه ═══ */
+.bg-video {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bg-video video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.09; /* بین 0.3 تا 0.7 تنظیم کنید */
+}
+
+/* Safari: MP4 با پس‌زمینه سیاه، سیاهی با فیلتر حذف می‌شود */
+.bg-video.fallback video {
+  filter: invert(1) hue-rotate(180deg);
+  mix-blend-mode: multiply;
+}
+
+/* موبایل: مخفی */
+@media (max-width: 760px) {
+  .bg-video {
+    display: none;
+  }
+}
+
+@media print {
+  .bg-video {
+    display: none;
+  }
+}

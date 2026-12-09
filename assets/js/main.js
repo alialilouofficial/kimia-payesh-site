@@ -28,7 +28,7 @@
         var siblings = Array.from(item.parentElement.children).filter(
           function (el) {
             return el !== item && el.classList.contains("nav-item");
-          }
+          },
         );
         siblings.forEach(function (sibling) {
           sibling.classList.remove("active");
@@ -44,7 +44,7 @@
             var siblings = Array.from(item.parentElement.children).filter(
               function (el) {
                 return el !== item && el.classList.contains("nav-item");
-              }
+              },
             );
             siblings.forEach(function (sibling) {
               sibling.classList.remove("active");
@@ -112,11 +112,9 @@
 
 // منوی کناری درختی برای بخش دستورالعمل و استانداردها
 (function () {
-  var sc = [].slice
-    .call(document.scripts)
-    .filter(function (s) {
-      return /assets\/js\/main\.js/.test(s.getAttribute("src") || "");
-    })[0];
+  var sc = [].slice.call(document.scripts).filter(function (s) {
+    return /assets\/js\/main\.js/.test(s.getAttribute("src") || "");
+  })[0];
   if (!sc || location.pathname.indexOf("/pages/standards/") < 0) return;
   var root =
     sc.getAttribute("src").replace("assets/js/main.js", "") +
@@ -169,7 +167,8 @@
       var a = document.createElement("a");
       a.className = "l";
       a.href = root + n.h;
-      a.innerHTML = "<b>" + n.t + "</b>" + (n.c ? '<span class="ar">›</span>' : "");
+      a.innerHTML =
+        "<b>" + n.t + "</b>" + (n.c ? '<span class="ar">›</span>' : "");
       if (n.h === cur) {
         a.classList.add("on");
         a.setAttribute("aria-current", "page");
@@ -235,49 +234,50 @@
     location.pathname.indexOf("/pages/laboratory/") >= 0
   )
     return;
-  [].forEach.call(document.querySelectorAll(".side .box:not(.cta)"), function (box) {
-    var h = box.querySelector("h3");
-    if (!h || box.classList.contains("flat")) return;
-    var links = [].slice.call(box.querySelectorAll("a.l"));
-    links.forEach(function (a) {
-      var s = a.querySelector("span");
-      if (s) s.remove();
-    });
-    var wrap = document.createElement("div");
-    wrap.className = "acc-panel";
-    var inn = document.createElement("div");
-    inn.className = "acc-inner";
-    links.forEach(function (a) {
-      inn.appendChild(a);
-    });
-    wrap.appendChild(inn);
-    box.appendChild(wrap);
-    box.classList.add("flat", "open");
-    h.setAttribute("role", "button");
-    h.setAttribute("tabindex", "0");
-    function set(o) {
-      box.classList.toggle("open", o);
-      h.setAttribute("aria-expanded", o ? "true" : "false");
-    }
-    h.addEventListener("click", function () {
-      set(!box.classList.contains("open"));
-    });
-    h.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        set(!box.classList.contains("open"));
+  [].forEach.call(
+    document.querySelectorAll(".side .box:not(.cta)"),
+    function (box) {
+      var h = box.querySelector("h3");
+      if (!h || box.classList.contains("flat")) return;
+      var links = [].slice.call(box.querySelectorAll("a.l"));
+      links.forEach(function (a) {
+        var s = a.querySelector("span");
+        if (s) s.remove();
+      });
+      var wrap = document.createElement("div");
+      wrap.className = "acc-panel";
+      var inn = document.createElement("div");
+      inn.className = "acc-inner";
+      links.forEach(function (a) {
+        inn.appendChild(a);
+      });
+      wrap.appendChild(inn);
+      box.appendChild(wrap);
+      box.classList.add("flat", "open");
+      h.setAttribute("role", "button");
+      h.setAttribute("tabindex", "0");
+      function set(o) {
+        box.classList.toggle("open", o);
+        h.setAttribute("aria-expanded", o ? "true" : "false");
       }
-    });
-  });
+      h.addEventListener("click", function () {
+        set(!box.classList.contains("open"));
+      });
+      h.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          set(!box.classList.contains("open"));
+        }
+      });
+    },
+  );
 })();
 
 // منوی درختی خدمات آزمایشگاهی
 (function () {
-  var sc = [].slice
-    .call(document.scripts)
-    .filter(function (s) {
-      return /assets\/js\/main\.js/.test(s.getAttribute("src") || "");
-    })[0];
+  var sc = [].slice.call(document.scripts).filter(function (s) {
+    return /assets\/js\/main\.js/.test(s.getAttribute("src") || "");
+  })[0];
   if (!sc || location.pathname.indexOf("/pages/laboratory/") < 0) return;
   var root =
     sc.getAttribute("src").replace("assets/js/main.js", "") +
@@ -312,7 +312,8 @@
       var a = document.createElement("a");
       a.className = "l";
       a.href = root + n.h;
-      a.innerHTML = "<b>" + n.t + "</b>" + (n.c ? '<span class="ar">›</span>' : "");
+      a.innerHTML =
+        "<b>" + n.t + "</b>" + (n.c ? '<span class="ar">›</span>' : "");
       if (n.h === cur) {
         a.classList.add("on");
         a.setAttribute("aria-current", "page");
@@ -355,4 +356,47 @@
   title.addEventListener("click", function () {
     set(!box.classList.contains("open"));
   });
+})();
+
+/* ═══ ویدیوی پس‌زمینه ═══ */
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var saveData = navigator.connection && navigator.connection.saveData;
+  var mobile = window.matchMedia("(max-width: 760px)").matches;
+  if (reduce || saveData || mobile) return;
+
+  var isSafari = /^((?!chrome|android|crios|fxios).)*safari/i.test(
+    navigator.userAgent,
+  );
+
+  var wrap = document.createElement("div");
+  wrap.className = "bg-video" + (isSafari ? " fallback" : "");
+  wrap.setAttribute("aria-hidden", "true");
+
+  var video = document.createElement("video");
+  video.muted = true;
+  video.loop = true;
+  video.autoplay = true;
+  video.playsInline = true;
+  video.preload = "metadata";
+  video.setAttribute("muted", "");
+  video.setAttribute("playsinline", "");
+
+  // Safari: مستقیم MP4 ، بقیه: WebM شفاف و در صورت نبود، MP4
+  if (!isSafari) {
+    var s1 = document.createElement("source");
+    s1.src = "/assets/video/Hassan-compressed.webm";
+    s1.type = "video/webm";
+    video.appendChild(s1);
+  }
+  var s2 = document.createElement("source");
+  s2.src = "/assets/video/Hassan-compressed.mp4";
+  s2.type = "video/mp4";
+  video.appendChild(s2);
+
+  wrap.appendChild(video);
+  document.body.prepend(wrap);
+
+  var p = video.play();
+  if (p && p.catch) p.catch(function () {});
 })();
