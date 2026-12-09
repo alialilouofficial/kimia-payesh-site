@@ -2657,6 +2657,11 @@ footer.ft .fb {
   }
 }
 
+/*----------------------------------------------------------------------------استایل مربوط به انیمیشن ایندکس
+
+
+
+
 /* در انتهای main.css اضافه کنید یا جداگانه لینک کنید */
 .kp-marquee,
 .kp-fields,
@@ -2666,8 +2671,24 @@ footer.ft .fb {
   --blue: #0a74c2;
   --cyan: #27aae1;
 }
-.home-sections > section {
-  margin-block: 40px;
+/* فاصله عمودی بین بخش‌ها: فقط از همین یک مقدار کنترل می‌شود */
+.wrap .home-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding-block: 0;
+}
+.wrap .home-sections > section {
+  margin: 0;
+}
+.wrap .home-sections .sec-title {
+  margin: 6px 0 14px;
+}
+.kp-marquee {
+  padding: 10px 0;
+}
+.kp-steps {
+  margin-top: 22px;
 }
 
 /* ── نوار پارامترها: تنها حرکت دائمی صفحه ── */
