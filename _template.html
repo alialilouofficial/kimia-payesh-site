@@ -15,7 +15,25 @@
       crossorigin
     />
     <link rel="stylesheet" href="assets/css/main.css" />
-  </head>
+  
+    <style>
+      /* Page transitions */
+      @view-transition {
+        navigation: auto;
+      }
+
+      ::view-transition-old(root),
+      ::view-transition-new(root) {
+        animation-duration: 0.5s;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        @view-transition {
+          navigation: none;
+        }
+      }
+    </style>
+</head>
   <body>
     <div class="top">
       <div class="wrap">
@@ -88,7 +106,7 @@
       <div class="ban">
         <div class="tx">
           <div class="crumb">
-            <a href="/">صفحه اول</a><span>/</span><span>عنوان صفحه</span>
+            <a href="index.html">صفحه اول</a><span>/</span><span>عنوان صفحه</span>
           </div>
           <h1>عنوان صفحه</h1>
           <p>یک یا دو جمله توضیح کوتاه درباره این صفحه.</p>
