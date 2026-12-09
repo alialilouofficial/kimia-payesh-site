@@ -217,12 +217,16 @@
             </div>
           </div>
 
-          <a
-            href="/pages/about/about.html"
-            class="nav-link on"
-            aria-current="page"
-            >درباره ما</a
-          >
+          <div class="nav-item has-dropdown">
+            <a href="/pages/about/about.html" aria-current="page" class="nav-link">درباره ما</a>
+            <button
+              class="submenu-toggle"
+              aria-label="باز کردن زیرمنو"
+            ></button>
+            <div class="dropdown">
+              <a href="/pages/about/about.html">درباره شرکت</a>
+              <a href="/pages/about/company-records.html">رزومه و سوابق </a>
+            </div>
         </nav>
 
         <a class="btn" href="/pages/service request/service-request.html"
@@ -304,10 +308,20 @@
         <aside class="side">
           <div class="box">
             <h3>درباره ما</h3>
-            <a class="l on" href="about.html" aria-current="page"
-              >معرفی شرکت <span>‹</span></a
+
+            <a class="l on" href="/pages/about/about.html" aria-current="page">
+              معرفی شرکت <span>‹</span>
+            </a>
+
+            <a
+              class="l"
+              href="/pages/about/company-records.html"
+              aria-current="page"
             >
+              رزومه و سوابق شرکت <span>‹</span>
+            </a>
           </div>
+
           <div class="box cta">
             <h3>نیاز به مشاوره دارید؟</h3>
             <p style="margin: 0 0 14px; font-size: 14px">
