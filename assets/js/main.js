@@ -400,3 +400,115 @@
   var p = video.play();
   if (p && p.catch) p.catch(function () {});
 })();
+
+/* ============================================================
+   about.js — انیمیشن‌های صفحه «درباره ما»
+   مسیر پیشنهادی: assets/js/about.js  (بعد از main.js لود شود)
+   ============================================================ */
+(function () {
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- نوار پیشرفت اسکرول ---- */
+  var bar = document.querySelector(".ab-progress");
+  if (bar) {
+    var onScroll = function () {
+      var h = document.documentElement;
+      var p = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
+      bar.style.transform = "scaleX(" + Math.min(1, Math.max(0, p)) + ")";
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
+  /* ---- ظاهر شدن عناصر هنگام اسکرول ---- */
+  var items = document.querySelectorAll(".ab-reveal");
+  if ("IntersectionObserver" in window && !reduce) {
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            e.target.classList.add("is-in");
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.15, rootMargin: "0px 0px -40px 0px" },
+    );
+    items.forEach(function (el) {
+      io.observe(el);
+    });
+  } else {
+    items.forEach(function (el) {
+      el.classList.add("is-in");
+    });
+  }
+
+  /* ---- شمارنده‌های آماری ---- */
+  var faDigits = "۰۱۲۳۴۵۶۷۸۹";
+  function toFa(n) {
+    return String(n).replace(/\d/g, function (d) {
+      return faDigits[d];
+    });
+  }
+  function count(el) {
+    var target = parseInt(el.getAttribute("data-count"), 10) || 0;
+    var suffix = el.getAttribute("data-suffix") || "";
+    if (reduce) {
+      el.textContent = toFa(target) + suffix;
+      return;
+    }
+    var start = null,
+      dur = 1800;
+    function tick(t) {
+      if (!start) start = t;
+      var p = Math.min((t - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = toFa(Math.round(target * eased)) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  var counters = document.querySelectorAll("[data-count]");
+  if ("IntersectionObserver" in window) {
+    var co = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            count(e.target);
+            co.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.6 },
+    );
+    counters.forEach(function (el) {
+      co.observe(el);
+    });
+  } else {
+    counters.forEach(count);
+  }
+
+  /* ---- لایت‌باکس گالری ---- */
+  var lb = document.getElementById("abLightbox");
+  if (lb) {
+    var lbImg = lb.querySelector("img");
+    document.querySelectorAll(".ab-gallery figure").forEach(function (fig) {
+      fig.addEventListener("click", function () {
+        var img = fig.querySelector("img");
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        lb.classList.add("open");
+      });
+    });
+    var close = function () {
+      lb.classList.remove("open");
+    };
+    lb.addEventListener("click", function (e) {
+      if (e.target === lb || e.target.tagName === "BUTTON") close();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") close();
+    });
+  }
+})();
