@@ -299,98 +299,164 @@
     <!-- ═══ بدنه اصلی ═══ -->
     <!-- ═══ بدنه اصلی (جایگزین کل بخش قبلی) ═══ -->
     <div class="wrap">
-      <div class="home-sections">
-        <!-- معرفی شرکت -->
-        <section class="intro-section">
-          <div class="intro-text">
-            <p>
-              شركت كيميا پايش آب تبريز در سال ۱۳۸۵ با اهداف کلی خدمات آزمایشگاهی
-              و فنی مهندسی آب و فاضلاب، مشاوره و طراحی و کنترل آلاینده‌های محیط
-              زیست و نیز تامین تجهیزات آزمایشگاهی تخصصی و مواد شیمیایی مورد نیاز
-              مراکز علمی، تحقیقاتی و صنعتی &hellip; با بهره‌گیری از امکانات و
-              تجهیزات پیشرفته و کادری مجرب و تحصیل‌کرده تاسیس گردید.
-            </p>
-            <a class="btn" href="/pages/about/about.html">بیشتر بدانید</a>
-          </div>
-        </section>
+      <!-- جایگزین کل <div class="wrap"><div class="home-sections"> ... </div></div> در index.html -->
+      <div class="wrap">
+        <div class="home-sections">
+          <!-- ۱) معرفی -->
+          <section class="intro-section">
+            <div class="intro-text">
+              <p>
+                شرکت کیمیا پایش آب تبریز در سال ۱۳۸۵ با هدف ارائه خدمات
+                آزمایشگاهی و فنی مهندسی آب و فاضلاب، مشاوره، طراحی و کنترل
+                آلاینده‌های محیط زیست و تامین تجهیزات و مواد شیمیایی مراکز علمی،
+                تحقیقاتی و صنعتی تاسیس شد؛ با امکانات پیشرفته و کادری مجرب.
+              </p>
+              <a class="btn" href="/pages/about/about.html">بیشتر بدانید</a>
+            </div>
+          </section>
 
-        <!-- نوار آمار -->
-        <section class="stats" aria-label="در یک نگاه">
-          <div class="stat"><b>۱۳۸۵</b><span>سال تأسیس</span></div>
-          <div class="stat"><b>+۲۰</b><span>سال تجربه</span></div>
-          <div class="stat"><b>۳</b><span>حوزه تخصصی فعالیت</span></div>
-          <div class="stat">
-            <b>معتمد</b><span>سازمان حفاظت محیط زیست</span>
-          </div>
-        </section>
+          <!-- ۲) آمار (شمارنده) -->
+          <section class="stats" aria-label="در یک نگاه">
+            <div class="stat">
+              <b data-count="1385">۱۳۸۵</b><span>سال تأسیس</span>
+            </div>
+            <div class="stat">
+              <b data-count="20" data-prefix="+">+۲۰</b><span>سال تجربه</span>
+            </div>
+            <div class="stat">
+              <b data-count="3">۳</b><span>حوزه تخصصی فعالیت</span>
+            </div>
+            <div class="stat">
+              <b>معتمد</b><span>سازمان حفاظت محیط زیست</span>
+            </div>
+          </section>
 
-        <!-- کارت‌های خدمات -->
-        <section>
-          <h2 class="sec-title">خدمات ما</h2>
-          <div class="services-grid">
-            <a
-              class="svc-card"
-              href="/pages/engineering/wastewater-treatment.html"
-            >
-              <div
-                class="svc-img"
-                style="background-image: url(/assets/img/index/fazelab.jpg)"
-              ></div>
-              <div class="svc-body">
-                <h3>طراحی، اصلاح و راهبری تصفیه‌خانه‌های فاضلاب</h3>
+          <!-- ۳) نوار پارامترهای قابل آزمون -->
+          <section class="kp-marquee" aria-label="پارامترهای قابل آزمون">
+            <div class="kp-track">
+              <span>pH</span><span>COD</span><span>BOD</span><span>TSS</span
+              ><span>فلزات سنگین</span><span>کدورت</span><span>نیترات</span
+              ><span>فسفات</span><span>کلر باقیمانده</span
+              ><span>هدایت الکتریکی</span> <span>pH</span><span>COD</span
+              ><span>BOD</span><span>TSS</span><span>فلزات سنگین</span
+              ><span>کدورت</span><span>نیترات</span><span>فسفات</span
+              ><span>کلر باقیمانده</span><span>هدایت الکتریکی</span>
+            </div>
+          </section>
+
+          <!-- ۴) سه حوزه تخصصی -->
+          <section>
+            <h2 class="sec-title">حوزه‌های تخصصی</h2>
+            <div class="kp-fields">
+              <a class="kp-field" href="/pages/laboratory/laboratory.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"
+                  />
+                  <path d="M7 15h10" />
+                </svg>
+                <h3>خدمات آزمایشگاهی</h3>
                 <p>
-                  با عنایت به قوانین زیست‌محیطی کشوری و جهانی، کلیه واحدهای
-                  صنعتی واجد فاضلاب‌های بهداشتی و پساب‌های صنعتی بایستی متناسب
-                  با کیفیت و میزان فاضلاب تولیدی خود، تاسیساتی را جهت تصفیه آن
-                  ایجاد نماید.
+                  آزمون آب، فاضلاب، هوا و خاک با تجهیزات دقیق و روش‌های
+                  استاندارد.
                 </p>
-                <span class="svc-more">اطلاعات بیشتر</span>
-              </div>
-            </a>
-
-            <a class="svc-card" href="/pages/about/company-records.html">
-              <div
-                class="svc-img"
-                style="background-image: url(/assets/img/index/rezome.avif)"
-              ></div>
-              <div class="svc-body">
-                <h3>رزومه و سوابق کاری</h3>
-                <p>اهم فعالیت‌های این آزمایشگاه به شرح زیر است:</p>
-                <span class="svc-more">مشاهده سوابق</span>
-              </div>
-            </a>
-
-            <a
-              class="svc-card"
-              href="/pages/laboratory/trusted/heavy-metals.html"
-            >
-              <div
-                class="svc-img"
-                style="background-image: url(/assets/img/index/analyz.jpg)"
-              ></div>
-              <div class="svc-body">
-                <h3>آنالیز فلزات سنگین</h3>
+              </a>
+              <a
+                class="kp-field"
+                href="/pages/engineering/engineering Main.html"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2C8 8 5 11 5 15a7 7 0 0 0 14 0c0-4-3-7-7-13z" />
+                  <path d="M9 15a3 3 0 0 0 3 3" />
+                </svg>
+                <h3>مشاوره و فنی مهندسی</h3>
                 <p>
-                  اندازه‌گیری میزان فلزات سنگین در نمونه‌های آبی به روش
-                  الکتروشیمیایی پلاروگرافی و توسط دستگاه پلاروگراف محصول کمپانی
-                  Metrohm سوئیس، مدل ۸۴۴ صورت می‌گیرد.
+                  طراحی، اصلاح و راهبری تصفیه‌خانه‌های فاضلاب و مدیریت محیط
+                  زیست.
                 </p>
-                <span class="svc-more">اطلاعات بیشتر</span>
-              </div>
-            </a>
-          </div>
-        </section>
+              </a>
+              <a class="kp-field" href="/pages/products/products.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 7l9-4 9 4-9 4-9-4z" />
+                  <path d="M3 7v10l9 4 9-4V7M12 11v10" />
+                </svg>
+                <h3>تجهیزات و مواد شیمیایی</h3>
+                <p>
+                  تامین تجهیزات تخصصی آزمایشگاهی و مواد شیمیایی برای مراکز علمی
+                  و صنعتی.
+                </p>
+              </a>
+            </div>
+          </section>
 
-        <!-- دعوت به اقدام -->
-        <section class="cta-band">
-          <div>
-            <h2>نیاز به مشاوره یا آنالیز دارید؟</h2>
-            <p>درخواست خود را ثبت کنید تا کارشناسان ما با شما تماس بگیرند.</p>
-          </div>
-          <a class="btn" href="/pages/service request/service-request.html"
-            >درخواست خدمات</a
-          >
-        </section>
+          <!-- ۵) مسیر یک آزمون (تایم‌لاین) -->
+          <section class="kp-process">
+            <h2 class="sec-title">مسیر یک آزمون در کیمیا پایش</h2>
+            <ol class="kp-steps">
+              <li>
+                <i>۱</i>
+                <h3>ثبت درخواست</h3>
+                <p>نوع نمونه و پارامترها را اعلام می‌کنید.</p>
+              </li>
+              <li>
+                <i>۲</i>
+                <h3>نمونه‌برداری</h3>
+                <p>نمونه طبق دستورالعمل استاندارد برداشت یا تحویل می‌شود.</p>
+              </li>
+              <li>
+                <i>۳</i>
+                <h3>آزمون و آنالیز</h3>
+                <p>
+                  آنالیز با دستگاه‌های کالیبره در آزمایشگاه معتمد انجام می‌شود.
+                </p>
+              </li>
+              <li>
+                <i>۴</i>
+                <h3>گزارش رسمی</h3>
+                <p>نتایج همراه با تفسیر کارشناسی تحویل می‌شود.</p>
+              </li>
+            </ol>
+          </section>
+
+          <!-- ۶) چرا ما -->
+          <section class="kp-why">
+            <div class="kp-why-head">
+              <h2>چرا کیمیا پایش؟</h2>
+              <p>
+                بیش از دو دهه تجربه در کنار صنایع و سازمان‌ها؛ از آزمون تا طراحی
+                تصفیه‌خانه.
+              </p>
+            </div>
+            <ul>
+              <li>
+                <b>آزمایشگاه معتمد</b><span>تایید سازمان حفاظت محیط زیست</span>
+              </li>
+              <li>
+                <b>تجهیزات پیشرفته</b><span>مانند پلاروگراف Metrohm سوئیس</span>
+              </li>
+              <li>
+                <b>کادر مجرب</b><span>کارشناسان تحصیل‌کرده و باتجربه</span>
+              </li>
+              <li>
+                <b>خدمات یکجا</b><span>آزمون، مشاوره و تامین تجهیزات</span>
+              </li>
+            </ul>
+          </section>
+
+          <!-- ۷) کارت‌های خدمات (همان قبلی را اینجا نگه دارید) -->
+          <!-- ... بخش «خدمات ما» با svc-card ها ... -->
+
+          <!-- ۸) دعوت به اقدام -->
+          <section class="cta-band">
+            <div>
+              <h2>نیاز به مشاوره یا آنالیز دارید؟</h2>
+              <p>درخواست خود را ثبت کنید تا کارشناسان ما با شما تماس بگیرند.</p>
+            </div>
+            <a class="btn" href="/pages/service request/service-request.html"
+              >درخواست خدمات</a
+            >
+          </section>
+        </div>
       </div>
     </div>
 

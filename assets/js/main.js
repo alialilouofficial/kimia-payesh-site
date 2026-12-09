@@ -512,3 +512,55 @@
     });
   }
 })();
+
+/* قبل از </body> و بعد از main.js اضافه کنید */
+(() => {
+  const fa = (n) => n.toLocaleString("fa-IR", { useGrouping: false });
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ظاهر شدن بخش‌ها (فقط یک بار)
+  document
+    .querySelectorAll(".kp-fields .kp-field,.kp-why li,.kp-steps li")
+    .forEach((el) => el.classList.add("kp-hide"));
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("in");
+        io.unobserve(e.target);
+      });
+    },
+    { threshold: 0.25 },
+  );
+  document.querySelectorAll(".kp-hide,.kp-process").forEach((el, i) => {
+    el.style.transitionDelay = el.classList.contains("kp-hide")
+      ? (i % 4) * 90 + "ms"
+      : "";
+    io.observe(el);
+  });
+
+  // شمارنده آمار
+  const so = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        so.unobserve(e.target);
+        const el = e.target,
+          end = +el.dataset.count,
+          pre = el.dataset.prefix || "";
+        if (reduce) return;
+        const t0 = performance.now(),
+          dur = 1400;
+        const tick = (t) => {
+          const p = Math.min((t - t0) / dur, 1),
+            v = Math.round(end * (1 - Math.pow(1 - p, 3)));
+          el.textContent = pre + fa(v);
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+    },
+    { threshold: 0.6 },
+  );
+  document.querySelectorAll("[data-count]").forEach((el) => so.observe(el));
+})();
