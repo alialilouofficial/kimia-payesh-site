@@ -369,6 +369,14 @@
     navigator.userAgent,
   );
 
+  // مسیر پایه‌ی سایت از روی آدرس main.js (مثل منوهای درختی بالا)
+  var sc = [].slice.call(document.scripts).filter(function (s) {
+    return /assets\/js\/main\.js/.test(s.getAttribute("src") || "");
+  })[0];
+  var base = sc
+    ? sc.getAttribute("src").replace(/assets\/js\/main\.js.*$/, "")
+    : "/";
+
   var wrap = document.createElement("div");
   wrap.className = "bg-video" + (isSafari ? " fallback" : "");
   wrap.setAttribute("aria-hidden", "true");
@@ -385,12 +393,12 @@
   // Safari: مستقیم MP4 ، بقیه: WebM شفاف و در صورت نبود، MP4
   if (!isSafari) {
     var s1 = document.createElement("source");
-    s1.src = "/assets/video/Hassan-compressed.webm";
+    s1.src = base + "assets/video/Hassan-compressed.webm";
     s1.type = "video/webm";
     video.appendChild(s1);
   }
   var s2 = document.createElement("source");
-  s2.src = "/assets/video/Hassan-compressed.mp4";
+  s2.src = base + "assets/video/Hassan-compressed.mp4";
   s2.type = "video/mp4";
   video.appendChild(s2);
 
