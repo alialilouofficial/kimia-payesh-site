@@ -3378,3 +3378,114 @@ footer.ft .fb {
 .kp-pdf-result-card{display:flex;flex-direction:column;gap:5px;min-width:0}
 .kp-pdf-result{direction:rtl;text-align:right;line-height:1.7}
 .kp-pdf-result-section{display:block;padding:0 10px;color:#647985;font-size:11px;direction:rtl;overflow-wrap:anywhere}
+
+
+/* طراحی تازه و خواناتر برای نتایج جستجوی PDF در صفحه اصلی */
+#kpPdfSearchResults {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 22px 0 8px;
+  padding: 20px;
+  direction: rtl;
+  text-align: right;
+  border: 1px solid rgba(255,255,255,.24);
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(255,255,255,.17), rgba(255,255,255,.09));
+  box-shadow: 0 14px 34px rgba(4, 28, 64, .18), inset 0 1px 0 rgba(255,255,255,.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: kpResultsIn .24s ease-out both;
+}
+#kpPdfSearchResults[hidden] { display: none !important; }
+
+#kpPdfSearchResults .kp-pdf-results-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.8;
+}
+#kpPdfSearchResults .kp-pdf-results-title::before {
+  content: "";
+  display: inline-block;
+  flex: 0 0 5px;
+  width: 5px;
+  height: 23px;
+  border-radius: 10px;
+  background: #8ce3ff;
+  box-shadow: 0 0 12px rgba(140,227,255,.55);
+}
+#kpPdfSearchResults .kp-pdf-results-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 11px;
+}
+#kpPdfSearchResults .kp-pdf-result-card {
+  position: relative;
+  min-width: 0;
+  gap: 7px;
+  padding: 14px 15px;
+  border: 1px solid rgba(255,255,255,.68);
+  border-radius: 14px;
+  background: rgba(255,255,255,.96);
+  box-shadow: 0 5px 16px rgba(4,30,65,.10);
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+#kpPdfSearchResults .kp-pdf-result-card:hover {
+  transform: translateY(-2px);
+  background: #fff;
+  box-shadow: 0 10px 22px rgba(4,30,65,.18);
+}
+#kpPdfSearchResults .kp-pdf-result {
+  display: block;
+  padding: 0 28px 0 0;
+  position: relative;
+  color: #123e63;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.9;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+#kpPdfSearchResults .kp-pdf-result::before {
+  content: "PDF";
+  position: absolute;
+  right: 0;
+  top: 3px;
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  border-radius: 6px;
+  background: #e8f5fc;
+  color: #0876a8;
+  font-size: 8px;
+  font-weight: 900;
+  direction: ltr;
+}
+#kpPdfSearchResults .kp-pdf-result:hover {
+  color: #087eae;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#kpPdfSearchResults .kp-pdf-result-section {
+  padding: 0 28px 0 0;
+  color: #647b8e;
+  font-size: 11px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+@keyframes kpResultsIn {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 600px) {
+  #kpPdfSearchResults { padding: 14px; margin-top: 16px; border-radius: 15px; }
+  #kpPdfSearchResults .kp-pdf-results-title { font-size: 14px; }
+  #kpPdfSearchResults .kp-pdf-results-list { grid-template-columns: 1fr; }
+  #kpPdfSearchResults .kp-pdf-result-card { padding: 12px; }
+}
