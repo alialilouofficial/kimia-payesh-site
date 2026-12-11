@@ -100,7 +100,7 @@
                         بخش هوا <span>‹</span>
                     </a>
                     <a class="l" href="<%= ResolveUrl("~/pages/laboratory/trusted/heavy-metals.html") %>">
-                        آنالیز فلزات سنگین <span>‹</span>
+                        خاک <span>‹</span>
                     </a>
                     <a class="l" href="<%= ResolveUrl("~/pages/laboratory/trusted/infectious-waste.html") %>">
                         پسماند عفونی <span>‹</span>
@@ -133,7 +133,7 @@
                     <h4>خدمات</h4>
                     <a href="<%= ResolveUrl("~/pages/laboratory/trusted/water-wastewater.html") %>">بخش آب و فاضلاب</a>
                     <a href="<%= ResolveUrl("~/pages/laboratory/trusted/air.html") %>">بخش هوا</a>
-                    <a href="<%= ResolveUrl("~/pages/laboratory/trusted/heavy-metals.html") %>">فلزات سنگین</a>
+                    <a href="<%= ResolveUrl("~/pages/laboratory/trusted/heavy-metals.html") %>">خاک</a>
                     <a href="<%= ResolveUrl("~/pages/engineering/wastewater-treatment.html") %>">تصفیه‌خانه فاضلاب</a>
                 </div>
                 <div>
