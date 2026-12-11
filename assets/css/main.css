@@ -3373,3 +3373,8 @@ footer.ft .fb {
     grid-template-columns: 1fr;
   }
 }
+
+/* نمایش عنوان اصلی سند و دسته‌بندی در نتایج جستجوی PDF */
+.kp-pdf-result-card{display:flex;flex-direction:column;gap:5px;min-width:0}
+.kp-pdf-result{direction:rtl;text-align:right;line-height:1.7}
+.kp-pdf-result-section{display:block;padding:0 10px;color:#647985;font-size:11px;direction:rtl;overflow-wrap:anywhere}
