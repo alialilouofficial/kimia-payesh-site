@@ -2948,3 +2948,428 @@ footer.ft .fb {
     transition: none;
   }
 }
+
+/* در انتهای main.css اضافه کنید یا جداگانه لینک کنید */
+.kp-marquee,
+.kp-fields,
+.kp-process,
+.kp-why {
+  --navy: #0c2d52;
+  --blue: #0a74c2;
+  --cyan: #27aae1;
+}
+/* فاصله عمودی بین بخش‌ها: فقط از همین یک مقدار کنترل می‌شود */
+.wrap .home-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding-block: 0;
+}
+.wrap .home-sections > section {
+  margin: 0;
+}
+.wrap .home-sections .sec-title {
+  margin: 6px 0 14px;
+}
+.kp-marquee {
+  padding: 10px 0;
+}
+.kp-steps {
+  margin-top: 22px;
+}
+
+/* ── نوار پارامترها: تنها حرکت دائمی صفحه ── */
+.kp-marquee {
+  overflow: hidden;
+  border-block: 1px solid #d6e4f2;
+  padding: 14px 0;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+}
+.kp-track {
+  display: flex;
+  gap: 14px;
+  width: max-content;
+  animation: kp-scroll 40s linear infinite;
+}
+.kp-marquee:hover .kp-track {
+  animation-play-state: paused;
+}
+.kp-track span {
+  padding: 8px 20px;
+  border-radius: 999px;
+  background: #eaf4fc;
+  color: var(--navy);
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+}
+@keyframes kp-scroll {
+  to {
+    transform: translateX(50%);
+  }
+}
+
+/* ── سه حوزه ── */
+.kp-fields {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.kp-field {
+  position: relative;
+  overflow: hidden;
+  padding: 32px 28px;
+  border-radius: 24px;
+  color: #fff;
+  text-decoration: none;
+  background: linear-gradient(160deg, var(--navy), #0f4a85);
+  transition:
+    transform 0.35s,
+    box-shadow 0.35s;
+}
+.kp-field::after {
+  content: "";
+  position: absolute;
+  inset: auto -40px -60px auto;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(39, 170, 225, 0.45),
+    transparent 70%
+  );
+  transition: transform 0.5s;
+}
+.kp-field:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px -18px rgba(12, 45, 82, 0.6);
+}
+.kp-field:hover::after {
+  transform: scale(1.6);
+}
+.kp-field svg {
+  width: 44px;
+  height: 44px;
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  margin-bottom: 18px;
+}
+.kp-field h3 {
+  margin: 0 0 8px;
+  font-size: 19px;
+}
+.kp-field p {
+  margin: 0;
+  color: #b7cde3;
+  line-height: 1.9;
+  font-size: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── تایم‌لاین ── */
+.kp-steps {
+  list-style: none;
+  margin: 32px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  position: relative;
+}
+.kp-steps::before {
+  content: "";
+  position: absolute;
+  top: 22px;
+  right: 8%;
+  left: 8%;
+  height: 3px;
+  border-radius: 3px;
+  background: #d6e4f2;
+}
+.kp-steps::after {
+  content: "";
+  position: absolute;
+  top: 22px;
+  right: 8%;
+  height: 3px;
+  border-radius: 3px;
+  width: 0;
+  background: linear-gradient(270deg, var(--blue), var(--cyan));
+  transition: width 1.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.kp-process.in .kp-steps::after {
+  width: 84%;
+}
+.kp-steps li {
+  position: relative;
+  text-align: center;
+}
+.kp-steps i {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--blue);
+  color: var(--navy);
+  font-style: normal;
+  font-weight: 800;
+  position: relative;
+  z-index: 1;
+}
+.kp-steps h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  color: var(--navy);
+}
+.kp-steps p {
+  margin: 0;
+  color: #5b6b7d;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* ── چرا ما ── */
+.kp-why {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 32px;
+  align-items: center;
+  padding: 40px;
+  border-radius: 28px;
+  background: #f2f8fd;
+}
+.kp-why h2 {
+  margin: 0 0 8px;
+  color: var(--navy);
+}
+.kp-why-head p {
+  margin: 0;
+  color: #5b6b7d;
+  line-height: 1.9;
+}
+.kp-why ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.kp-why li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: #fff;
+  border-inline-start: 4px solid var(--cyan);
+}
+.kp-why li b {
+  color: var(--navy);
+}
+.kp-why li span {
+  font-size: 13px;
+  color: #5b6b7d;
+}
+
+/* ── ظاهر شدن یک‌باره هنگام اسکرول ── */
+.kp-hide {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s,
+    transform 0.7s;
+}
+.kp-hide.in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 900px) {
+  .kp-fields,
+  .kp-why {
+    grid-template-columns: 1fr;
+  }
+  .kp-steps {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 32px;
+  }
+  .kp-steps::before,
+  .kp-steps::after {
+    display: none;
+  }
+}
+@media (max-width: 520px) {
+  .kp-steps,
+  .kp-why ul {
+    grid-template-columns: 1fr;
+  }
+  .kp-why {
+    padding: 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kp-track {
+    animation: none;
+  }
+  .kp-hide {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .kp-steps::after {
+    transition: none;
+  }
+}
+
+/* ── مرکز دستورالعمل‌ها (بخش اصلی صفحه) ── */
+.kp-docs {
+  position: relative;
+  overflow: hidden;
+  padding: 32px;
+  border-radius: 28px;
+  color: #fff;
+  background: linear-gradient(135deg, #0c2d52 0%, #0a5ea8 70%, #1b8fd0 100%);
+  box-shadow: 0 24px 50px -28px rgba(12, 45, 82, 0.7);
+}
+.kp-docs::before {
+  content: "";
+  position: absolute;
+  inset: -80px auto auto -80px;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(39, 170, 225, 0.4), transparent 70%);
+}
+.kp-docs > * {
+  position: relative;
+}
+.kp-docs-head {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+.kp-docs-head h2 {
+  margin: 0 0 6px;
+  font-size: 24px;
+}
+.kp-docs-head p {
+  margin: 0;
+  color: #c7dcf0;
+  line-height: 1.9;
+  font-size: 14px;
+  max-width: 46ch;
+}
+.kp-docs-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 280px;
+  max-width: 420px;
+  padding: 0 16px;
+  border-radius: 14px;
+  background: #fff;
+  color: #0c2d52;
+}
+.kp-docs-search svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: #0a74c2;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.kp-docs-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  padding: 14px 0;
+  font: inherit;
+  font-size: 14px;
+  color: inherit;
+}
+.kp-docs-search:focus-within {
+  box-shadow: 0 0 0 3px rgba(39, 170, 225, 0.6);
+}
+.kp-docs-cols {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.kp-doc-col {
+  padding: 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(4px);
+}
+.kp-doc-col h3 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  color: #7fd3f5;
+}
+.kp-doc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.kp-doc-list a {
+  display: block;
+  padding: 9px 12px;
+  border-radius: 10px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  line-height: 1.7;
+  transition:
+    background 0.25s,
+    transform 0.25s;
+}
+.kp-doc-list a:hover,
+.kp-doc-list a:focus-visible {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateX(-4px);
+}
+.kp-docs-empty {
+  margin: 16px 0 0;
+  color: #c7dcf0;
+  font-size: 14px;
+}
+.kp-docs-all {
+  margin-top: 22px;
+  background: #fff !important;
+  color: #0c2d52 !important;
+}
+@media (max-width: 900px) {
+  .kp-docs-cols {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 520px) {
+  .kp-docs {
+    padding: 22px;
+  }
+  .kp-docs-cols {
+    grid-template-columns: 1fr;
+  }
+}
