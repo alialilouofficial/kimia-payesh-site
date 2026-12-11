@@ -285,18 +285,26 @@
   var box = document.querySelector(".side .box:not(.cta)");
   if (!box || box.classList.contains("flat")) return;
   var tree = [
-    {
+        {
       t: "آزمایشگاه معتمد",
       h: "trusted/TrustMain.html",
       c: [
         { t: "هوا", h: "trusted/air.html" },
-        { t: "خاک", h: "trusted/heavy-metals.html" },
+        {
+          t: "خاک",
+          h: "trusted/heavy-metals.html",
+          c: [
+            { t: "کشاورزی", h: "trusted/Dirt/keshavrzi.html" },
+            { t: "معدن", h: "trusted/Dirt/maadan.html" },
+            { t: "پسماند", h: "trusted/Dirt/pasmand.html" },
+          ],
+        },
         { t: "زباله عفونی", h: "trusted/infectious-waste.html" },
         { t: "آب و فاضلاب", h: "trusted/water-wastewater.html" },
       ],
     },
     { t: "کنترل آب", h: "water-control.html" },
-    { t: "رزومه و سوابق", h: "company-records.html" },
+    
   ];
   var cur = location.pathname.split("/pages/laboratory/")[1] || "";
   if (cur === "") cur = "laboratory.html";
@@ -339,6 +347,7 @@
   }
   var h = box.querySelector("h3");
   var title = h.cloneNode(true);
+  title.textContent = "خدمات آزمایشگاهی";
   box.innerHTML = "";
   box.classList.add("tree");
   box.appendChild(title);
