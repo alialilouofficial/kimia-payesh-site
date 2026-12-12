@@ -3536,3 +3536,97 @@ footer.ft .fb {
     padding: 12px;
   }
 }
+/* ---------------------------------------استیال about us--------------------------------------- */
+
+/* Lab feature card */
+.ab-lab {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 0;
+  background: #fff;
+  border: 1px solid #dbe7f3;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(15, 60, 110, 0.08);
+}
+.ab-lab-main {
+  padding: 36px 36px 32px;
+}
+.ab-lab-tag {
+  display: inline-block;
+  margin: 14px 0 10px;
+  padding: 5px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #1478c8;
+  background: #eaf3fc;
+  border-radius: 999px;
+}
+.ab-lab-main h3 {
+  margin: 0 0 12px;
+  font-size: 22px;
+  color: #0f2a47;
+}
+.ab-lab-main p {
+  margin: 0 0 18px;
+  line-height: 2;
+  color: #4a5a6e;
+  font-size: 14.5px;
+  text-align: justify;
+}
+.ab-lab-link {
+  font-weight: 700;
+  font-size: 14px;
+  color: #1478c8;
+  text-decoration: none;
+}
+.ab-lab-link:hover {
+  text-decoration: underline;
+}
+
+.ab-lab-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  padding: 28px;
+  background: linear-gradient(160deg, #0f5ea8, #1a9ad8);
+}
+.ab-lab-grid a {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px;
+  color: #fff;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 16px;
+  backdrop-filter: blur(4px);
+  transition:
+    transform 0.25s,
+    background 0.25s;
+}
+.ab-lab-grid a:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.22);
+}
+.ab-lab-grid b {
+  font-size: 15px;
+}
+.ab-lab-grid small {
+  font-size: 12px;
+  opacity: 0.85;
+  line-height: 1.7;
+}
+
+@media (max-width: 820px) {
+  .ab-lab {
+    grid-template-columns: 1fr;
+  }
+  .ab-lab-main {
+    padding: 26px 22px;
+  }
+  .ab-lab-grid {
+    padding: 20px;
+  }
+}
