@@ -285,11 +285,18 @@
   var box = document.querySelector(".side .box:not(.cta)");
   if (!box || box.classList.contains("flat")) return;
   var tree = [
-        {
+            {
       t: "آزمایشگاه معتمد",
       h: "trusted/TrustMain.html",
       c: [
-        { t: "هوا", h: "trusted/air.html" },
+        {
+          t: "آلاینده‌های هوا",
+          h: "trusted/air.html",
+          c: [
+            { t: "گازهای حاصل از احتراق", h: "trusted/Air/Ehteragh.html" },
+            { t: "ذرات معلق", h: "trusted/Air/Zarat.html" },
+          ],
+        },
         {
           t: "خاک",
           h: "trusted/heavy-metals.html",
@@ -300,10 +307,18 @@
           ],
         },
         { t: "زباله عفونی", h: "trusted/infectious-waste.html" },
-        { t: "آب و فاضلاب", h: "trusted/water-wastewater.html" },
+        {
+          t: "آب، فاضلاب و منابع آب",
+          h: "trusted/water-wastewater.html",
+          c: [
+            { t: "آزمون‌های میکروبی آب", h: "trusted/Water/Mircorbe.html" },
+            { t: "آزمون‌های فیزیکوشیمیایی آب", h: "trusted/Water/Azmoon.html" },
+            { t: "فلزات سنگین آب", h: "trusted/Water/FelezatSangin.html" },
+            { t: "کنترل آب", h: "water-control.html" },
+          ],
+        },
       ],
     },
-    { t: "کنترل آب", h: "water-control.html" },
     
   ];
   var cur = location.pathname.split("/pages/laboratory/")[1] || "";

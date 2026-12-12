@@ -4,256 +4,207 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>درخواست خدمات | کیمیا پایش تبریز</title>
-    <meta
-      name="description"
-      content="راه‌های ارتباط با شرکت کیمیا پایش تبریز
- و درخواست خدمات"
-    />
+    <meta name="description" content="راه‌های ارتباط با شرکت کیمیا پایش تبریز و ثبت درخواست خدمات آزمایشگاهی، مشاوره و تجهیزات" />
     <link rel="icon" href="../../assets/img/favicon.ico" />
+    <link rel="preload" href="../../assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../../assets/css/main.css" />
-
-    <meta name="view-transition" content="same-origin" />
 
     <style>
       /* Page transitions */
-      @view-transition {
-        navigation: auto;
-      }
-
+      @view-transition { navigation: auto; }
       ::view-transition-old(root),
-      ::view-transition-new(root) {
-        animation-duration: 0.5s;
-      }
-
+      ::view-transition-new(root) { animation-duration: 0.5s; }
       @media (prefers-reduced-motion: reduce) {
-        @view-transition {
-          navigation: none;
-        }
+        @view-transition { navigation: none; }
       }
+    </style>
+
+    <style>
+      /* ═══ صفحه درخواست خدمات ═══ */
+      .sr-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin: 28px 0 0; }
+      .sr-card { display: flex; flex-direction: column; gap: 6px; background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 22px; transition: border-color 0.2s, box-shadow 0.2s; }
+      .sr-card:hover { border-color: var(--sky); box-shadow: 0 8px 24px rgba(0, 90, 158, 0.1); }
+      .sr-ic { width: 46px; height: 46px; border-radius: 14px; background: #dcedfa; color: var(--brand); display: grid; place-items: center; margin-bottom: 6px; }
+      .sr-card h3 { margin: 0; font-size: 15px; font-weight: 600; color: var(--mute); }
+      .sr-val { font-size: 18px; font-weight: 800; color: var(--deep); direction: ltr; text-align: right; overflow-wrap: anywhere; }
+      .sr-card .btn { margin-top: 12px; justify-content: center; }
+
+      .sr-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px; margin: 24px 0 48px; align-items: start; }
+      .sr-panel { background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 30px 32px; }
+      .sr-panel h2 { margin: 0 0 6px; font-size: 22px; font-weight: 800; color: var(--deep); }
+      .sr-sub { margin: 0 0 20px; color: var(--mute); font-size: 14.5px; line-height: 1.9; }
+
+      .sr-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .sr-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+      .sr-field label { font-size: 14px; font-weight: 600; color: var(--deep); }
+      .sr-field label i { color: #c0392b; font-style: normal; }
+      .sr-field input, .sr-field select, .sr-field textarea { width: 100%; font: inherit; font-size: 15px; color: var(--ink); background: #fff; border: 1px solid #c9d8e6; border-radius: 12px; padding: 11px 14px; }
+      .sr-field textarea { min-height: 120px; resize: vertical; }
+      .sr-field input:focus, .sr-field select:focus, .sr-field textarea:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px rgba(43, 179, 232, 0.25); }
+      .sr-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+      .sr-actions .btn { cursor: pointer; font-family: inherit; }
+      .sr-note { margin: 14px 0 0; font-size: 13px; color: var(--mute); line-height: 1.9; }
+      .sr-msg.ok { background: #e8f6ee; color: #14532d; }
+      .sr-msg { margin: 0 0 14px; padding: 10px 14px; border-radius: 12px; background: #fdecea; color: #8a1f11; font-size: 14px; }
+
+      .sr-side { display: grid; gap: 20px; }
+      .sr-side .sr-panel { padding: 24px; }
+      .sr-side h2 { font-size: 18px; }
+      .sr-addr { margin: 0 0 4px; line-height: 2; color: #27405a; }
+      .sr-postal { margin: 0 0 14px; color: var(--mute); font-size: 14px; }
+      .sr-side .btn { width: 100%; justify-content: center; }
+      .sr-links { display: grid; gap: 4px; margin-top: 10px; }
+      .sr-links a { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 12px; font-size: 14.5px; color: var(--ink); }
+      .sr-links a:hover { background: #e8f2fb; color: var(--brand);
+      .sr-card button.btn { cursor: pointer; font-family: inherit; line-height: inherit; } 
+           .sr-msg a { font-weight: 700; text-decoration: underline; } 
+    }
+
+      @media (max-width: 900px) { .sr-grid { grid-template-columns: 1fr; } }
+      @media (max-width: 560px) { .sr-row { grid-template-columns: 1fr; } .sr-panel { padding: 22px; } }
+      @media (prefers-reduced-motion: reduce) { .sr-card { transition: none; } }
     </style>
   </head>
   <body>
     <div class="top">
       <div class="wrap">
         <span>
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            aria-hidden="true"
-          >
-            <path
-              d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"
-            />
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />
           </svg>
-          ۰۴۱ ۳۳۳۷۷۰۰۱ - ۰۴۱ ۳۳۳۷۷۰۰۲
+          ۰۴۱ ۳۳۳۷۷۰۰۱
         </span>
         <span>
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            aria-hidden="true"
-          >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <rect x="3" y="5" width="18" height="14" rx="2" />
             <path d="m3 7 9 6 9-6" />
           </svg>
-          info@kpatco.ir
+          kimiapatco@gmail.com
         </span>
         <span class="sp"></span>
         <a href="#">English</a>
       </div>
     </div>
 
-    <!-- ═══ هدر و منو ═══ -->
     <div class="wrap hd">
       <div class="bar">
         <a class="brand" href="../../index.html"
-          ><img
-            style="height: 70px; width: 70px"
-            src="../../assets/img/logo.png"
-            alt="لوگوی کیمیا پایش آب"
-          /><span
+          ><img style="height: 70px; width: 70px" src="../../assets/img/logo.png" alt="لوگوی کیمیا پایش آب" /><span
             ><b style="font-size: 20px">کیمیا پایش تبریز</b
             ><small style="font-size: 14px">Kimia Payesh Tabriz</small></span
           ></a
         >
-        <button
-          class="toggle"
-          id="navToggle"
-          aria-controls="mainNav"
-          aria-expanded="false"
-          aria-label="باز و بسته کردن منو"
-        >
+        <button class="toggle" id="navToggle" aria-controls="mainNav" aria-expanded="false" aria-label="باز و بسته کردن منو">
           <span></span>
         </button>
+
         <nav id="mainNav" aria-label="منوی اصلی">
           <a href="../../index.html">صفحه اول</a>
 
           <div class="nav-item has-dropdown">
-            <a href="../../pages/laboratory/laboratory.html" class="nav-link"
-              >خدمات آزمایشگاهی</a
-            >
-            <button
-              class="submenu-toggle"
-              aria-label="باز کردن زیرمنو"
-            ></button>
+            <a href="../../pages/laboratory/laboratory.html" class="nav-link">خدمات آزمایشگاهی</a>
+            <button class="submenu-toggle" aria-label="باز کردن زیرمنو"></button>
             <div class="dropdown">
               <div class="nav-item sub has-dropdown">
-                <a
-                  href="../../pages/laboratory/trusted/TrustMain.html"
-                  class="nav-link"
-                  >آزمایشگاه معتمد</a
-                >
-                <button
-                  class="submenu-toggle"
-                  aria-label="باز کردن زیرمنو"
-                ></button>
+                <a href="../../pages/laboratory/trusted/TrustMain.html" class="nav-link">آزمایشگاه معتمد</a>
+                <button class="submenu-toggle" aria-label="باز کردن زیرمنو"></button>
                 <div class="dropdown submenu">
-                  <a href="../../pages/laboratory/trusted/air.html">هوا</a>
+
                   <div class="nav-item sub has-dropdown">
-<a href="../../pages/laboratory/trusted/heavy-metals.html" class="nav-link">خاک</a>
-<button class="submenu-toggle" aria-label="باز کردن زیرمنو"></button>
-<div class="dropdown submenu">
-<a href="../../pages/laboratory/trusted/Dirt/keshavrzi.html">کشاورزی</a>
-<a href="../../pages/laboratory/trusted/Dirt/maadan.html">معدن</a>
-<a href="../../pages/laboratory/trusted/Dirt/pasmand.html">پسماند</a>
-</div>
-</div>
-                  <a href="../../pages/laboratory/trusted/infectious-waste.html"
-                    >زباله عفونی</a
-                  >
-                  <a href="../../pages/laboratory/trusted/water-wastewater.html"
-                    >آب و فاضلاب</a
-                  >
+                    <a href="../../pages/laboratory/trusted/air.html" class="nav-link">آلاینده‌های هوا</a>
+                    <button class="submenu-toggle" aria-label="باز کردن زیرمنو"></button>
+                    <div class="dropdown submenu">
+                      <a href="../../pages/laboratory/trusted/Air/Ehteragh.html">گازهای حاصل از احتراق</a>
+                      <a href="../../pages/laboratory/trusted/Air/Zarat.html">ذرات معلق</a>
+                    </div>
+                  </div>
+
+                  <div class="nav-item sub has-dropdown">
+                    <a href="../../pages/laboratory/trusted/heavy-metals.html" class="nav-link">خاک</a>
+                    <button class="submenu-toggle" aria-label="باز کردن زیرمنو"></button>
+                    <div class="dropdown submenu">
+                      <a href="../../pages/laboratory/trusted/Dirt/keshavrzi.html">کشاورزی</a>
+                      <a href="../../pages/laboratory/trusted/Dirt/maadan.html">معدن</a>
+                      <a href="../../pages/laboratory/trusted/Dirt/pasmand.html">پسماند</a>
+                    </div>
+                  </div>
+
+                  <a href="../../pages/laboratory/trusted/infectious-waste.html">پسماند عفونی</a>
+
+                  <div class="nav-item sub has-dropdown">
+                    <a href="../../pages/laboratory/trusted/water-wastewater.html" class="nav-link">آب، فاضلاب و منابع آب</a>
+                    <button class="submenu-toggle" aria-label="باز کردن زیرمنو"></button>
+                    <div class="dropdown submenu">
+                      <a href="../../pages/laboratory/trusted/Water/Mircorbe.html">آزمون‌های میکروبی آب</a>
+                      <a href="../../pages/laboratory/trusted/Water/Azmoon.html">آزمون‌های فیزیکوشیمیایی آب</a>
+                      <a href="../../pages/laboratory/trusted/Water/FelezatSangin.html">فلزات سنگین آب</a>
+                      <a href="../../pages/laboratory/water-control.html">کنترل آب</a>
+                    </div>
+                  </div>
+
                 </div>
               </div>
-              <a href="../../pages/laboratory/water-control.html">کنترل آب</a>
             </div>
           </div>
 
           <div class="nav-item has-dropdown">
-            <a
-              href="../../pages/engineering/engineering%20Main.html"
-              class="nav-link"
-              >خدمات مشاوره و فنی مهندسی</a
-            >
-            <button
-              class="submenu-toggle"
-              aria-label="باز کردن زیرمنو"
-            ></button>
+            <a href="../../pages/engineering/engineering%20Main.html" class="nav-link">خدمات مشاوره و فنی مهندسی</a>
+            <button class="submenu-toggle" aria-label="باز کردن زیرمنو"></button>
             <div class="dropdown">
-              <a href="../../pages/engineering/wastewater-treatment.html"
-                >تصفیه فاضلاب</a
-              >
-              <a href="../../pages/engineering/environmental-management.html"
-                >مدیریت محیط زیست</a
-              >
+              <a href="../../pages/engineering/wastewater-treatment.html">تصفیه فاضلاب</a>
+              <a href="../../pages/engineering/environmental-management.html">مدیریت محیط زیست</a>
             </div>
           </div>
 
           <div class="nav-item has-dropdown">
-            <a href="../../pages/standards/standards.html" class="nav-link"
-              >دستورالعمل و استانداردها</a
-            >
-            <button
-              class="submenu-toggle"
-              aria-label="باز کردن زیرمنو"
-            ></button>
+            <a href="../../pages/standards/standards.html" class="nav-link">دستورالعمل و استانداردها</a>
+            <button class="submenu-toggle" aria-label="باز کردن زیرمنو"></button>
             <div class="dropdown">
               <div class="nav-item sub has-dropdown">
-                <a href="../../pages/standards/water.html" class="nav-link"
-                  >آب و فاضلاب</a
-                >
-                <button
-                  class="submenu-toggle"
-                  aria-label="باز کردن زیرمنو"
-                ></button>
+                <a href="../../pages/standards/water.html" class="nav-link">آب و فاضلاب</a>
+                <button class="submenu-toggle" aria-label="باز کردن زیرمنو"></button>
                 <div class="dropdown submenu">
-                  <a
-                    href="../../pages/standards/water-wastewater/water-tests.html"
-                    >دستورالعمل آزمایشها</a
-                  >
-                  <a
-                    href="../../pages/standards/water-wastewater/laws-standards.html"
-                    >قوانین و استانداردها</a
-                  >
+                  <a href="../../pages/standards/water-wastewater/water-tests.html">دستورالعمل آزمایش‌ها</a>
+                  <a href="../../pages/standards/water-wastewater/laws-standards.html">قوانین و استانداردها</a>
                 </div>
               </div>
-
               <a href="../../pages/standards/air.html">هوا</a>
-
               <div class="nav-item sub has-dropdown">
-                <a href="../../pages/standards/soil.html" class="nav-link"
-                  >خاک</a
-                >
-                <button
-                  class="submenu-toggle"
-                  aria-label="باز کردن زیرمنو"
-                ></button>
+                <a href="../../pages/standards/soil.html" class="nav-link">خاک</a>
+                <button class="submenu-toggle" aria-label="باز کردن زیرمنو"></button>
                 <div class="dropdown submenu">
-                  <a href="../../pages/standards/soil/soil-tests.html"
-                    >دستور کار آزمایشات</a
-                  >
-                  <a href="../../pages/standards/soil/sample-preparation.html"
-                    >دستورالعمل آمادهسازی نمونهها</a
-                  >
+                  <a href="../../pages/standards/soil/soil-tests.html">دستور کار آزمایشات</a>
+                  <a href="../../pages/standards/soil/sample-preparation.html">دستورالعمل آماده‌سازی نمونه‌ها</a>
                 </div>
               </div>
-
-              <a
-                href="../../pages/standards/national-international-regulations.html"
-                >آییننامههای ملی و بینالمللی</a
-              >
-              <a href="../../pages/standards/service-tariffs.html"
-                >تعرفه خدمات</a
-              >
+              <a href="../../pages/standards/national-international-regulations.html">آیین‌نامه‌های ملی و بین‌المللی</a>
+              <a href="../../pages/standards/service-tariffs.html">تعرفه خدمات</a>
             </div>
           </div>
 
           <div class="nav-item has-dropdown">
-            <a href="../../pages/products/products.html" class="nav-link"
-              >فروش تجهیزات و مواد شیمیایی</a
-            >
-            <button
-              class="submenu-toggle"
-              aria-label="باز کردن زیرمنو"
-            ></button>
+            <a href="../../pages/products/products.html" class="nav-link">تجهیزات و مواد شیمیایی</a>
+            <button class="submenu-toggle" aria-label="باز کردن زیرمنو"></button>
             <div class="dropdown">
               <a href="../../pages/products/chemicals.html">مواد شیمیایی</a>
-              <a href="../../pages/products/laboratory-equipment.html"
-                >تجهیزات آزمایشگاهی</a
-              >
+              <a href="../../pages/products/laboratory-equipment.html">تجهیزات آزمایشگاهی</a>
             </div>
           </div>
 
           <div class="nav-item has-dropdown">
-            <a href="../../pages/about/about.html" class="nav-link"
-              >درباره ما</a
-            >
-            <button
-              class="submenu-toggle"
-              aria-label="باز کردن زیرمنو"
-            ></button>
+            <a href="../../pages/about/about.html" class="nav-link">درباره ما</a>
+            <button class="submenu-toggle" aria-label="باز کردن زیرمنو"></button>
             <div class="dropdown">
               <a href="../../pages/about/about.html">درباره شرکت</a>
               <a href="../../pages/about/company-records.html">رزومه و سوابق</a>
             </div>
           </div>
         </nav>
-        <a class="btn" href="service-request.html" aria-current="page"
-          >درخواست خدمات</a
-        >
+
+        <a class="btn" href="service-request.html" aria-current="page">درخواست خدمات</a>
       </div>
     </div>
 
-    <!-- ═══ بنر ═══ -->
     <div class="wrap">
       <div class="ban">
         <div class="tx">
@@ -262,158 +213,298 @@
             ><span>درخواست خدمات</span>
           </div>
           <h1>درخواست خدمات</h1>
-          <p>راه‌های ارتباط با کیمیا پایش تبریز</p>
+          <p>فرم را پر کنید یا مستقیم با ما تماس بگیرید.</p>
         </div>
-        <div
-          class="ph"
-          style="background-image: url(../../assets/img/hero-lab.jpg)"
-        ></div>
+        <div class="ph" style="background-image: url(../../assets/img/hero-lab.jpg)"></div>
       </div>
     </div>
 
-    <!-- ═══ بدنه ═══ -->
     <div class="wrap">
-      <article class="main" style="margin-top: 20px">
-        <h2>اطلاعات تماس</h2>
-        <div class="tbl-wrap">
-          <table class="ct">
-            <tr>
-              <th>تلفن تماس</th>
-              <td><a href="tel:+984133377001">۰۴۱ ۳۳۳۷۷۰۰۱</a></td>
-            </tr>
-            <tr>
-              <th>نمابر (فاکس)</th>
-              <td><a href="tel:+984133377002">۰۴۱ ۳۳۳۷۷۰۰۲</a></td>
-            </tr>
-            <tr>
-              <th>واتساپ</th>
-              <td>
-                <a
-                  href="https://wa.me/989148443045"
-                  target="_blank"
-                  rel="noopener"
-                  >+۹۸ ۹۱۴ ۸۴۴ ۳۰۴۵</a
-                >
-              </td>
-            </tr>
-            <tr>
-              <th>ایمیل</th>
-              <td><a href="mailto:info@kpatco.ir">info@kpatco.ir</a></td>
-            </tr>
-            <tr>
-              <th>وب‌سایت</th>
-              <td>
-                <a href="https://www.kpatco.ir" target="_blank" rel="noopener"
-                  >www.kpatco.ir</a
-                >
-              </td>
-            </tr>
-          </table>
+      <!-- ═══ راه‌های ارتباط ═══ -->
+      <div class="sr-cards">
+        <div class="sr-card">
+          <div class="sr-ic">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />
+            </svg>
+          </div>
+          <h3>تلفن تماس</h3>
+          <div class="sr-val">۰۴۱ ۳۳۳۷۷۰۰۱</div>
+          <a class="btn ghost" href="tel:+984133377001">تماس بگیرید</a>
         </div>
 
-        <h2>آدرس پستی</h2>
-        <div class="tbl-wrap">
-          <table class="ct">
-            <tr>
-              <th>نشانی</th>
-              <td>
-                تبریز، خیابان آزادی، اول خیابان گلباد، ساختمان پزشکان امین، طبقه
-                ۳، واحد شمالی
-              </td>
-            </tr>
-            <tr>
-              <th>کد پستی</th>
-              <td>۵۱۶۵۶۵۴۴۷۰</td>
-            </tr>
-          </table>
+        <div class="sr-card">
+          <div class="sr-ic">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg>
+          </div>
+          <h3>پیام‌رسان روبیکا</h3>
+          <div class="sr-val">+۹۸ ۹۱۴ ۸۴۴ ۳۰۴۵</div>
+          <a class="btn ghost" href="https://rubika.ir/RUBIKA_ID" target="_blank" rel="noopener">ارسال پیام در روبیکا</a>
         </div>
-      </article>
+
+        <div class="sr-card">
+          <div class="sr-ic">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m3 7 9 6 9-6" />
+            </svg>
+          </div>
+          <h3>ایمیل</h3>
+          <div class="sr-val">kimiapatco@gmail.com</div>
+          <button type="button" class="btn ghost" id="srCopyMail">کپی آدرس ایمیل</button>
+        </div>
+      </div>
+
+      <div class="sr-grid">
+        <!-- ═══ فرم ═══ -->
+        <section class="sr-panel" aria-labelledby="srFormTitle">
+          <h2 id="srFormTitle">ثبت درخواست</h2>
+          <p class="sr-sub">
+            اطلاعات زیر را وارد کنید. کارشناسان ما پس از دریافت درخواست با شما تماس می‌گیرند.
+          </p>
+
+          <form id="srForm" novalidate>
+            <p class="sr-msg" id="srMsg" role="alert" hidden></p>
+
+            <div class="sr-row">
+              <div class="sr-field">
+                <label for="srName">نام و نام خانوادگی <i>*</i></label>
+                <input id="srName" name="name" type="text" autocomplete="name" />
+              </div>
+              <div class="sr-field">
+                <label for="srPhone">شماره تماس <i>*</i></label>
+                <input id="srPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" />
+              </div>
+            </div>
+
+            <div class="sr-row">
+              <div class="sr-field">
+                <label for="srCompany">نام شرکت یا سازمان</label>
+                <input id="srCompany" name="company" type="text" autocomplete="organization" />
+              </div>
+              <div class="sr-field">
+                <label for="srService">نوع خدمت <i>*</i></label>
+                <select id="srService" name="service">
+                  <option value="">انتخاب کنید</option>
+                  <option>آب، فاضلاب و منابع آب</option>
+                  <option>خاک</option>
+                  <option>آلاینده‌های هوا</option>
+                  <option>پسماند عفونی</option>
+                  <option>مشاوره و فنی مهندسی</option>
+                  <option>تجهیزات و مواد شیمیایی</option>
+                  <option>سایر</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="sr-field">
+              <label for="srDetails">توضیحات</label>
+              <textarea id="srDetails" name="details" placeholder="نوع نمونه، پارامترهای مورد نیاز یا هر توضیح دیگر"></textarea>
+            </div>
+
+            <div class="sr-actions">
+              <button type="button" class="btn" id="srSendChat">ارسال از طریق روبیکا</button>
+              <button type="button" class="btn ghost" id="srSendMail">ارسال از طریق ایمیل</button>
+            </div>
+            <p class="sr-note">
+              با زدن «ارسال از طریق روبیکا»، متن درخواست کپی می‌شود و روبیکا باز می‌شود؛ کافی است متن را بچسبانید و ارسال کنید. با «ارسال از طریق ایمیل» هم پیام آماده در برنامه‌ی ایمیل شما باز می‌شود.
+            </p>
+          </form>
+        </section>
+
+        <!-- ═══ ستون کناری ═══ -->
+        <aside class="sr-side">
+          <section class="sr-panel">
+            <h2>نشانی</h2>
+            <p class="sr-addr">
+              تبریز، خیابان آزادی، اول خیابان گلباد، برج پزشکان امین، طبقه ۳، واحد شمالی
+            </p>
+            <p class="sr-postal">کد پستی: ۵۱۶۵۶۵۴۴۷۰</p>
+            <a class="btn ghost" href="https://nshn.ir/ac_bA9RWQC4cKG" target="_blank" rel="noopener noreferrer">مسیریابی روی نقشه</a>
+          </section>
+
+          <section class="sr-panel">
+            <h2>دسترسی سریع به خدمات</h2>
+            <nav class="sr-links" aria-label="خدمات">
+              <a href="../../pages/laboratory/trusted/water-wastewater.html">آب، فاضلاب و منابع آب <span>‹</span></a>
+              <a href="../../pages/laboratory/trusted/heavy-metals.html">خاک <span>‹</span></a>
+              <a href="../../pages/laboratory/trusted/air.html">آلاینده‌های هوا <span>‹</span></a>
+              <a href="../../pages/laboratory/trusted/infectious-waste.html">پسماند عفونی <span>‹</span></a>
+              <a href="../../pages/engineering/engineering%20Main.html">مشاوره و فنی مهندسی <span>‹</span></a>
+              <a href="../../pages/products/products.html">تجهیزات و مواد شیمیایی <span>‹</span></a>
+              <a href="../../pages/standards/standards.html">دستورالعمل‌ها و استانداردها <span>‹</span></a>
+            </nav>
+          </section>
+        </aside>
+      </div>
     </div>
 
-    <!-- ═══ فوتر ═══ -->
     <footer class="ft">
       <div class="wrap">
         <div class="fcols">
-          <!-- ستون راست: معرفی شرکت -->
           <div class="about">
-            <div
-              class="brand"
-              style="
-                margin-bottom: 12px;
-                display: flex;
-                align-items: center;
-                gap: 10px;
-              "
-            >
-              <img
-                src="../../assets/img/logo.png"
-                alt="لوگوی کیمیا پایش آب"
-                style="width: 48px; height: 48px"
-              />
+            <div class="brand" style="margin-bottom: 12px; display: flex; align-items: center; gap: 10px">
+              <img src="../../assets/img/logo.png" alt="لوگوی کیمیا پایش آب" style="width: 48px; height: 48px" />
               <b style="color: #ffffff; font-size: 18px">کیمیا پایش تبریز </b>
             </div>
-            <p
-              style="
-                margin: 0;
-                line-height: 1.8;
-                color: #b7cde3;
-                font-size: 14px;
-              "
-            >
-              خدمات آزمایشگاهی و فنی مهندسی آب و فاضلاب، مشاوره و کنترل
-              آلاینده‌های محیط زیست و تامین تجهیزات آزمایشگاهی از سال ۱۳۸۵.
+            <p style="margin: 0; line-height: 1.8; color: #b7cde3; font-size: 14px">
+              خدمات آزمایشگاهی و فنی مهندسی آب و فاضلاب، مشاوره و کنترل آلاینده‌های محیط زیست و تامین تجهیزات آزمایشگاهی از سال ۱۳۸۵.
             </p>
           </div>
 
-          <!-- ستون وسط: دکمه مسیریابی روی نقشه -->
           <div class="ft-center-action">
-            <a
-              href="https://nshn.ir/ac_bA9RWQC4cKG"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="map-btn"
-              title="مسیریابی روی نشان"
-            >
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <path
-                  d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"
-                />
+            <a href="https://nshn.ir/ac_bA9RWQC4cKG" target="_blank" rel="noopener noreferrer" class="map-btn" title="مسیریابی روی نشان">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z" />
                 <circle cx="12" cy="10" r="3" />
               </svg>
               <span>مسیریابی روی نقشه</span>
             </a>
           </div>
 
-          <!-- ستون چپ: اطلاعات تماس -->
           <div class="contact-col">
             <h4>تماس با ما</h4>
             <span class="addr">
-              تبریز، خیابان آزادی، اول خیابان گلباد، ساختمان پزشکان امین، طبقه
-              ۳، واحد شمالی
+              تبریز، خیابان آزادی، اول خیابان گلباد، برج پزشکان امین، طبقه ۳، واحد شمالی
             </span>
-            <div class="phone-link">
-              <a href="tel:04133377001">۰۴۱ ۳۳۳۷۷۰۰۱</a>
-            </div>
-            <a href="mailto:info@kpatco.ir" class="mail-link">info@kpatco.ir</a>
+            <div class="phone-link"><a href="tel:04133377001">۰۴۱ ۳۳۳۷۷۰۰۱</a></div>
+            <a href="mailto:kimiapatco@gmail.com" class="mail-link">kimiapatco@gmail.com</a>
           </div>
         </div>
 
-        <!-- نوار پایین کپی‌رایت -->
         <div class="fb">
-          <span
-            >© ۱۳۸۵ – ۱۴۰۵ کلیه حقوق متعلق به شرکت کیمیا پایش تبریز است.</span
-          >
+          <span>© ۱۳۸۵ – ۱۴۰۵ کلیه حقوق متعلق به شرکت کیمیا پایش تبریز است.</span>
           <span>Designed by Tab Studio</span>
         </div>
       </div>
     </footer>
+
     <script src="../../assets/js/main.js"></script>
+    <script>
+      // ساخت پیام آماده از روی فرم؛ بدون نیاز به سرور
+      (function () {
+        var f = document.getElementById("srForm");
+        var msg = document.getElementById("srMsg");
+        if (!f) return;
+        function val(n) {
+          return (f.elements[n].value || "").trim();
+        }
+        function build() {
+          var lines = [
+            "درخواست خدمات از وب‌سایت کیمیا پایش تبریز",
+            "",
+            "نام: " + val("name"),
+          ];
+          if (val("company")) lines.push("شرکت/سازمان: " + val("company"));
+          lines.push("شماره تماس: " + val("phone"));
+          lines.push("نوع خدمت: " + val("service"));
+          if (val("details")) lines.push("", "توضیحات:", val("details"));
+          return lines.join("\n");
+        }
+        function valid() {
+          msg.className = "sr-msg";
+          var need = ["name", "phone", "service"];
+          for (var i = 0; i < need.length; i++) {
+            if (!val(need[i])) {
+              msg.textContent = "لطفاً نام، شماره تماس و نوع خدمت را وارد کنید.";
+              msg.hidden = false;
+              f.elements[need[i]].focus();
+              return false;
+            }
+          }
+          msg.hidden = true;
+          return true;
+        }
+        f.addEventListener("submit", function (e) {
+          e.preventDefault();
+        });
+        // آدرس روبیکا؛ RUBIKA_ID را با آیدی خودتان عوض کنید
+        var RUBIKA_URL = "https://rubika.ir/RUBIKA_ID";
+
+        function copyText(text) {
+          if (navigator.clipboard && window.isSecureContext) {
+            return navigator.clipboard.writeText(text);
+          }
+          return new Promise(function (resolve, reject) {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            var ok = false;
+            try {
+              ok = document.execCommand("copy");
+            } catch (e) {}
+            document.body.removeChild(ta);
+            if (ok) resolve();
+            else reject();
+          });
+        }
+
+               document.getElementById("srSendChat").addEventListener("click", function () {
+          if (!valid()) return;
+          copyText(build()).then(
+            function () {
+              msg.className = "sr-msg ok";
+              msg.textContent = "متن درخواست کپی شد. در روبیکا آن را بچسبانید و ارسال کنید.";
+              msg.hidden = false;
+            },
+            function () {
+              msg.className = "sr-msg";
+              msg.textContent = "کپی خودکار انجام نشد؛ لطفاً درخواست را در روبیکا بنویسید.";
+              msg.hidden = false;
+            }
+          );
+          window.open(RUBIKA_URL, "_blank", "noopener");
+        });
+
+        document.getElementById("srSendMail").addEventListener("click", function () {
+          if (!valid()) return;
+          var text = build();
+          var subject = "درخواست خدمات: " + val("service");
+          var gmail =
+            "https://mail.google.com/mail/?view=cm&fs=1&to=kimiapatco@gmail.com&su=" +
+            encodeURIComponent(subject) +
+            "&body=" +
+            encodeURIComponent(text);
+
+          copyText(text).then(function () {}, function () {});
+
+          msg.className = "sr-msg ok";
+          msg.textContent = "متن درخواست کپی شد. اگر برنامه‌ی ایمیل باز نشد، ";
+          var a = document.createElement("a");
+          a.href = gmail;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.textContent = "ایمیل را در Gmail باز کنید";
+          msg.appendChild(a);
+          msg.appendChild(
+            document.createTextNode(" یا متن را به kimiapatco@gmail.com بفرستید.")
+          );
+          msg.hidden = false;
+
+          location.href =
+            "mailto:kimiapatco@gmail.com?subject=" +
+            encodeURIComponent(subject) +
+            "&body=" +
+            encodeURIComponent(text);
+        });
+
+        var copyMailBtn = document.getElementById("srCopyMail");
+        if (copyMailBtn) {
+          copyMailBtn.addEventListener("click", function () {
+            copyText("kimiapatco@gmail.com").then(function () {
+              copyMailBtn.textContent = "کپی شد ✓";
+              setTimeout(function () {
+                copyMailBtn.textContent = "کپی آدرس ایمیل";
+              }, 2000);
+            });
+          });
+        }
+      })();
+    </script>
   </body>
 </html>
