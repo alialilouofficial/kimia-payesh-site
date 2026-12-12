@@ -4011,3 +4011,51 @@ footer.ft .fb {
     transition: none;
   }
 }
+
+
+
+
+
+/* ═══ فید تصویر بنر صفحه‌های داخلی (مثل اسلایدر صفحه اول) ═══ */
+.ban:not(.hero-slider) .ph {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 55%;
+  flex: none;
+  min-height: 0;
+  opacity: 1;
+  background-size: cover;
+  background-position: center left;
+  background-repeat: no-repeat;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    #000 0%,
+    #000 45%,
+    rgba(0, 0, 0, 0.7) 68%,
+    rgba(0, 0, 0, 0.2) 86%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    #000 0%,
+    #000 45%,
+    rgba(0, 0, 0, 0.7) 68%,
+    rgba(0, 0, 0, 0.2) 86%,
+    transparent 100%
+  );
+}
+
+/* موبایل: عکس زیر متن می‌آید و از بالا به رنگ زمینه فید می‌شود */
+@media (max-width: 760px) {
+  .ban:not(.hero-slider) .ph {
+    position: relative;
+    width: 100%;
+    flex: 0 0 100%;
+    min-height: 170px;
+    background-position: center;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 55%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 55%);
+  }
+}
