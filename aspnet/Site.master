@@ -60,7 +60,7 @@
                 <a href="<%= ResolveUrl("~/pages/laboratory/laboratory.html") %>">خدمات آزمایشگاهی</a>
                 <a href="<%= ResolveUrl("~/pages/engineering/engineering%20Main.html") %>">مشاوره و فنی مهندسی</a>
                 <a href="<%= ResolveUrl("~/pages/standards/standards.html") %>">دستورالعمل و استانداردها</a>
-                <a href="<%= ResolveUrl("~/pages/products/products.html") %>">فروش تجهیزات و مواد</a>
+                <a href="<%= ResolveUrl("~/pages/products/products.html") %>"> تجهیزات و مواد</a>
                 <a href="<%= ResolveUrl("~/pages/about/about.html") %>">درباره ما</a>
                 <a href="<%= ResolveUrl("~/pages/service%20request/service-request.html") %>">درخواست خدمات</a>
             </nav>
