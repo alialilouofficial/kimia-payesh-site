@@ -1,4 +1,4 @@
-/* کیمیا پایش آب تبریز — استایل اصلی (طرح A) */
+/* کیمیا پایش تبریز — استایل اصلی (طرح A) */
 @font-face {
   font-family: "Vazirmatn";
   src: url("../fonts/Vazirmatn-Variable.woff2") format("woff2");
@@ -4011,10 +4011,6 @@ footer.ft .fb {
     transition: none;
   }
 }
-
-
-
-
 
 /* ═══ فید تصویر بنر صفحه‌های داخلی (مثل اسلایدر صفحه اول) ═══ */
 .ban:not(.hero-slider) .ph {

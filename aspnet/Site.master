@@ -15,7 +15,7 @@
 <head runat="server">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><asp:ContentPlaceHolder ID="cphTitle" runat="server" /> | کیمیا پایش آب تبریز</title>
+    <title><asp:ContentPlaceHolder ID="cphTitle" runat="server" /> | کیمیا پایش تبریز</title>
     <link rel="icon" href="<%= ResolveUrl("~/assets/img/favicon.ico") %>">
     <link rel="stylesheet" href="<%= ResolveUrl("~/assets/css/main.css") %>">
     <asp:ContentPlaceHolder ID="cphHead" runat="server" />
@@ -48,7 +48,7 @@
             <a class="brand" href="<%= ResolveUrl("~/index.html") %>">
                 <img src="<%= ResolveUrl("~/assets/img/logo.png") %>" alt="لوگوی کیمیا پایش آب">
                 <span>
-                    <b>کیمیا پایش آب تبریز</b>
+                    <b>کیمیا پایش تبریز</b>
                     <small>Kimia Payesh Ab Tabriz</small>
                 </span>
             </a>
@@ -125,7 +125,7 @@
                 <div class="about">
                     <div class="brand" style="margin-bottom:12px">
                         <img src="<%= ResolveUrl("~/assets/img/logo.png") %>" alt="" style="width:48px;height:48px;background:#fff;border-radius:50%">
-                        <b style="color:#fff;font-size:17px">کیمیا پایش آب تبریز</b>
+                        <b style="color:#fff;font-size:17px">کیمیا پایش تبریز</b>
                     </div>
                     <p style="margin:0">خدمات آزمایشگاهی و فنی مهندسی آب و فاضلاب، مشاوره و کنترل آلاینده‌های محیط زیست و تامین تجهیزات آزمایشگاهی از سال ۱۳۸۵.</p>
                 </div>
@@ -151,7 +151,7 @@
                 </div>
             </div>
             <div class="fb">
-                <span>© ۱۳۸۵ – ۱۴۰۵ کلیه حقوق متعلق به شرکت کیمیا پایش آب تبریز است.</span>
+                <span>© ۱۳۸۵ – ۱۴۰۵ کلیه حقوق متعلق به شرکت کیمیا پایش تبریز است.</span>
                 <span>طراحی: ali.soheil</span>
             </div>
         </div>
