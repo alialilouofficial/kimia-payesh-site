@@ -1083,3 +1083,51 @@
     if (empty) empty.hidden = !query || pageCount + pdfCount > 0;
   });
 })();
+
+/* رزومه و سوابق صفحه اصلی: ظاهر شدن + شمارنده (فقط یک‌بار) */
+(() => {
+  const box = document.querySelector(".rs-box");
+  if (
+    !box ||
+    !("IntersectionObserver" in window) ||
+    matchMedia("(prefers-reduced-motion: reduce)").matches
+  )
+    return;
+
+  const fa = (n) => n.toLocaleString("fa-IR");
+  const nums = [...box.querySelectorAll("[data-rs-count]")];
+
+  // حالت اولیه: مخفی و عددها روی صفر
+  box.classList.add("rs-hide");
+  nums.forEach((el) => {
+    el.textContent = fa(0) + (el.dataset.rsSuffix || "");
+  });
+
+  const run = (el, delay) => {
+    const end = +el.dataset.rsCount;
+    const suffix = el.dataset.rsSuffix || "";
+    const dur = 1500;
+    setTimeout(() => {
+      const t0 = performance.now();
+      const tick = (t) => {
+        const p = Math.min((t - t0) / dur, 1);
+        const v = Math.round(end * (1 - Math.pow(1 - p, 3)));
+        el.textContent = fa(v) + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }, delay);
+  };
+
+  new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        obs.unobserve(e.target);
+        box.classList.remove("rs-hide");
+        nums.forEach((el, i) => run(el, 400 + i * 150));
+      });
+    },
+    { threshold: 0.3 },
+  ).observe(box);
+})();
