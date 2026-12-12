@@ -4055,3 +4055,24 @@ footer.ft .fb {
     mask-image: linear-gradient(to bottom, transparent 0%, #000 55%);
   }
 }
+
+
+
+
+
+
+/* شماره تلفن و ایمیل نوار بالا: چپ‌به‌راست، آیکون همچنان سمت راست */
+.top .wrap > span {
+  display: inline-flex;
+  align-items: center;
+  flex-direction: row-reverse;
+  direction: ltr;
+}
+
+/* شماره تلفن فوتر و صفحه‌ی تماس */
+footer.ft .contact-col .phone-link a,
+.sr-val {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
