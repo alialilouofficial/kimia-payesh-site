@@ -26,8 +26,15 @@ html {
   scroll-behavior: smooth;
 }
 
+html {
+  overflow-x: hidden; /* fallback مرورگرهای قدیمی */
+  overflow-x: clip;
+}
+
 body {
   margin: 0;
+  overflow-x: hidden; /* fallback مرورگرهای قدیمی */
+  overflow-x: clip;
   font-family: "Vazirmatn", Tahoma, sans-serif;
   color: var(--ink);
   background: var(--bg);
@@ -765,7 +772,7 @@ nav a.on,
 }
 
 /* Responsive Media Queries */
-@media (max-width: 1020px) {
+@media (max-width: 1180px) {
   .toggle {
     display: block;
   }
@@ -1674,12 +1681,18 @@ footer.ft .fb {
 
   footer.ft .about,
   footer.ft .contact-col {
+    grid-column: 1;
+    grid-row: auto;
     text-align: center;
   }
 
   footer.ft .ft-center-action {
     grid-column: 1;
     grid-row: auto;
+  }
+
+  footer.ft .contact-col h4 {
+    text-align: center;
   }
 
   footer.ft .about .brand {
@@ -2639,6 +2652,13 @@ footer.ft .fb {
   .ab-intro,
   .ab-split {
     grid-template-columns: 1fr;
+  }
+  .ab-reveal.from-right,
+  .ab-reveal.from-left {
+    transform: translateY(32px);
+  }
+  .ab-reveal.is-in {
+    transform: none;
   }
   .ab-stats,
   .ab-services,

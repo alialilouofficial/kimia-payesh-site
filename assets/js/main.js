@@ -36,7 +36,7 @@
       });
     } else if (link) {
       link.addEventListener("click", function (e) {
-        if (window.innerWidth <= 1020) {
+        if (window.innerWidth <= 1180) {
           if (dropdown) {
             e.preventDefault();
             item.classList.toggle("active");
