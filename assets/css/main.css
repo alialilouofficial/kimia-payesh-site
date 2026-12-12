@@ -1447,13 +1447,15 @@ footer.ft {
 }
 
 /* نقشه پس‌زمینه */
+/* background-image: url("/kimia-payesh-site/assets/img/location/second.png"); */
+
 footer.ft::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url("/kimia-payesh-site/assets/img/location/second.png");
+  background-image: url("/assets/img/location/second.png");
   background-repeat: no-repeat;
   background-position: center center;
   background-size: 800px auto;
@@ -3375,10 +3377,25 @@ footer.ft .fb {
 }
 
 /* نمایش عنوان اصلی سند و دسته‌بندی در نتایج جستجوی PDF */
-.kp-pdf-result-card{display:flex;flex-direction:column;gap:5px;min-width:0}
-.kp-pdf-result{direction:rtl;text-align:right;line-height:1.7}
-.kp-pdf-result-section{display:block;padding:0 10px;color:#647985;font-size:11px;direction:rtl;overflow-wrap:anywhere}
-
+.kp-pdf-result-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.kp-pdf-result {
+  direction: rtl;
+  text-align: right;
+  line-height: 1.7;
+}
+.kp-pdf-result-section {
+  display: block;
+  padding: 0 10px;
+  color: #647985;
+  font-size: 11px;
+  direction: rtl;
+  overflow-wrap: anywhere;
+}
 
 /* طراحی تازه و خواناتر برای نتایج جستجوی PDF در صفحه اصلی */
 #kpPdfSearchResults {
@@ -3389,15 +3406,23 @@ footer.ft .fb {
   padding: 20px;
   direction: rtl;
   text-align: right;
-  border: 1px solid rgba(255,255,255,.24);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   border-radius: 20px;
-  background: linear-gradient(135deg, rgba(255,255,255,.17), rgba(255,255,255,.09));
-  box-shadow: 0 14px 34px rgba(4, 28, 64, .18), inset 0 1px 0 rgba(255,255,255,.12);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.17),
+    rgba(255, 255, 255, 0.09)
+  );
+  box-shadow:
+    0 14px 34px rgba(4, 28, 64, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  animation: kpResultsIn .24s ease-out both;
+  animation: kpResultsIn 0.24s ease-out both;
 }
-#kpPdfSearchResults[hidden] { display: none !important; }
+#kpPdfSearchResults[hidden] {
+  display: none !important;
+}
 
 #kpPdfSearchResults .kp-pdf-results-title {
   display: flex;
@@ -3417,7 +3442,7 @@ footer.ft .fb {
   height: 23px;
   border-radius: 10px;
   background: #8ce3ff;
-  box-shadow: 0 0 12px rgba(140,227,255,.55);
+  box-shadow: 0 0 12px rgba(140, 227, 255, 0.55);
 }
 #kpPdfSearchResults .kp-pdf-results-list {
   display: grid;
@@ -3429,16 +3454,19 @@ footer.ft .fb {
   min-width: 0;
   gap: 7px;
   padding: 14px 15px;
-  border: 1px solid rgba(255,255,255,.68);
+  border: 1px solid rgba(255, 255, 255, 0.68);
   border-radius: 14px;
-  background: rgba(255,255,255,.96);
-  box-shadow: 0 5px 16px rgba(4,30,65,.10);
-  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 5px 16px rgba(4, 30, 65, 0.1);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
 }
 #kpPdfSearchResults .kp-pdf-result-card:hover {
   transform: translateY(-2px);
   background: #fff;
-  box-shadow: 0 10px 22px rgba(4,30,65,.18);
+  box-shadow: 0 10px 22px rgba(4, 30, 65, 0.18);
 }
 #kpPdfSearchResults .kp-pdf-result {
   display: block;
@@ -3480,12 +3508,28 @@ footer.ft .fb {
   overflow-wrap: anywhere;
 }
 @keyframes kpResultsIn {
-  from { opacity: 0; transform: translateY(7px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 @media (max-width: 600px) {
-  #kpPdfSearchResults { padding: 14px; margin-top: 16px; border-radius: 15px; }
-  #kpPdfSearchResults .kp-pdf-results-title { font-size: 14px; }
-  #kpPdfSearchResults .kp-pdf-results-list { grid-template-columns: 1fr; }
-  #kpPdfSearchResults .kp-pdf-result-card { padding: 12px; }
+  #kpPdfSearchResults {
+    padding: 14px;
+    margin-top: 16px;
+    border-radius: 15px;
+  }
+  #kpPdfSearchResults .kp-pdf-results-title {
+    font-size: 14px;
+  }
+  #kpPdfSearchResults .kp-pdf-results-list {
+    grid-template-columns: 1fr;
+  }
+  #kpPdfSearchResults .kp-pdf-result-card {
+    padding: 12px;
+  }
 }
