@@ -6,19 +6,20 @@
     <title>درباره ما | کیمیا پایش آب تبریز</title>
     <meta
       name="description"
-      content="معرفی دپارتمان آزمایشگاه و بخش بازرگانی شرکت کیمیا پایش آب تبریز"
+      content="معرفی شرکت کیمیا پایش آب تبریز؛ اولین آزمایشگاه معتمد سازمان حفاظت محیط زیست در شمال غرب کشور، با دپارتمان آزمایشگاه و بخش بازرگانی تجهیزات"
     />
     <link rel="icon" href="../../assets/img/favicon.ico" />
     <link rel="stylesheet" href="../../assets/css/main.css" />
 
     <style>
+      /* Page transitions */
       @view-transition {
         navigation: auto;
       }
 
       ::view-transition-old(root),
       ::view-transition-new(root) {
-        animation-duration: 0.7s;
+        animation-duration: 0.5s;
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -29,6 +30,8 @@
     </style>
   </head>
   <body>
+    <div class="ab-progress" aria-hidden="true"></div>
+
     <div class="top">
       <div class="wrap">
         <span>
@@ -45,7 +48,7 @@
               d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"
             />
           </svg>
-          ۰۴۱ ۳۳۳۷۷۰۰۱ - ۰۴۱ ۳۳۳۷۷۰۰۲
+          ۰۴۱ ۳۳۳۷۷۰۰۱
         </span>
         <span>
           <svg
@@ -60,7 +63,7 @@
             <rect x="3" y="5" width="18" height="14" rx="2" />
             <path d="m3 7 9 6 9-6" />
           </svg>
-          info@kpatco.ir
+          kimiapatco@gmail.com
         </span>
         <span class="sp"></span>
         <a href="#">English</a>
@@ -91,10 +94,10 @@
         </button>
 
         <nav id="mainNav" aria-label="منوی اصلی">
-          <a href="/index.html">صفحه اول</a>
+          <a href="../../index.html">صفحه اول</a>
 
           <div class="nav-item has-dropdown">
-            <a href="/pages/laboratory/laboratory.html" class="nav-link"
+            <a href="../../pages/laboratory/laboratory.html" class="nav-link"
               >خدمات آزمایشگاهی</a
             >
             <button
@@ -104,7 +107,7 @@
             <div class="dropdown">
               <div class="nav-item sub has-dropdown">
                 <a
-                  href="/pages/laboratory/trusted/TrustMain.html"
+                  href="../../pages/laboratory/trusted/TrustMain.html"
                   class="nav-link"
                   >آزمایشگاه معتمد</a
                 >
@@ -113,24 +116,67 @@
                   aria-label="باز کردن زیرمنو"
                 ></button>
                 <div class="dropdown submenu">
-                  <a href="/pages/laboratory/trusted/air.html">هوا</a>
-                  <a href="/pages/laboratory/trusted/heavy-metals.html"
-                    >فلزات سنگین</a
+                  <div class="nav-item sub has-dropdown">
+                    <a
+                      href="../../pages/laboratory/trusted/air.html"
+                      class="nav-link"
+                      >آلاینده‌های هوا</a
+                    >
+                    <button
+                      class="submenu-toggle"
+                      aria-label="باز کردن زیرمنو"
+                    ></button>
+                    <div class="dropdown submenu">
+                      <a href="../../pages/laboratory/trusted/Air/Ehteragh.html"
+                        >گازهای حاصل از احتراق</a
+                      >
+                      <a href="../../pages/laboratory/trusted/Air/Zarat.html"
+                        >ذرات معلق</a
+                      >
+                    </div>
+                  </div>
+                  <a href="../../pages/laboratory/trusted/heavy-metals.html"
+                    >خاک</a
                   >
-                  <a href="/pages/laboratory/trusted/infectious-waste.html"
-                    >زباله عفونی</a
+                  <a href="../../pages/laboratory/trusted/infectious-waste.html"
+                    >پسماند عفونی</a
                   >
-                  <a href="/pages/laboratory/trusted/water-wastewater.html"
-                    >آب و فاضلاب</a
-                  >
+                  <div class="nav-item sub has-dropdown">
+                    <a
+                      href="../../pages/laboratory/trusted/water-wastewater.html"
+                      class="nav-link"
+                      >آب، فاضلاب و منابع آب</a
+                    >
+                    <button
+                      class="submenu-toggle"
+                      aria-label="باز کردن زیرمنو"
+                    ></button>
+                    <div class="dropdown submenu">
+                      <a
+                        href="../../pages/laboratory/trusted/Water/Mircorbe.html"
+                        >آزمون‌های میکروبی آب</a
+                      >
+                      <a href="../../pages/laboratory/trusted/Water/Azmoon.html"
+                        >آزمون‌های فیزیکوشیمیایی آب</a
+                      >
+                      <a
+                        href="../../pages/laboratory/trusted/Water/FelezatSangin.html"
+                        >فلزات سنگین آب</a
+                      >
+                      <a href="../../pages/laboratory/water-control.html"
+                        >کنترل آب</a
+                      >
+                    </div>
+                  </div>
                 </div>
               </div>
-              <a href="/pages/laboratory/water-control.html">کنترل آب</a>
             </div>
           </div>
 
           <div class="nav-item has-dropdown">
-            <a href="/pages/engineering/engineering Main.html" class="nav-link"
+            <a
+              href="../../pages/engineering/engineering%20Main.html"
+              class="nav-link"
               >خدمات مشاوره و فنی مهندسی</a
             >
             <button
@@ -138,17 +184,17 @@
               aria-label="باز کردن زیرمنو"
             ></button>
             <div class="dropdown">
-              <a href="/pages/engineering/wastewater-treatment.html"
+              <a href="../../pages/engineering/wastewater-treatment.html"
                 >تصفیه فاضلاب</a
               >
-              <a href="/pages/engineering/environmental-management.html"
+              <a href="../../pages/engineering/environmental-management.html"
                 >مدیریت محیط زیست</a
               >
             </div>
           </div>
 
           <div class="nav-item has-dropdown">
-            <a href="/pages/standards/standards.html" class="nav-link"
+            <a href="../../pages/standards/standards.html" class="nav-link"
               >دستورالعمل و استانداردها</a
             >
             <button
@@ -157,7 +203,7 @@
             ></button>
             <div class="dropdown">
               <div class="nav-item sub has-dropdown">
-                <a href="/pages/standards/water.html" class="nav-link"
+                <a href="../../pages/standards/water.html" class="nav-link"
                   >آب و فاضلاب</a
                 >
                 <button
@@ -165,70 +211,82 @@
                   aria-label="باز کردن زیرمنو"
                 ></button>
                 <div class="dropdown submenu">
-                  <a href="/pages/standards/water-wastewater/water-tests.html"
-                    >دستورالعمل آزمایشها</a
+                  <a
+                    href="../../pages/standards/water-wastewater/water-tests.html"
+                    >دستورالعمل آزمایش‌ها</a
                   >
                   <a
-                    href="/pages/standards/water-wastewater/laws-standards.html"
+                    href="../../pages/standards/water-wastewater/laws-standards.html"
                     >قوانین و استانداردها</a
                   >
                 </div>
               </div>
 
-              <a href="/pages/standards/air.html">هوا</a>
+              <a href="../../pages/standards/air.html">هوا</a>
 
               <div class="nav-item sub has-dropdown">
-                <a href="/pages/standards/soil.html" class="nav-link">خاک</a>
+                <a href="../../pages/standards/soil.html" class="nav-link"
+                  >خاک</a
+                >
                 <button
                   class="submenu-toggle"
                   aria-label="باز کردن زیرمنو"
                 ></button>
                 <div class="dropdown submenu">
-                  <a href="/pages/standards/soil/soil-tests.html"
+                  <a href="../../pages/standards/soil/soil-tests.html"
                     >دستور کار آزمایشات</a
                   >
-                  <a href="/pages/standards/soil/sample-preparation.html"
-                    >دستورالعمل آمادهسازی نمونهها</a
+                  <a href="../../pages/standards/soil/sample-preparation.html"
+                    >دستورالعمل آماده‌سازی نمونه‌ها</a
                   >
                 </div>
               </div>
 
-              <a href="/pages/standards/national-international-regulations.html"
-                >آییننامههای ملی و بینالمللی</a
+              <a
+                href="../../pages/standards/national-international-regulations.html"
+                >آیین‌نامه‌های ملی و بین‌المللی</a
               >
-              <a href="/pages/standards/service-tariffs.html">تعرفه خدمات</a>
+              <a href="../../pages/standards/service-tariffs.html"
+                >تعرفه خدمات</a
+              >
             </div>
           </div>
 
           <div class="nav-item has-dropdown">
-            <a href="/pages/products/products.html" class="nav-link"
-              >فروش تجهیزات و مواد شیمیایی</a
+            <a href="../../pages/products/products.html" class="nav-link"
+              >تجهیزات و مواد شیمیایی</a
             >
             <button
               class="submenu-toggle"
               aria-label="باز کردن زیرمنو"
             ></button>
             <div class="dropdown">
-              <a href="/pages/products/chemicals.html">مواد شیمیایی</a>
-              <a href="/pages/products/laboratory-equipment.html"
+              <a href="../../pages/products/chemicals.html">مواد شیمیایی</a>
+              <a href="../../pages/products/laboratory-equipment.html"
                 >تجهیزات آزمایشگاهی</a
               >
             </div>
           </div>
 
           <div class="nav-item has-dropdown">
-            <a href="/pages/about/about.html" aria-current="page" class="nav-link">درباره ما</a>
+            <a
+              href="../../pages/about/about.html"
+              aria-current="page"
+              class="nav-link"
+              >درباره ما</a
+            >
             <button
               class="submenu-toggle"
               aria-label="باز کردن زیرمنو"
             ></button>
             <div class="dropdown">
-              <a href="/pages/about/about.html">درباره شرکت</a>
-              <a href="/pages/about/company-records.html">رزومه و سوابق </a>
+              <a href="../../pages/about/about.html">درباره شرکت</a>
+              <a href="../../pages/about/company-records.html">رزومه و سوابق</a>
             </div>
+          </div>
         </nav>
 
-        <a class="btn" href="/pages/service request/service-request.html"
+        <a class="btn" href="../../pages/service%20request/service-request.html"
           >درخواست خدمات</a
         >
       </div>
@@ -250,93 +308,249 @@
           style="background-image: url(../../assets/img/hero-lab.jpg)"
         ></div>
       </div>
+
+      <div class="ab-tabs">
+        <a class="on" href="../../pages/about/about.html" aria-current="page"
+          >معرفی شرکت</a
+        >
+        <a href="../../pages/about/company-records.html">رزومه و سوابق شرکت</a>
+      </div>
     </div>
 
-    <!-- ═══ بدنه ═══ -->
-    <div class="wrap">
-      <div class="grid">
-        <article class="main">
-          <h2>دپارتمان آزمایشگاه</h2>
+    <main class="wrap">
+      <!-- ═══ ۱) معرفی ═══ -->
+      <section class="ab-sec ab-intro">
+        <div class="ab-reveal from-right">
+          <h2>اولین آزمایشگاه معتمد محیط زیست در شمال غرب کشور</h2>
           <p>
-            دپارتمان آزمایشگاه این شرکت به عنوان اولین آزمایشگاه معتمد سازمان
-            حفاظت محیط زیست در منطقه شمال غرب کشور، با عنایت به تحصیلات و
-            تجربیات علمی و فنی مؤسسین آن و با استفاده از پیشرفته‌ترین دستگاه‌های
-            آنالیز کیفی، قادر به اندازه‌گیری کلیه آلودگی‌های آب و فاضلاب و
-            پایش‌های زیست‌محیطی می‌باشد.
+            کیمیا پایش آب تبریز از سال ۱۳۸۵ با تکیه بر تحصیلات و تجربیات علمی و
+            فنی مؤسسین خود، در حوزه پایش آلودگی‌های آب و فاضلاب و پایش‌های
+            زیست‌محیطی فعالیت می‌کند. ما با پیشرفته‌ترین دستگاه‌های آنالیز کیفی،
+            نتایجی دقیق و قابل اتکا در اختیار صنعتگران، پژوهشگران و سازمان‌ها
+            قرار می‌دهیم.
           </p>
+          <ul class="ab-checks">
+            <li>معتمد سازمان حفاظت محیط زیست</li>
+            <li>دستگاه‌های پیشرفته آنالیز کیفی</li>
+            <li>مشاوره تخصصی توسط پرسنل مجرب</li>
+          </ul>
+        </div>
 
-          <h2>بخش بازرگانی</h2>
+        <div class="ab-visual ab-reveal from-left" style="--d: 0.15s">
+          <img
+            src="../../assets/img/gallery/20081224864_3936.jpg"
+            alt="ساختمان سازمان حفاظت محیط زیست"
+          />
+          <div class="ab-badge">
+            <b data-count="20" data-suffix="+">۰</b>
+            <span>سال تجربه</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ ۲) آمار ═══ -->
+      <section class="ab-sec">
+        <div class="ab-stats ab-reveal zoom">
+          <div class="ab-stat">
+            <b data-count="1385">۰</b><span>سال تأسیس</span>
+          </div>
+          <div class="ab-stat">
+            <b data-count="20" data-suffix="+">۰</b
+            ><span>سال سابقه فعالیت</span>
+          </div>
+          <div class="ab-stat">
+            <b data-count="4">۰</b><span>حوزه آزمایشگاه معتمد</span>
+          </div>
+          <div class="ab-stat">
+            <b data-count="4">۰</b><span>حوزه خدمات تخصصی</span>
+          </div>
+        </div>
+        <!-- اگر آمار واقعی دارید (تعداد پروژه، مشتری، دستگاه) اینجا جایگزین کنید -->
+      </section>
+
+      <!-- ═══ ۳) دپارتمان‌ها ═══ -->
+      <!-- ═══ ۳) دپارتمان آزمایشگاه ═══ -->
+
+      <!-- ═══ ۴) خدمات ═══ -->
+      <section class="ab-sec">
+        <div class="ab-head ab-reveal">
+          <span class="eyebrow">چه کاری برای شما انجام می‌دهیم</span>
+          <h2>حوزه‌های فعالیت</h2>
           <p>
-            بخش بازرگانی شرکت کیمیا پایش آب در زمینه فروش تجهیزات آزمایشگاهی
-            عمومی و تخصصی مورد نیاز مراکز آموزشی، تحقیقاتی و صنعتی کشور فعال
-            می‌باشد. در این راستا سعی دارد با ارائه مشاوره‌ای توسط پرسنل متخصص
-            به مشتریان خود، بهترین دستگاه‌ها را با نازل‌ترین قیمت در اختیار
-            اساتید و محققین محترم، صنعتگران و کارخانجات دولتی قرار دهد.
+            از نمونه‌برداری و آزمایش تا طراحی تصفیه‌خانه و تأمین تجهیزات، همه در
+            یک مجموعه.
           </p>
+        </div>
 
+        <div class="ab-services">
+          <a
+            class="ab-service ab-reveal"
+            href="../../pages/laboratory/laboratory.html"
+          >
+            <div class="ab-ico">
+              <svg
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"
+                />
+              </svg>
+            </div>
+            <b>خدمات آزمایشگاهی</b>
+            <small>آزمایشگاه معتمد: هوا، خاک، آب و فاضلاب</small>
+          </a>
+          <a
+            class="ab-service ab-reveal"
+            style="--d: 0.1s"
+            href="../../pages/engineering/engineering%20Main.html"
+          >
+            <div class="ab-ico">
+              <svg
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 2s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z" />
+              </svg>
+            </div>
+            <b>مشاوره و فنی مهندسی</b>
+            <small>تصفیه فاضلاب و مدیریت محیط زیست</small>
+          </a>
+          <a
+            class="ab-service ab-reveal"
+            style="--d: 0.2s"
+            href="../../pages/standards/standards.html"
+          >
+            <div class="ab-ico">
+              <svg
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M6 3h9l4 4v14H6z" />
+                <path d="M14 3v5h5M9 13h7M9 17h7" />
+              </svg>
+            </div>
+            <b>دستورالعمل و استانداردها</b>
+            <small>قوانین، آیین‌نامه‌ها و تعرفه خدمات</small>
+          </a>
+          <a
+            class="ab-service ab-reveal"
+            style="--d: 0.3s"
+            href="../../pages/products/products.html"
+          >
+            <div class="ab-ico">
+              <svg
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M21 8 12 3 3 8v8l9 5 9-5z" />
+                <path d="m3 8 9 5 9-5M12 13v8" />
+              </svg>
+            </div>
+            <b>تجهیزات و مواد شیمیایی</b>
+            <small>تأمین تجهیزات عمومی و تخصصی آزمایشگاهی</small>
+          </a>
+        </div>
+      </section>
+
+      <!-- ═══ ۶) گالری ═══ -->
+      <section class="ab-sec">
+        <div class="ab-head ab-reveal">
+          <span class="eyebrow">نگاهی به مجموعه</span>
           <h2>تصاویر مرتبط به آزمایشگاه</h2>
-          <div class="gal">
-            <figure>
-              <img
-                src="/assets/img/gallery/1400Chemical.jpg"
-                alt="تصویر آزمایشگاه ۱"
-              />
-            </figure>
-            <figure>
-              <img
-                src="/assets/img/gallery/20081224864_3936.jpg"
-                alt="تصویر آزمایشگاه ۲"
-              />
-            </figure>
-            <figure>
-              <img
-                src="/assets/img/gallery/5_4842.jpg"
-                alt="تصویر آزمایشگاه ۳"
-              />
-            </figure>
-            <figure>
-              <img
-                src="/assets/img/gallery/untitled_5701.jpg"
-                alt="تصویر آزمایشگاه ۴"
-              />
-            </figure>
-          </div>
-        </article>
+        </div>
 
-        <!-- ستون کناری -->
-        <aside class="side">
-          <div class="box">
-            <h3>درباره ما</h3>
+        <div class="ab-gallery">
+          <figure class="ab-reveal zoom">
+            <img
+              loading="lazy"
+              src="../../assets/img/gallery/1400Chemical.jpg"
+              alt="تصویر آزمایشگاه ۱"
+            />
+          </figure>
+          <figure class="ab-reveal zoom" style="--d: 0.1s">
+            <img
+              loading="lazy"
+              src="../../assets/img/gallery/20081224864_3936.jpg"
+              alt="تصویر آزمایشگاه ۲"
+            />
+          </figure>
+          <figure class="ab-reveal zoom" style="--d: 0.2s">
+            <img
+              loading="lazy"
+              src="../../assets/img/gallery/5_4842.jpg"
+              alt="تصویر آزمایشگاه ۳"
+            />
+          </figure>
+          <figure class="ab-reveal zoom" style="--d: 0.3s">
+            <img
+              loading="lazy"
+              src="../../assets/img/gallery/untitled_5701.jpg"
+              alt="تصویر آزمایشگاه ۴"
+            />
+          </figure>
+        </div>
+      </section>
 
-            <a class="l on" href="/pages/about/about.html" aria-current="page">
-              معرفی شرکت <span>‹</span>
-            </a>
-
-            <a
-              class="l"
-              href="/pages/about/company-records.html"
-              aria-current="page"
-            >
-              رزومه و سوابق شرکت <span>‹</span>
-            </a>
-          </div>
-
-          <div class="box cta">
-            <h3>نیاز به مشاوره دارید؟</h3>
-            <p style="margin: 0 0 14px; font-size: 14px">
-              با کارشناسان ما تماس بگیرید.
+      <!-- ═══ ۷) دعوت به اقدام ═══ -->
+      <section class="ab-sec">
+        <div class="ab-cta ab-reveal zoom">
+          <div>
+            <h2>نیاز به مشاوره دارید؟</h2>
+            <p>
+              با کارشناسان ما تماس بگیرید یا درخواست خود را آنلاین ثبت کنید.
             </p>
-            <a class="btn" href="tel:+984133377001">۰۴۱ ۳۳۳۷۷۰۰۱</a>
           </div>
-        </aside>
-      </div>
+          <div class="acts">
+            <a class="w" href="tel:+984133377001">۰۴۱ ۳۳۳۷۷۰۰۱</a>
+            <a
+              class="o"
+              href="../../pages/service%20request/service-request.html"
+              >درخواست خدمات</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- لایت‌باکس گالری -->
+    <div class="ab-lb" id="abLightbox" role="dialog" aria-label="نمایش تصویر">
+      <button type="button" aria-label="بستن">✕</button>
+      <img src="" alt="" />
     </div>
 
     <!-- ═══ فوتر ═══ -->
     <footer class="ft">
       <div class="wrap">
         <div class="fcols">
-          <!-- ستون راست: معرفی شرکت -->
           <div class="about">
             <div
               class="brand"
@@ -348,7 +562,7 @@
               "
             >
               <img
-                src="/assets/img/logo.png"
+                src="../../assets/img/logo.png"
                 alt="لوگوی کیمیا پایش آب"
                 style="width: 48px; height: 48px"
               />
@@ -367,7 +581,6 @@
             </p>
           </div>
 
-          <!-- ستون وسط: دکمه مسیریابی روی نقشه -->
           <div class="ft-center-action">
             <a
               href="https://nshn.ir/ac_bA9RWQC4cKG"
@@ -393,30 +606,30 @@
             </a>
           </div>
 
-          <!-- ستون چپ: اطلاعات تماس -->
           <div class="contact-col">
             <h4>تماس با ما</h4>
             <span class="addr">
-              تبریز، خیابان آزادی، اول خیابان گلباد، ساختمان پزشکان امین، طبقه
-              ۳، واحد شمالی
+              تبریز، خیابان آزادی، اول خیابان گلباد، برج پزشکان امین، طبقه ۳،
+              واحد شمالی
             </span>
             <div class="phone-link">
               <a href="tel:04133377001">۰۴۱ ۳۳۳۷۷۰۰۱</a>
             </div>
-            <a href="mailto:info@kpatco.ir" class="mail-link">info@kpatco.ir</a>
+            <a href="mailto:info@kpatco.ir" class="mail-link"
+              >kimiapatco@gmail.com</a
+            >
           </div>
         </div>
 
-        <!-- نوار پایین کپی‌رایت -->
         <div class="fb">
           <span
-            >© ۱۳۸۵ – ۱۴۰۵ کلیه حقوق متعلق به شرکت کیمیا پایش تبریز
-            است.</span
+            >© ۱۳۸۵ – ۱۴۰۵ کلیه حقوق متعلق به شرکت کیمیا پایش تبریز است.</span
           >
           <span>Designed by Tab Studio</span>
         </div>
       </div>
     </footer>
+
     <script src="../../assets/js/main.js"></script>
   </body>
 </html>

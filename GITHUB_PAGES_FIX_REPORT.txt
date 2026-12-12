@@ -1,0 +1,30 @@
+گزارش اصلاح پروژه برای GitHub Pages
+====================================
+
+مخزن: https://alialilouofficial.github.io/kimia-payesh-site/
+
+اصلاحات انجام‌شده:
+1) لینک‌ها و منابعی که با / شروع می‌شدند به مسیرهای نسبی از محل هر فایل تبدیل شدند تا زیر مسیر مخزن /kimia-payesh-site/ کار کنند.
+2) مسیرهای اشتباه index.html در سه صفحه استاندارد اصلاح شدند.
+3) ارجاع‌های about.css و about.js از صفحه درباره ما حذف شدند، چون این دو فایل در ZIP ارسالی وجود نداشتند.
+4) استایل View Transition با زمان 0.5s در فایل‌های HTML سایت حفظ شد و به _template.html و a.html نیز اضافه شد.
+5) پوشه .git از ZIP خروجی حذف شده است؛ فایل‌های پروژه برای جایگزینی/آپلود در مخزن آماده‌اند.
+
+مواردی که هنوز نیاز به فایل واقعی دارند:
+- assets/pdf/berthold-catalog.pdf
+- assets/pdf/hamilton-catalog.pdf
+- assets/pdf/memmert-catalog.pdf
+- assets/pdf/and-ad-catalog.pdf
+- assets/pdf/aqua-lytic-catalog.pdf
+- assets/pdf/ika-catalog.pdf
+- assets/pdf/jenway-catalog.pdf
+- assets/pdf/wtw-catalog.pdf
+- assets/pdf/lange-catalog.pdf
+- assets/pdf/bandelin-catalog.pdf
+- assets/pdf/water-laws/01.pdf
+
+این 11 فایل PDF در ZIP ارسالی موجود نبودند؛ لینک‌هایشان را عمداً حذف یا به فایل دیگری تبدیل نکردم، چون نمی‌توانم حدس بزنم کاتالوگ/سند جایگزین کدام است. برای فعال شدن آن لینک‌ها باید PDFهای اصلی را در مسیرهای بالا اضافه کنید.
+
+نکته:
+- فایل‌های ASP.NET داخل پوشه aspnet در GitHub Pages اجرا نمی‌شوند؛ GitHub Pages فقط محتوای استاتیک را میزبانی می‌کند.
+- ZIP خروجی شامل فایل‌های پروژه به‌جز .git است. محتوای آن را در ریشه مخزن kimia-payesh-site جایگزین کنید و سپس commit/push انجام دهید.

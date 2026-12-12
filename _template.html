@@ -15,6 +15,24 @@
       crossorigin
     />
     <link rel="stylesheet" href="assets/css/main.css" />
+
+    <style>
+      /* Page transitions */
+      @view-transition {
+        navigation: auto;
+      }
+
+      ::view-transition-old(root),
+      ::view-transition-new(root) {
+        animation-duration: 0.5s;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        @view-transition {
+          navigation: none;
+        }
+      }
+    </style>
   </head>
   <body>
     <div class="top">
@@ -75,7 +93,7 @@
           <a href="#">خدمات آزمایشگاهی</a>
           <a href="#">مشاوره و فنی مهندسی</a>
           <a href="#">دستورالعمل و استانداردها</a>
-          <a href="#">فروش تجهیزات و مواد</a>
+          <a href="#"> تجهیزات و مواد</a>
           <a href="#">درباره ما</a>
           <a href="#">تماس با ما</a>
         </nav>
@@ -88,7 +106,8 @@
       <div class="ban">
         <div class="tx">
           <div class="crumb">
-            <a href="/">صفحه اول</a><span>/</span><span>عنوان صفحه</span>
+            <a href="index.html">صفحه اول</a><span>/</span
+            ><span>عنوان صفحه</span>
           </div>
           <h1>عنوان صفحه</h1>
           <p>یک یا دو جمله توضیح کوتاه درباره این صفحه.</p>
@@ -117,7 +136,7 @@
               >بخش آب و فاضلاب <span>‹</span></a
             >
             <a class="l" href="#">بخش هوا <span>‹</span></a>
-            <a class="l" href="#">آنالیز فلزات سنگین <span>‹</span></a>
+            <a class="l" href="#">خاک <span>‹</span></a>
             <a class="l" href="#">پسماند عفونی <span>‹</span></a>
             <a class="l" href="#">کنترل کیفیت آب و فاضلاب <span>‹</span></a>
           </div>
@@ -157,7 +176,7 @@
           <div>
             <h4>خدمات</h4>
             <a href="#">بخش آب و فاضلاب</a><a href="#">بخش هوا</a
-            ><a href="#">فلزات سنگین</a><a href="#">تصفیه‌خانه فاضلاب</a>
+            ><a href="#">خاک</a><a href="#">تصفیه‌خانه فاضلاب</a>
           </div>
           <div>
             <h4>دسترسی سریع</h4>
@@ -167,8 +186,8 @@
           <div>
             <h4>تماس با ما</h4>
             <span style="display: block"
-              >تبریز، خیابان آزادی، اول خیابان گلباد، ساختمان پزشکان امین، طبقه
-              ۳، واحد شمالی</span
+              >تبریز، خیابان آزادی، اول خیابان گلباد، برج پزشکان امین، طبقه ۳،
+              واحد شمالی</span
             ><a href="#">۰۴۱ ۳۳۳۷۷۰۰۱</a><a href="#">info@kpatco.ir</a>
           </div>
         </div>
