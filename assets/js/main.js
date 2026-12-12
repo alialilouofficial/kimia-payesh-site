@@ -1131,3 +1131,39 @@
     { threshold: 0.3 },
   ).observe(box);
 })();
+
+/*---------------------------------دکمه برای اسکرول به سمت فوتر-----------------------
+
+/* دکمه شناور: رفتن به فوتر (آدرس و تماس) */
+(() => {
+  const footer = document.querySelector("footer.ft");
+  if (!footer) return;
+
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "ft-jump";
+  btn.setAttribute("aria-label", "رفتن به پایین صفحه: آدرس و راه‌های تماس");
+  btn.innerHTML =
+    '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"/>' +
+    '<circle cx="12" cy="10" r="3"/></svg>' +
+    "<span>آدرس و تماس</span>";
+  document.body.appendChild(btn);
+
+  btn.addEventListener("click", () => {
+    footer.scrollIntoView({
+      behavior: reduce ? "auto" : "smooth",
+      block: "end",
+    });
+  });
+
+  // وقتی فوتر دیده می‌شود، دکمه مخفی شود
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(
+      ([e]) => btn.classList.toggle("is-hidden", e.isIntersecting),
+      { threshold: 0.15 },
+    ).observe(footer);
+  }
+})();

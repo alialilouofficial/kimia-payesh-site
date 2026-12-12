@@ -1452,6 +1452,20 @@ footer.ft {
 /* نقشه پس‌زمینه */
 /* background-image: url("/kimia-payesh-site/assets/img/location/second.png"); */
 
+/* footer.ft::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("/kimia-payesh-site/assets/img/location/second.png");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: 800px auto;
+  opacity: 0.85;
+} */
+
+/* نقشه پس‌زمینه */
 footer.ft::before {
   content: "";
   position: absolute;
@@ -3638,5 +3652,88 @@ footer.ft .fb {
   .rs-box {
     grid-template-columns: 1fr;
     padding: 26px 22px;
+  }
+}
+
+/*---------------------------------دکمه برای اسکرول به سمت فوتر-----------------------
+
+
+/* ═══ دکمه شناور: رفتن به فوتر ═══ */
+.ft-jump {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  z-index: 900;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 30px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #fff;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 14px 32px rgba(0, 60, 110, 0.4);
+  animation: ft-jump-ring 2.4s ease-out 1s 4;
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    opacity 0.3s ease,
+    visibility 0.3s;
+}
+.ft-jump:hover {
+  background: #00497f;
+  transform: translateY(-4px);
+}
+.ft-jump svg {
+  flex: none;
+  width: 26px;
+  height: 26px;
+}
+.ft-jump.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  pointer-events: none;
+}
+
+@keyframes ft-jump-ring {
+  0% {
+    box-shadow:
+      0 14px 32px rgba(0, 60, 110, 0.4),
+      0 0 0 0 rgba(43, 179, 232, 0.6);
+  }
+  100% {
+    box-shadow:
+      0 14px 32px rgba(0, 60, 110, 0.4),
+      0 0 0 22px rgba(43, 179, 232, 0);
+  }
+}
+
+/* موبایل: فقط آیکن، ولی بزرگ */
+@media (max-width: 600px) {
+  .ft-jump {
+    right: 16px;
+    bottom: 16px;
+    width: 62px;
+    height: 62px;
+    padding: 0;
+    justify-content: center;
+  }
+  .ft-jump span {
+    display: none;
+  }
+  .ft-jump svg {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+@media print {
+  .ft-jump {
+    display: none;
   }
 }
