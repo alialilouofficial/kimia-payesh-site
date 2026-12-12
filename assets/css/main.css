@@ -1376,6 +1376,9 @@ nav a.on,
 .side .box.tree .tr1 {
   padding-inline-start: 14px;
 }
+.side .box.tree .tr2 {
+  padding-inline-start: 22px;
+}
 .side .box.tree a.l {
   color: var(--ink);
   background: none;
