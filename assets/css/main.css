@@ -4076,3 +4076,11 @@ footer.ft .contact-col .phone-link a,
   unicode-bidi: isolate;
   display: inline-block;
 }
+
+
+
+/* شماره‌ی دکمه‌ی کادر «نیاز به مشاوره دارید؟» */
+.box.cta .btn {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
