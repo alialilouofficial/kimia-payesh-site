@@ -388,10 +388,6 @@
   var mobile = window.matchMedia("(max-width: 760px)").matches;
   if (reduce || saveData || mobile) return;
 
-  var isSafari = /^((?!chrome|android|crios|fxios).)*safari/i.test(
-    navigator.userAgent,
-  );
-
   // مسیر پایه‌ی سایت از روی آدرس main.js (مثل منوهای درختی بالا)
   var sc = [].slice.call(document.scripts).filter(function (s) {
     return /assets\/js\/main\.js/.test(s.getAttribute("src") || "");
@@ -401,7 +397,7 @@
     : "/";
 
   var wrap = document.createElement("div");
-  wrap.className = "bg-video" + (isSafari ? " fallback" : "");
+  wrap.className = "bg-video";
   wrap.setAttribute("aria-hidden", "true");
 
   var video = document.createElement("video");
@@ -409,21 +405,15 @@
   video.loop = true;
   video.autoplay = true;
   video.playsInline = true;
-  video.preload = "metadata";
+  video.preload = "auto";
   video.setAttribute("muted", "");
   video.setAttribute("playsinline", "");
 
-  // Safari: مستقیم MP4 ، بقیه: WebM شفاف و در صورت نبود، MP4
-  if (!isSafari) {
-    var s1 = document.createElement("source");
-    s1.src = base + "assets/video/Hassan-compressed.webm";
-    s1.type = "video/webm";
-    video.appendChild(s1);
-  }
-  var s2 = document.createElement("source");
-  s2.src = base + "assets/video/Hassan-compressed.webm";
-  s2.type = "video/mp4";
-  video.appendChild(s2);
+  // ویدیو پس‌زمینه سفید دارد و با opacity کم روی صفحه می‌نشیند؛ یک فایل MP4 برای همه‌ی مرورگرها کافی است
+  var s = document.createElement("source");
+  s.src = base + "assets/video/Hassan-compressed.mp4";
+  s.type = "video/mp4";
+  video.appendChild(s);
 
   wrap.appendChild(video);
   document.body.prepend(wrap);
@@ -542,58 +532,6 @@
       if (e.key === "Escape") close();
     });
   }
-})();
-
-/* قبل از </body> و بعد از main.js اضافه کنید */
-(() => {
-  const fa = (n) => n.toLocaleString("fa-IR", { useGrouping: false });
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  // ظاهر شدن بخش‌ها (فقط یک بار)
-  document
-    .querySelectorAll(".kp-fields .kp-field,.kp-why li,.kp-steps li")
-    .forEach((el) => el.classList.add("kp-hide"));
-  const io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        e.target.classList.add("in");
-        io.unobserve(e.target);
-      });
-    },
-    { threshold: 0.25 },
-  );
-  document.querySelectorAll(".kp-hide,.kp-process").forEach((el, i) => {
-    el.style.transitionDelay = el.classList.contains("kp-hide")
-      ? (i % 4) * 90 + "ms"
-      : "";
-    io.observe(el);
-  });
-
-  // شمارنده آمار
-  const so = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        so.unobserve(e.target);
-        const el = e.target,
-          end = +el.dataset.count,
-          pre = el.dataset.prefix || "";
-        if (reduce) return;
-        const t0 = performance.now(),
-          dur = 1400;
-        const tick = (t) => {
-          const p = Math.min((t - t0) / dur, 1),
-            v = Math.round(end * (1 - Math.pow(1 - p, 3)));
-          el.textContent = pre + fa(v);
-          if (p < 1) requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-      });
-    },
-    { threshold: 0.6 },
-  );
-  document.querySelectorAll("[data-count]").forEach((el) => so.observe(el));
 })();
 
 /* قبل از </body> و بعد از main.js اضافه کنید */

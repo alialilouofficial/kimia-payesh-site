@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /aspnet/
+Disallow: /_template.html
+
+Sitemap: https://alialilouofficial.github.io/kimia-payesh-site/sitemap.xml
