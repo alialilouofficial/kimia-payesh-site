@@ -1,269 +1,940 @@
-<div dir="rtl">
+# پروژه سایت کیمیا پایش تبریز
 
-# سایت شرکت کیمیا پایش تبریز — بازطراحی و مهاجرت به نسخه‌ی جدید
+(بیس طرح A)
 
-> بازطراحی کامل وب‌سایت [kpatco.ir](https://kpatco.ir) و انتقال آن از یک سایت پویا مبتنی بر ASP.NET به یک سایت **استاتیک، سریع و ریسپانسیو** (HTML / CSS / JavaScript خالص).
-> طراحی و پیاده‌سازی: **Tab Studio**
-
-**آدرس نسخه‌ی منتشرشده:** <https://alialilouofficial.github.io/kimia-payesh-site/>
-**مخزن:** <https://github.com/alialilouofficial/kimia-payesh-site>
-
----
-
-## فهرست
-
-1. [معرفی پروژه](#معرفی-پروژه)
-2. [چه چیزی عوض شد؟ (قدیم در برابر جدید)](#چه-چیزی-عوض-شد-قدیم-در-برابر-جدید)
-3. [ویژگی‌های نسخه‌ی جدید](#ویژگیهای-نسخهی-جدید)
-4. [نقشه‌ی سایت](#نقشهی-سایت)
-5. [ساختار پوشه‌ها](#ساختار-پوشهها)
-6. [اجرا روی سیستم خودتان](#اجرا-روی-سیستم-خودتان)
-7. [افزودن صفحه‌ی جدید](#افزودن-صفحهی-جدید)
-8. [شخصی‌سازی ظاهر](#شخصیسازی-ظاهر)
-9. [انتشار روی GitHub Pages](#انتشار-روی-github-pages)
-10. [تاریخچه‌ی کار](#تاریخچهی-کار)
-11. [موارد باز و کارهای پیشنهادی](#موارد-باز-و-کارهای-پیشنهادی)
-12. [اطلاعات تماس شرکت](#اطلاعات-تماس-شرکت)
-
----
-
-## معرفی پروژه
-
-**کیمیا پایش تبریز** (تأسیس ۱۳۸۵) آزمایشگاه معتمد سازمان حفاظت محیط زیست است و در سه حوزه فعالیت می‌کند:
-
-- **خدمات آزمایشگاهی**: آنالیز آب و فاضلاب، هوا، خاک، فلزات سنگین، پسماند عفونی و کنترل کیفیت آب
-- **خدمات مشاوره و فنی مهندسی**: طراحی و راهبری تصفیه‌خانه‌ی فاضلاب، مدیریت محیط زیست
-- **تأمین تجهیزات و مواد شیمیایی** آزمایشگاهی
-
-سایت قدیمی شرکت دیگر به‌روز نمی‌شد و از نظر ظاهر، سرعت، نمایش در موبایل و سئو ضعف داشت. تیم Tab Studio آن را از پایه بازطراحی کرد و تمام محتوا و فایل‌های مرجع (استانداردها، دستورالعمل‌ها و کاتالوگ‌ها) را به ساختار جدید منتقل کرد.
-
----
-
-## چه چیزی عوض شد؟ (قدیم در برابر جدید)
-
-| موضوع | نسخه‌ی قدیمی | نسخه‌ی جدید |
-|---|---|---|
-| فناوری | ASP.NET Web Forms (`Default.aspx?GrpID=…&ItmID=…`) با بقایای قالب وردپرس | HTML/CSS/JS استاتیک، بدون بک‌اند و بدون دیتابیس |
-| آدرس صفحات | پارامتری و غیرقابل‌خواندن (`Default.aspx?GrpID=-4&ItmID=-3`) | مسیرهای مرتب و معنادار (`pages/standards/water.html`) |
-| کتابخانه‌ها | jQuery 1.4.1، gmap3، Font Awesome | JavaScript خالص (بدون وابستگی خارجی) |
-| ظاهر | قالب قدیمی، ثابت و غیرریسپانسیو | طراحی مدرن RTL با رنگ‌بندی برند، ریسپانسیو برای موبایل و تبلت |
-| فونت | وابسته به فونت‌های سیستم | **وزیرمتن** (Vazirmatn) به‌صورت محلی، بدون نیاز به اینترنت |
-| منو | منوی ساده | منوی چندسطحی (دسکتاپ) و آکاردئونی (موبایل) |
-| فایل‌های PDF | یک پوشه‌ی مسطح `Download/` | دسته‌بندی‌شده در `assets/pdf/DasturEstandard/` بر اساس موضوع |
-| سئو | عنوان و توضیحات ابتدایی | تگ‌های `title`، `description`، `robots` و Open Graph + تأییدیه‌ی Google Search Console |
-| میزبانی | سرور ویندوزی با IIS | هر هاست استاتیک؛ در حال حاضر GitHub Pages |
-
-> نسخه‌ی قدیمی برای مرجع با HTTrack از `https://kpatco.ir` کپی گرفته شده (در فایل `kimia-payesh-old-version.zip`) و فقط برای مقایسه و استخراج محتوا استفاده شده است.
-
----
-
-## ویژگی‌های نسخه‌ی جدید
-
-- **اسلایدر صفحه‌ی اول** با فید نرم، دکمه‌های قبلی/بعدی و پخش خودکار
-- **منوی کناری درختی** برای بخش‌های «دستورالعمل و استانداردها» و «خدمات آزمایشگاهی»، با باز و بسته شدن نرم
-- **نوار آمار متحرک** (سال تأسیس، سال‌ها تجربه، حوزه‌های فعالیت) با شمارنده‌ی انیمیشنی و اعداد فارسی
-- **گالری تصاویر** با نمایش بزرگ (Lightbox) در صفحه‌ی درباره ما
-- **انیمیشن ظاهر شدن بخش‌ها** هنگام اسکرول (فقط یک‌بار) با Intersection Observer
-- **انتقال نرم بین صفحات** با View Transitions API
-- **احترام به تنظیمات دسترس‌پذیری**: غیرفعال شدن انیمیشن‌ها برای کاربرانی که `prefers-reduced-motion` را فعال کرده‌اند
-- **صفحه‌ی چاپ**: استایل مخصوص `@media print`
-- **ویدیوی پس‌زمینه** (فایل‌های آماده‌اند، در حال حاضر غیرفعال است؛ [موارد باز](#موارد-باز-و-کارهای-پیشنهادی) را ببینید)
-- **مسیریابی روی نقشه** (نشان) از فوتر
-- **بدون وابستگی خارجی**: همه‌ی فونت‌ها، آیکون‌ها و اسکریپت‌ها داخل پروژه‌اند
-
----
-
-## نقشه‌ی سایت
-
-سایت در مجموع **۳۵ صفحه‌ی HTML** دارد:
-
-<pre dir="ltr">
-index.html                                   صفحه‌ی اول
-├─ pages/laboratory/                         خدمات آزمایشگاهی
-│  ├─ laboratory.html
-│  ├─ water-control.html
-│  └─ trusted/                               آزمایشگاه معتمد
-│     ├─ TrustMain.html
-│     ├─ air.html  ·  Air/{Zarat, Ehteragh}.html
-│     ├─ Dirt/{keshavrzi, maadan, pasmand}.html
-│     ├─ Water/{Mircorbe, Azmoon, FelezatSangin}.html
-│     ├─ water-wastewater.html · water-control.html
-│     ├─ heavy-metals.html
-│     └─ infectious-waste.html
-├─ pages/engineering/                        مشاوره و فنی مهندسی
-│  ├─ engineering Main.html
-│  ├─ wastewater-treatment.html
-│  └─ environmental-management.html
-├─ pages/standards/                          دستورالعمل و استانداردها
-│  ├─ standards.html
-│  ├─ water.html  ·  water-wastewater/{water-tests, laws-standards}.html
-│  ├─ air.html
-│  ├─ soil.html   ·  soil/{soil-tests, sample-preparation}.html
-│  ├─ national-international-regulations.html
-│  └─ service-tariffs.html
-├─ pages/products/                           تجهیزات و مواد شیمیایی
-│  ├─ products.html
-│  ├─ laboratory-equipment.html
-│  └─ chemicals.html
-├─ pages/about/                              درباره ما
-│  ├─ about.html
-│  └─ company-records.html                   رزومه و سوابق
-└─ pages/service request/
-   └─ service-request.html                   درخواست خدمات
-</pre>
-
----
-
-## ساختار پوشه‌ها
-
-<pre dir="ltr">
-kimia-payesh-site/
-├─ index.html                  صفحه‌ی اول
-├─ _template.html              قالب خالی برای ساخت صفحه‌ی جدید
-├─ google7e5235b843ac407f.html تأییدیه‌ی Google Search Console (نباید حذف شود)
+```
+kpat-project/
+├─ index.html          صفحه نمونه کامل (آزمایش‌های آب و فاضلاب)
+├─ _template.html      صفحه خالی؛ برای هر صفحه جدید کپی کنید
 ├─ assets/
-│  ├─ css/main.css             تمام استایل‌ها (رنگ‌ها در :root ابتدای فایل)
-│  ├─ js/main.js               منو، اسلایدر، درخت‌ها، انیمیشن‌ها، لایت‌باکس
-│  ├─ fonts/                   وزیرمتن (مجوز OFL)
-│  ├─ img/                     لوگو، اسلایدر، گالری، لوگوی برندها، تصاویر محصولات
-│  ├─ video/                   ویدیوی پس‌زمینه (نسخه‌ی اصلی و فشرده)
-│  └─ pdf/DasturEstandard/     ۵۵ فایل PDF استاندارد و دستورالعمل
-│     ├─ AbVaFazelab/          آب و فاضلاب (Azmayesh = روش‌های آزمون، gavanin = قوانین)
-│     ├─ Hava/                 هوا
-│     ├─ Khak/                 خاک
-│     ├─ Meli/                 ملی و بین‌المللی
-│     └─ Khadamat/             تعرفه‌ی خدمات
-├─ pages/                      همه‌ی صفحات داخلی (نقشه‌ی سایت بالا)
-└─ aspnet/                     نسخه‌ی Master Page برای ASP.NET (اختیاری، روی GitHub Pages اجرا نمی‌شود)
-</pre>
-
----
-
-## اجرا روی سیستم خودتان
-
-پروژه نیازی به نصب یا build ندارد. کافی است یک سرور محلی ساده اجرا کنید (بهتر از باز کردن مستقیم فایل است، چون مسیرها نسبی‌اند و View Transitions فقط روی http کار می‌کند):
-
-```bash
-git clone https://github.com/alialilouofficial/kimia-payesh-site.git
-cd kimia-payesh-site
-
-# یکی از این‌ها را انتخاب کنید
-python3 -m http.server 8000
-# یا
-npx serve .
+│  ├─ css/main.css     همه استایل‌ها (رنگ‌ها در :root ابتدای فایل)
+│  ├─ js/main.js       منوی موبایل
+│  ├─ fonts/           وزیرمتن (OFL)، بدون نیاز به اینترنت
+│  └─ img/             لوگو، عکس بنر، favicon
+└─ aspnet/
+   ├─ Site.master      همان بیس به‌صورت Master Page (ASP.NET Web Forms)
+   └─ Example.aspx     نمونه صفحه با Master
 ```
 
-سپس <http://localhost:8000> را باز کنید.
+## ساخت صفحه جدید
 
----
+1. `_template.html` را کپی و نام‌گذاری کنید.
+2. عوض کنید: `<title>`، `description`، مسیر صفحه (`.crumb`)، `<h1>` و توضیح، عکس بنر (`.ph`)، و داخل `<article class="main">`.
+3. منوی فعال: `class="on" aria-current="page"` را روی لینک همان صفحه بگذارید.
 
-## افزودن صفحه‌ی جدید
+## بلوک‌های آماده داخل محتوا
 
-1. فایل `_template.html` را کپی کنید و در پوشه‌ی مناسب زیر `pages/` نام‌گذاری کنید.
-2. این موارد را عوض کنید: `<title>`، `description`، مسیر صفحه (`.crumb`)، `<h1>` و توضیح، عکس بنر و محتوای داخل `<article class="main">`.
-3. مسیر `assets/…` و لینک‌ها را **نسبی** و متناسب با عمق پوشه بنویسید (مثلاً در `pages/standards/soil/` باید `../../../assets/…` باشد). مسیرهای شروع‌شده با `/` روی GitHub Pages کار نمی‌کنند.
-4. در منو، لینک همان صفحه را با `class="on" aria-current="page"` علامت بزنید.
-5. اگر صفحه‌ای زیرمجموعه‌ی منوی درختی است، آن را به داده‌ی درخت در `assets/js/main.js` اضافه کنید.
+`h2`، `p`، `ul > li`، `.cards > a.card` (با `.ic` آیکون)، `table.tbl`، دکمه `a.btn`
 
-**بلوک‌های آماده‌ی داخل محتوا:** `h2`، `p`، `ul > li`، `.cards > a.card` (با آیکون `.ic`)، `table.tbl` و دکمه‌ی `a.btn`.
+## ASP.NET
 
----
+محتوای `aspnet/` را کنار پوشه `assets` در ریشه سایت بگذارید (`Site.master` و `assets` هم‌سطح باشند). هر صفحه ۵ ContentPlaceHolder دارد: Title، Breadcrumb، H1، Lead، Content.
+حسن آقا نجورسن
 
-## شخصی‌سازی ظاهر
-
-رنگ‌های اصلی برند در ابتدای `assets/css/main.css` تعریف شده‌اند و با تغییر آن‌ها کل سایت تغییر می‌کند:
-
-```css
-:root {
-  --brand: #005a9e;  /* آبی اصلی */
-  --deep:  #0b2a4a;  /* سرمه‌ای (نوار بالا، فوتر) */
-  --sky:   #2bb3e8;  /* آبی روشن (فوکوس، تأکیدها) */
-  --bg:    #f3f8fc;  /* پس‌زمینه */
-  --ink:   #14263a;  /* متن */
-  --mute:  #4b5f75;  /* متن کم‌رنگ */
-  --line:  #dbe6f0;  /* خطوط جداکننده */
+/_ کیمیا پایش تبریز
+— استایل اصلی (طرح A) _/
+@font-face {
+font-family: "Vazirmatn";
+src: url("../fonts/Vazirmatn-Variable.woff2") format("woff2");
+font-weight: 100 900;
+font-display: swap;
 }
-```
 
-نقاط شکست ریسپانسیو: `1180px` (لپ‌تاپ کوچک)، `820px` (تبلت)، `760px/700px` (موبایل) و `560px` (موبایل کوچک).
+:root {
+--brand: #005a9e;
+--deep: #0b2a4a;
+--sky: #2bb3e8;
+--bg: #f3f8fc;
+--ink: #14263a;
+--mute: #4b5f75;
+--line: #dbe6f0;
+}
 
----
+_,
+_::before,
+\*::after {
+box-sizing: border-box;
+}
 
-## انتشار روی GitHub Pages
+html {
+scroll-behavior: smooth;
+}
 
-سایت روی شاخه‌ی `main` منتشر می‌شود:
+body {
+margin: 0;
+font-family: "Vazirmatn", Tahoma, sans-serif;
+color: var(--ink);
+background: var(--bg);
+line-height: 1.9;
+font-size: 16px;
+}
 
-1. در مخزن به **Settings ← Pages** بروید.
-2. **Source** را روی `Deploy from a branch`، شاخه‌ی `main` و پوشه‌ی `/ (root)` بگذارید.
-3. بعد از هر `push` به `main`، سایت خودکار به‌روز می‌شود.
+img {
+max-width: 100%;
+height: auto;
+}
 
-چون آدرس سایت زیر مسیر `/kimia-payesh-site/` است، **همه‌ی لینک‌ها نسبی نوشته شده‌اند**. برای انتقال به دامنه‌ی اصلی (`kpatco.ir`) کافی است فایل را روی هر هاست استاتیک یا هاست معمولی آپلود کنید؛ نیازی به تغییر مسیرها نیست. جزئیات اصلاحات مسیر در فایل `GITHUB_PAGES_FIX_REPORT.txt` آمده است.
+a {
+color: inherit;
+text-decoration: none;
+}
 
----
+:focus-visible {
+outline: 3px solid var(--sky);
+outline-offset: 2px;
+}
 
-## تاریخچه‌ی کار
+.wrap {
+max-width: 1200px;
+margin: 0 auto;
+padding: 0 24px;
+}
 
-پروژه از **۱۷ آبان تا ۲۲ آذر ۱۴۰۵** (۱۷ نوامبر تا ۱۳ دسامبر ۲۰۲۶) روی گیت‌هاب و در حدود **۹۹ کامیت** انجام شد. مراحل اصلی:
+/_ Header & Top Bar _/
+.top {
+background: var(--deep);
+color: #d7e6f5;
+font-size: 13px;
+}
 
-| مرحله | خلاصه |
-|---|---|
-| **پایه‌ی پروژه** | ساخت ساختار پوشه‌ها، طرح پایه (طرح A)، هدر، منو، فوتر و صفحات اولیه‌ی هر بخش |
-| **محتوا و صفحات** | انتقال محتوای سایت قدیمی به صفحات جدید، افزودن صفحات خدمات آزمایشگاهی، خاک، هوا، آب، فلزات سنگین و پسماند عفونی |
-| **اسلایدر و منوها** | اسلایدر متحرک در صفحه‌ی اول، منوی کشویی سمت چپ، منوی درختی |
-| **پنل استانداردها** *(شاخه‌ی `standards-pamnel`)* | بخش دسته‌بندی استانداردها و دستورالعمل‌ها، سازمان‌دهی PDFها |
-| **طراحی جدید** *(`new-design`, `new-desighn-2`)* | انیمیشن‌های صفحه‌ی اول و درباره ما، انتقال نرم صفحات، ریسپانسیو موبایل و تبلت، بهبود دکمه‌های اسلایدر، حذف عبارت «فروش» از صفحه‌ی مواد شیمیایی |
-| **طراحی نهایی و سئو** *(`final-design-and-ceo`)* | نسخه‌ی نهایی طراحی صفحات، متاتگ‌ها و سئو، به‌روزرسانی رزومه و سوابق، تغییر نام نمایشی از «کیمیا پایش آب» به «کیمیا پایش»، اصلاح شماره‌ی تماس و تصاویر صفحات |
-| **آماده‌سازی انتشار** | اصلاح مسیرهای مطلق به نسبی برای GitHub Pages، رفع لینک‌های خراب، افزودن متاتگ‌های سئو |
+.top .wrap {
+display: flex;
+flex-wrap: wrap;
+gap: 8px 28px;
+align-items: center;
+min-height: 42px;
+}
 
-شاخه‌های فرعی با Pull Request به `main` ادغام شده‌اند (PR شماره‌ی ۱ تا ۳).
+.top .sp {
+flex: 1;
+}
 
----
+.top svg {
+vertical-align: middle;
+margin-left: 6px;
+}
 
-## موارد باز و کارهای پیشنهادی
+.hd {
+position: relative;
+margin-top: 18px;
+}
 
-این موارد هنگام بررسی پروژه دیده شد و پیش از راه‌اندازی نهایی بهتر است رسیدگی شوند:
+.bar {
+background: #fff;
+border: 1px solid var(--line);
+border-radius: 22px;
+box-shadow: 0 12px 36px rgba(0, 60, 110, 0.1);
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 12px 10px;
+padding: 12px 18px;
+}
 
-**محتوا و فایل‌ها**
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+background-color: transparent;
+}
 
-- [ ] **۱۱ فایل PDF در مخزن وجود ندارند** ولی در صفحات به آن‌ها لینک داده شده (لینک‌ها فعلاً ۴۰۴ می‌دهند):
-  `assets/pdf/{berthold, hamilton, memmert, and-ad, aqua-lytic, ika, jenway, wtw, lange, bandelin}-catalog.pdf` و `assets/pdf/water-laws/01.pdf`.
-  کاتالوگ‌های برندها باید از شرکت گرفته و اضافه شوند.
-- [ ] پوشه‌ی `assets/img/index/` شامل یک صفحه‌ی ذخیره‌شده‌ی نامرتبط («FFmpeg Online…» با ده‌ها فایل جانبی) است؛ باید حذف شود. این پوشه حجم و ریسک امنیتی بی‌دلیل دارد.
-- [ ] فایل‌های `css-file-before.css` و `js-file-before.js` در ریشه نسخه‌ی قبلی استایل و اسکریپت‌اند و در سایت استفاده نمی‌شوند؛ می‌توان آن‌ها را حذف کرد (تاریخچه در گیت محفوظ است).
-- [ ] فایل `README.md` قبلی مخزن عملاً یادداشت موقت بود (حاوی بخشی از CSS)؛ این فایل جایگزین آن می‌شود.
+.brand img {
+width: 54px;
+height: 54px;
+}
 
-**فنی**
+.brand b {
+display: block;
+font-size: 18px;
+font-weight: 800;
+color: var(--deep);
+line-height: 1.4;
+}
 
-- [ ] در `index.html` تگ‌های `<title>` و `<meta name="description">` **دو بار** تعریف شده‌اند (یک بار نسخه‌ی قدیمی و یک بار نسخه‌ی سئو). نسخه‌ی تکراری باید حذف شود تا موتورهای جستجو دچار ابهام نشوند.
-- [ ] لینک «English» در نوار بالا فعلاً `#` است؛ یا صفحه‌ی انگلیسی ساخته شود یا لینک حذف شود.
-- [ ] ویدیوی پس‌زمینه (`Hassan.mp4`، حدود ۱۱ مگابایت؛ نسخه‌ی فشرده ۲٫۸ مگابایت) به‌صورت کامنت غیرفعال شده است. در صورت فعال‌سازی، فقط نسخه‌ی فشرده را نگه دارید تا سرعت سایت افت نکند.
-- [ ] پوشه‌ی `aspnet/` (Master Page) روی GitHub Pages اجرا نمی‌شود؛ فقط در صورت بازگشت به هاست ASP.NET لازم است.
-- [ ] ایمیل نمایش‌داده‌شده در فوتر (`kimiapatco@gmail.com`) با آدرس لینک `mailto:` (`info@kpatco.ir`) یکسان نیست؛ باید یکی انتخاب شود.
-- [ ] تصاویر بزرگ (مثلاً اسلایدر و گالری) برای وب بهینه نشده‌اند؛ تبدیل به WebP/AVIF حجم کل (حدود ۴۵ مگابایت) را کم می‌کند.
+.brand small {
+display: block;
+font-size: 12px;
+color: var(--mute);
+direction: ltr;
+text-align: right;
+letter-spacing: 0.3px;
+}
 
-**پیشنهادهای بعدی**
+/_ Navigation _/
+nav {
+display: flex;
+flex-wrap: wrap;
+gap: 0;
+flex: 1;
+justify-content: center;
+}
 
-- ساخت `sitemap.xml` و `robots.txt` و ثبت آن در Google Search Console
-- افزودن فرم واقعی «درخواست خدمات» (مثلاً با سرویس فرم‌ساز یا یک API ساده)؛ سایت استاتیک خودش ایمیل نمی‌فرستد
-- ریدایرکت آدرس‌های قدیمی (`Default.aspx?...`) به آدرس‌های جدید هنگام انتقال به دامنه‌ی اصلی، تا رتبه‌ی سئوی قبلی از دست نرود
-- افزودن بخش «نظرسنجی» که در سایت قدیمی وجود داشت (`Survey.aspx`) و در نسخه‌ی جدید دیده نمی‌شود
+nav > a,
+nav .nav-item {
+position: relative;
+}
 
----
+nav a {
+padding: 8px 7px;
+border-radius: 12px;
+font-size: 13.5px;
+font-weight: 500;
+color: var(--ink);
+white-space: nowrap;
+display: block;
+}
 
-## اطلاعات تماس شرکت
+nav > a:hover,
+nav > a.on,
+nav .nav-item:hover > .nav-link {
+background: #e8f2fb;
+color: var(--brand);
+}
 
-| | |
-|---|---|
-| **نشانی** | تبریز، خیابان آزادی، اول خیابان گلباد، برج پزشکان امین، طبقه ۳، واحد شمالی |
-| **تلفن** | ۰۴۱-۳۳۳۷۷۰۰۱ |
-| **ایمیل** | kimiapatco@gmail.com |
-| **وب‌سایت** | <https://kpatco.ir> |
+nav a.on {
+font-weight: 600;
+}
 
----
+/_ Dropdown Menu _/
+.nav-item {
+position: relative;
+}
 
-<p align="center">
-طراحی و توسعه: <b>Tab Studio</b><br>
-© ۱۳۸۵ – ۱۴۰۵ کلیه حقوق متعلق به شرکت کیمیا پایش تبریز است.
-</p>
+.nav-item .nav-link {
+cursor: pointer;
+}
 
-</div>
+.dropdown {
+position: absolute;
+top: 100%;
+right: 0;
+background: #fff;
+border: 1px solid var(--line);
+border-radius: 12px;
+box-shadow: 0 8px 24px rgba(0, 60, 110, 0.15);
+min-width: 220px;
+padding: 8px;
+opacity: 0;
+visibility: hidden;
+transform: translateY(-10px);
+transition:
+opacity 0.3s ease,
+transform 0.3s ease,
+visibility 0.3s;
+z-index: 1000;
+margin-top: 4px;
+}
+
+.nav-item:hover > .dropdown,
+.nav-item.active > .dropdown {
+opacity: 1;
+visibility: visible;
+transform: translateY(0);
+}
+
+.dropdown a {
+padding: 10px 16px;
+border-radius: 8px;
+font-size: 13px;
+color: var(--ink);
+display: block;
+transition:
+background 0.2s ease,
+color 0.2s ease;
+}
+
+.dropdown a:hover {
+background: #e8f2fb;
+color: var(--brand);
+}
+
+/_ ---- زیرمنوی سطح سوم (دسکتاپ) ---- _/
+.nav-item.sub {
+position: relative;
+display: block;
+}
+
+.nav-item.sub > .nav-link {
+padding-left: 30px;
+}
+
+.nav-item.sub > .nav-link::after {
+content: "‹";
+position: absolute;
+left: 12px;
+top: 50%;
+transform: translateY(-50%);
+font-size: 16px;
+line-height: 1;
+color: var(--mute);
+pointer-events: none;
+}
+
+.dropdown.submenu {
+top: 0;
+right: 100%;
+margin-top: 0;
+margin-right: 0;
+min-width: 210px;
+transform: translateX(8px);
+z-index: 1001;
+}
+
+.nav-item.sub:hover > .dropdown.submenu,
+.nav-item.sub.active > .dropdown.submenu {
+opacity: 1;
+visibility: visible;
+transform: translateX(0);
+}
+
+/_ Buttons _/
+.btn {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+background: var(--brand);
+color: #fff !important;
+padding: 10px 20px;
+border-radius: 14px;
+font-weight: 700;
+font-size: 14px;
+}
+
+.bar > .btn {
+padding: 10px 14px;
+font-size: 13px;
+}
+
+.btn:hover {
+background: #00497f;
+}
+
+.btn.ghost {
+background: #fff;
+color: var(--brand) !important;
+border: 1.5px solid var(--brand);
+}
+
+/_ Mobile Toggle _/
+.toggle {
+display: none;
+margin-inline-start: auto;
+width: 46px;
+height: 46px;
+border: 1px solid var(--line);
+background: #fff;
+border-radius: 14px;
+cursor: pointer; /_ تصحیح غلط املایی cvrs0r _/
+padding: 0;
+}
+
+/_ دکمه toggle زیرمنو در موبایل _/
+.submenu-toggle {
+display: none;
+background: none;
+border: none;
+padding: 8px;
+cursor: pointer;
+color: var(--mute);
+font-size: 18px;
+line-height: 1;
+transition:
+transform 0.3s ease,
+color 0.2s ease;
+flex-shrink: 0;
+}
+
+.submenu-toggle::before {
+content: "▼";
+}
+
+.nav-item.active > .submenu-toggle {
+transform: rotate(-180deg);
+color: var(--brand);
+}
+
+.toggle span,
+.toggle span::before,
+.toggle span::after {
+display: block;
+width: 20px;
+height: 2px;
+background: var(--deep);
+margin: 0 auto;
+position: relative;
+content: "";
+}
+
+.toggle span::before {
+position: absolute;
+top: -6px;
+right: 0;
+}
+
+.toggle span::after {
+position: absolute;
+top: 6px;
+right: 0;
+}
+
+/_ Banner _/
+.ban {
+margin-top: 22px;
+border-radius: 28px;
+overflow: hidden;
+position: relative;
+background: linear-gradient(120deg, #004b86 0%, #0a78c2 55%, #2bb3e8 100%);
+color: #fff;
+display: flex;
+flex-wrap: wrap;
+min-height: 260px;
+}
+
+.ban .tx {
+flex: 1 1 480px;
+padding: 44px 48px;
+position: relative;
+z-index: 1;
+}
+
+.crumb {
+font-size: 13px;
+color: #cfe6f8;
+display: flex;
+gap: 8px;
+flex-wrap: wrap;
+}
+
+.crumb a:hover {
+text-decoration: underline;
+}
+
+.ban h1 {
+margin: 10px 0 8px;
+font-size: 38px;
+font-weight: 800;
+line-height: 1.5;
+}
+
+.ban p {
+margin: 0;
+max-width: 560px;
+color: #e3f1fc;
+font-size: 16px;
+}
+
+.ban .ph {
+flex: 0 1 380px;
+min-height: 220px;
+background-size: cover;
+background-position: center;
+-webkit-mask-image: linear-gradient(to right, transparent, #000 40%);
+mask-image: linear-gradient(to right, transparent, #000 40%);
+opacity: 0.95;
+}
+
+.badges {
+display: flex;
+flex-wrap: wrap;
+gap: 10px;
+margin-top: 22px;
+}
+
+.badges span {
+background: rgba(255, 255, 255, 0.16);
+border: 1px solid rgba(255, 255, 255, 0.3);
+border-radius: 999px;
+padding: 3px 14px;
+font-size: 13px;
+}
+
+/_ Main Content & Grid _/
+.grid {
+display: flex;
+flex-wrap: wrap;
+gap: 28px;
+margin: 32px 0 48px;
+align-items: flex-start;
+}
+
+.main {
+flex: 999 1 620px;
+min-width: 0;
+background: #fff;
+border: 1px solid var(--line);
+border-radius: 24px;
+padding: 40px 44px;
+}
+
+.main h2 {
+font-size: 24px;
+font-weight: 800;
+color: var(--deep);
+margin: 0 0 10px;
+line-height: 1.6;
+}
+
+.main h2:not(:first-child) {
+margin-top: 34px;
+}
+
+.main p {
+margin: 0 0 14px;
+color: #27405a;
+}
+
+.main ul {
+margin: 0 0 14px;
+padding: 0;
+list-style: none;
+display: grid;
+gap: 8px;
+}
+
+.main li {
+padding-right: 26px;
+position: relative;
+color: #27405a;
+}
+
+.main li:before {
+content: "";
+position: absolute;
+right: 0;
+top: 12px;
+width: 10px;
+height: 10px;
+border-radius: 50%;
+background: var(--sky);
+}
+
+.cards {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap: 16px;
+margin: 18px 0 8px;
+}
+
+.card {
+border: 1px solid var(--line);
+border-radius: 18px;
+padding: 20px;
+background: var(--bg);
+}
+
+.card:hover {
+border-color: var(--sky);
+box-shadow: 0 8px 24px rgba(0, 90, 158, 0.12);
+}
+
+.ic {
+width: 44px;
+height: 44px;
+border-radius: 14px;
+background: #dcedfa;
+color: var(--brand);
+display: grid;
+place-items: center;
+margin-bottom: 10px;
+}
+
+.card b {
+display: block;
+font-size: 16px;
+color: var(--deep);
+}
+
+.card span {
+font-size: 14px;
+color: var(--mute);
+line-height: 1.8;
+}
+
+.tbl {
+width: 100%;
+border-collapse: separate;
+border-spacing: 0;
+margin: 10px 0;
+border: 1px solid var(--line);
+border-radius: 16px;
+overflow: hidden;
+font-size: 14px;
+}
+
+.tbl th {
+background: #e8f2fb;
+color: var(--deep);
+text-align: right;
+padding: 10px 16px;
+}
+
+.tbl td {
+padding: 10px 16px;
+border-top: 1px solid var(--line);
+}
+
+/_ Sidebar _/
+.side {
+flex: 1 1 280px;
+max-width: 340px;
+display: grid;
+gap: 20px;
+}
+
+.box {
+background: #fff;
+border: 1px solid var(--line);
+border-radius: 22px;
+padding: 22px;
+}
+
+.box h3 {
+margin: 0 0 10px;
+font-size: 16px;
+color: var(--deep);
+}
+
+.box a.l {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 9px 12px;
+border-radius: 12px;
+font-size: 14px;
+color: var(--ink);
+}
+
+.box a.l:hover,
+.box a.l.on {
+background: #e8f2fb;
+color: var(--brand);
+}
+
+.box.cta {
+background: var(--deep);
+color: #e3eefa;
+border: 0;
+}
+
+.box.cta h3 {
+color: #fff;
+}
+
+.box.cta .btn {
+background: var(--sky);
+color: #06253f !important;
+width: 100%;
+justify-content: center;
+}
+
+/_ Company / Slot Components _/
+.slot {
+border: 2px dashed var(line);
+border-radius: 12px;
+background: #fff;
+color: var(--mute);
+display: flex;
+align-items: center;
+justify-content: center;
+min-height: 170px;
+text-align: center;
+padding: 12px;
+font-size: 14px;
+}
+
+.co {
+background: #fff;
+border: 1px solid var(--line);
+border-radius: 14px;
+padding: 22px;
+margin-bottom: 22px;
+}
+
+.co-head {
+display: flex;
+align-items: center;
+gap: 14px;
+flex-wrap: wrap;
+margin-bottom: 14px;
+}
+
+.co-head h3 {
+margin: 0;
+flex: 1;
+color: var(--deep);
+}
+
+.co-head h3 small {
+color: var(--mute);
+font-weight: 400;
+}
+
+.co-logo {
+height: 56px;
+width: auto;
+max-width: 140px;
+object-fit: contain;
+}
+
+.co-body {
+display: grid;
+grid-template-columns: 1fr 240px;
+gap: 20px;
+align-items: start;
+}
+
+.co-body h4 {
+margin: 0 0 6px;
+color: var(--brand);
+}
+
+.co-body p {
+margin: 0 0 10px;
+}
+
+.ext {
+color: var(--brand);
+font-size: 14px;
+}
+
+.more {
+position: relative;
+display: inline-block;
+margin-top: 10px;
+}
+
+.more-btn {
+border: 1px solid var(--brand);
+background: none;
+color: var(--brand);
+border-radius: 8px;
+padding: 6px 14px;
+font: inherit;
+cursor: pointer; /_ تصحیح غلط املایی cvrs0r _/
+}
+
+.panel {
+display: none;
+position: absolute;
+right: 0;
+top: calc(100% + 8px);
+width: 320px;
+max-width: 80vw;
+background: #fff;
+border: 1px solid var(--line);
+border-radius: 12px;
+box-shadow: 0 10px 30px rgba(11, 42, 74, 0.15);
+padding: 14px;
+z-index: 5;
+font-size: 14px;
+}
+
+.more:hover .panel,
+.more:focus-within .panel {
+display: block;
+}
+
+/_ Footer _/
+.ft {
+background: var(--deep);
+color: #b9cde1;
+margin-top: 20px;
+border-radius: 32px 32px 0 0;
+padding: 52px 0 0;
+font-size: 14px;
+}
+
+.fcols {
+display: flex;
+flex-wrap: wrap;
+gap: 36px;
+}
+
+.fcols > div {
+flex: 1 1 200px;
+}
+
+.fcols h4 {
+color: #fff;
+margin: 0 0 12px;
+font-size: 15px;
+}
+
+.fcols a {
+display: block;
+padding: 3px 0;
+color: #b9cde1;
+}
+
+.fcols a:hover {
+color: #fff;
+}
+
+.fcols .about {
+flex: 2 1 320px;
+}
+
+.fb {
+margin-top: 36px;
+border-top: 1px solid #20456b;
+padding: 18px 0;
+display: flex;
+flex-wrap: wrap;
+justify-content: space-between;
+gap: 8px;
+font-size: 12.5px;
+color: #93adc7;
+}
+
+/_ Responsive Media Queries _/
+@media (max-width: 1020px) {
+.toggle {
+display: block;
+}
+.bar > .btn {
+display: none;
+}
+nav {
+display: none;
+flex: 1 0 100%;
+flex-direction: column;
+align-items: stretch;
+order: 3;
+}
+nav.open {
+display: flex;
+}
+nav a {
+padding: 11px 14px;
+}
+
+/_ ---- نمایش toggle در موبایل ---- _/
+.submenu-toggle {
+display: block;
+}
+
+.nav-item.has-dropdown {
+display: flex;
+flex-direction: row;
+flex-wrap: wrap;
+align-items: center;
+}
+
+.nav-item.has-dropdown > .nav-link {
+flex: 1;
+}
+
+.nav-item.has-dropdown > .dropdown {
+flex-basis: 100%;
+}
+
+/_ ---- Dropdown در موبایل ---- _/
+.nav-item {
+display: flex;
+flex-direction: column;
+}
+
+.dropdown {
+position: static;
+opacity: 1;
+visibility: visible;
+transform: none;
+box-shadow: none;
+border: none;
+border-right: 2px solid var(--line);
+border-radius: 0;
+margin-right: 16px;
+padding: 4px 0;
+max-height: 0;
+overflow: hidden;
+transition: max-height 0.3s ease;
+}
+
+.nav-item.active > .dropdown {
+max-height: 500px;
+}
+
+/_ سطح سوم در موبایل: آکاردئون تو در تو _/
+.nav-item.sub {
+display: flex;
+flex-direction: row;
+flex-wrap: wrap;
+align-items: center;
+}
+
+.nav-item.sub > .nav-link {
+flex: 1;
+padding-left: 12px;
+}
+
+.nav-item.sub > .nav-link::after {
+content: none;
+}
+
+.dropdown.submenu {
+position: static;
+right: auto;
+top: auto;
+transform: none;
+min-width: 0;
+margin-top: 0;
+margin-right: 16px;
+opacity: 1;
+visibility: visible;
+box-shadow: none;
+border: none;
+border-right: 2px solid var(--line);
+}
+
+.dropdown a {
+padding: 8px 12px;
+font-size: 12.5px;
+}
+}
+
+@media (max-width: 760px) {
+.ban .tx {
+padding: 30px 24px;
+}
+.ban h1 {
+font-size: 28px;
+}
+.ban .ph {
+flex-basis: 100%;
+min-height: 160px;
+-webkit-mask-image: none;
+mask-image: none;
+}
+.main {
+padding: 26px 22px;
+border-radius: 20px;
+}
+.side {
+max-width: none;
+flex-basis: 100%;
+}
+.top .wrap {
+padding-top: 6px;
+padding-bottom: 6px;
+}
+}
+
+@media (max-width: 700px) {
+.co-body {
+grid-template-columns: 1fr;
+}
+}
+
+@media print {
+.top,
+nav,
+.toggle,
+.side,
+.ft {
+display: none;
+}
+.ban {
+background: none;
+color: #000;
+}
+}

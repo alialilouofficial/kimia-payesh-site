@@ -1,0 +1,30 @@
+گزارش بهینه‌سازی (بدون تغییر در ظاهر و ساختار سایت)
+=================================================
+
+۱) عکس‌های سنگین
+- slider/Corporate Water Treatment Landscape: 2.5MB -> 208KB (WebP)  [index.html]
+- products images/nano atom/nano: 1.9MB -> 106KB (WebP)             [chemicals.html]
+- slider/lab_equipment_2303: 453KB -> 39KB (WebP)                    [index.html]
+- location/second: 373KB -> 26KB (WebP)                              [main.css]
+- slider/url_5455.jpeg: 634KB -> 313KB (همان نام و فرمت)
+- gallery/1400Chemical.jpg: 950KB -> 49KB (در اصل PNG بود با پسوند jpg؛ حالا JPEG واقعی، همان نام)
+- gallery/20081224864_3936.jpg: 685KB -> 331KB (همان نام و فرمت)
+فایل‌های PNG اصلی دست‌نخورده در پوشه مانده‌اند (دیگر استفاده نمی‌شوند؛ می‌توانید حذفشان کنید).
+
+۲) باگ‌هایی که اصلاح شد
+- ویدیوی پس‌زمینه: در main.js هر دو منبع ویدیو به فایل ناموجود Hassan-compressed.webm اشاره می‌کردند، پس ویدیو هیچ‌وقت پخش نمی‌شد. منبع دوم به Hassan-compressed.mp4 (که وجود دارد) اصلاح شد.
+- عکس mahandis.jpg در دو صفحه مهندسی با مسیر /assets/... (از ریشه دامنه) آمده بود و روی GitHub Pages لود نمی‌شد؛ نسبی شد.
+
+۳) سرعت
+- loading="lazy" و decoding="async" به ۲۰ عکس صفحه تجهیزات آزمایشگاهی (لوگوها و عکس محصولات) اضافه شد.
+
+۴) حذف فایل زائد
+- پوشه/فایل ذخیره‌شده‌ی صفحه‌ی «FFmpeg Online» داخل assets/img/index (حدود ۵MB اسکریپت ردیاب و فایل بی‌ربط). هیچ‌جا به آن ارجاع نشده بود.
+
+مواردی که عمداً دست نزدم (چون ریسک دارند یا تصمیم با خود شماست)
+- فایل‌های PDF کاتالوگ که وجود ندارند (۱۰ مورد در laboratory-equipment.html و water-laws/01.pdf)
+- تصاویر ناموجود: certificate.jpg، infectious-waste.jpg، water-control.jpg
+- لینک ناموجود: pages/standards/agriculture.html
+- pages/laboratory/trusted/water-control.html: مسیرهای نسبی آن یک پوشه کم است (../../ به‌جای ../../../) و این صفحه خراب است
+- index.html دو تگ <title> و دو description دارد (مرورگر اولی را نشان می‌دهد)
+- assets/video/Hassan.mp4 (11MB) و فایل‌های js-file-before.js / css-file-before.css استفاده نمی‌شوند

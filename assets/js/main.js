@@ -421,7 +421,7 @@
     video.appendChild(s1);
   }
   var s2 = document.createElement("source");
-  s2.src = base + "assets/video/Hassan-compressed.webm";
+  s2.src = base + "assets/video/Hassan-compressed.mp4";
   s2.type = "video/mp4";
   video.appendChild(s2);
 

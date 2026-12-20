@@ -1465,7 +1465,7 @@ footer.ft {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url("/kimia-payesh-site/assets/img/location/second.png");
+  background-image: url("/kimia-payesh-site/assets/img/location/second.webp");
   background-repeat: no-repeat;
   background-position: center center;
   background-size: 800px auto;
@@ -1479,7 +1479,7 @@ footer.ft::before {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url("/kimia-payesh-site/assets/img/location/second.png");
+  background-image: url("/assets/img/location/second.webp");
   background-repeat: no-repeat;
   background-position: center center;
   background-size: 800px auto;
@@ -4084,3 +4084,20 @@ footer.ft .contact-col .phone-link a,
   direction: ltr;
   unicode-bidi: isolate;
 }
+
+
+/* حذف کامل ویدیوی پس‌زمینه */
+.bg-video {
+  display: none !important;
+}
+
+.top .wrap {
+    display: flex;
+    justify-content: space-between;
+    direction: rtl;
+}
+
+.top .sp {
+    display: none;
+}
+
